@@ -275,13 +275,22 @@ section h2 .n { font: 400 12px/1 var(--sans); letter-spacing: .1em; color: var(-
 .sta span { position: absolute; left: 9px; top: -9px; white-space: nowrap;
   font: 700 11px/1 var(--sans); color: #17325c; background: rgba(255,255,255,.88);
   border-radius: 2px; padding: 3px 5px; box-shadow: 0 1px 2px rgba(0,0,0,.18); }
-/* 涙型のピン。丸い点よりどこを指しているか分かる */
-.tear b { display: block; width: 22px; height: 22px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
-  background: #5a564e; border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,.4); }
-.tear.gold b { background: #c08a12; }
-.tear.on b { background: #d4322c; width: 26px; height: 26px; margin: -4px 0 0 -2px; z-index: 900; }
-.cluster { background: rgba(184,134,11,.92); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 1px 6px rgba(0,0,0,.4); }
-.cluster b { display: grid; place-items: center; width: 100%; height: 100%; font: 700 12px/1 var(--sans); color: #fff; }
+/* ピン（map_base.js）。ジャンルの一文字と色。殿堂は金の輪 */
+.pin b { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(40,30,10,.45);
+  font: 700 13px/1 var(--sans); color: #fff; background: var(--k, #6b655b); }
+.pin.k-a { --k: #c4571c; } .pin.k-b { --k: #8b5e3c; } .pin.k-c { --k: #a8322f; } .pin.k-d { --k: #2c6a92; } .pin.k-e { --k: #3f7d4d; } .pin.k-f { --k: #a97a08; } .pin.k-g { --k: #6b4a93; }
+.pin.worth b { border-color: #e3b83f; border-width: 3px; }
+.pin.on b { width: 44px; height: 44px; font-size: 19px; border-width: 3px; box-shadow: 0 4px 12px rgba(40,30,10,.5); }
+.pin.on::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-top: 9px solid #fff; border-bottom: 0; }
+.pin.on.worth::after { border-top-color: #e3b83f; }
+/* 店名。空いている所にだけ出る */
+.pin span { display: none; position: absolute; white-space: nowrap; font: 700 12px/18px var(--sans); color: #2a251c; pointer-events: none;
+  text-shadow: 0 0 2px #fbf8f1, 0 0 2px #fbf8f1, 0 0 3px #fbf8f1, 0 0 4px #fbf8f1, 0 1px 3px #fbf8f1; }
+.pin.nr span { display: block; left: 34px; top: 6px; } .pin.nl span { display: block; right: 34px; top: 6px; }
+.pin.nb span { display: block; left: 50%; top: 32px; transform: translateX(-50%); }
+.pin.on span { display: block; left: 50%; bottom: 52px; transform: translateX(-50%); padding: 5px 9px; font-size: 13px; color: #fff; text-shadow: none; background: #1b1814; border-radius: 4px; }
+.cluster { background: #24201a; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 1px 6px rgba(40,30,10,.45); }
+.cluster b { display: grid; place-items: center; width: 100%; height: 100%; font: 700 14px/1 var(--sans); color: #f0cf7c; }
 .mepin b { display: block; width: 14px; height: 14px; margin: 2px; border-radius: 50%; background: #6aa9ff; box-shadow: 0 0 0 2px #fff, 0 0 12px rgba(106,169,255,.9); }
 @media (max-width: 640px) { .mbtns button { flex: 1; padding: 13px 8px; } }
 [hidden] { display: none !important; }
@@ -474,9 +483,11 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
    動かすのは小さな物だけ。節（main > section、高さ5,000px前後）や店の「近い店・同じ系統の店」（2,800px）を
    丸ごと動かしていたら、スマホで下へ巻くと中身が出なくなった。画面の何倍もある箱を透明から
    出し、その中の札もまた別に動かす入れ子で、閲覧器が描くのを諦める。
-   節は見出しだけを動かし、中の札はそれぞれが自分で入ってくる */
+   節は見出しだけを動かし、中の札はそれぞれが自分で入ってくる。
+   それでも、途中の節へ飛んだときに見出しが消えたままのことがあったので、
+   指で触る画面では動かさない（出ないかもしれない動きより、必ず見えることを取る） */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 801px) and (hover: hover) {
     main > section > :is(.eyebrow, h2), main > .issue > :is(.eyebrow, h2),
     .store > :not(.related), .cards > li, .issues > li, .pn {
       animation: rise .01s linear both;
@@ -636,7 +647,7 @@ header.site .logo:hover { letter-spacing: .18em; }
   .searchbar .clear { width: 44px; border-radius: 4px; }
 
   /* 本文の中の繋がりは、行を押し広げずに触れる面だけ広げる */
-  .eyebrow a, .more-link a { display: inline-block; padding: 9px 5px; margin: -9px -5px; }
+  .eyebrow a, .more-link a { display: inline-block; padding: 16px 6px; margin: -16px -6px; }
 
   /* 写真が画面のほとんどを占めて、店名が下端ギリギリ（812pxの画面で737px）だった。
      開いて最初に見えるものに名前が無いのは扉として弱い。写真を抑えて名前まで見せる */
@@ -956,4 +967,166 @@ body.searching #feature, body.searching #star, body.searching #pickup { display:
   .mlist .mhere { position: static; }
   /* 「くわしく」は店のページへの唯一の入口なのに、高さ24pxで押しにくかった */
   .mlist .go { font-size: 12px; padding: 0 16px; min-height: 40px; display: flex; align-items: center; color: var(--ink-2); }
+}
+
+/* ==================================================================
+   アプリの形（site_app.js・app_client.js）
+   ================================================================== */
+.ph-ok { word-break: keep-all; overflow-wrap: anywhere; }
+.issues a { text-decoration: none; }
+.card .men { justify-self: start; }
+.issue h2 .n { display: block; margin: 12px 0 0; line-height: 1.6; color: var(--gold); }
+[hidden] { display: none !important; }
+
+/* ♡ 行きたい。写真の左上に置く（右上は「また行きたい店」の ★） */
+.card { position: relative; }
+.want { position: absolute; top: 8px; left: 8px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; background: rgba(11,10,9,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.want.in { position: static; background: transparent; }
+.want svg, .acts svg, .empty svg { width: 21px; height: 21px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.want[aria-pressed="true"] svg, .acts [aria-pressed="true"] svg { fill: var(--gold); stroke: var(--gold); }
+.want:active svg { transform: scale(.82); }
+.want svg { transition: transform .12s ease; }
+
+/* 店名のすぐ下の3つのボタン */
+.acts { display: flex; gap: 10px; margin: 22px 0 0; }
+.acts > * { flex: 1; max-width: 190px; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+  font: 500 13px/1 var(--sans); letter-spacing: .04em; color: var(--ink); text-decoration: none; white-space: nowrap;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 10px; }
+.acts > :hover { border-color: var(--gold-soft); }
+.acts [aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+
+/* 行きたいのページ */
+.slist { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.srow { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+.srow > a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 12px 0; text-decoration: none; }
+.srow img, .srow .noph { width: 72px; height: 72px; flex: none; object-fit: cover; border-radius: 3px; background: var(--panel); }
+.srow .t { min-width: 0; }
+.srow b { display: block; font: 700 15px/1.5 var(--serif); overflow-wrap: anywhere; }
+.srow i { display: block; font-style: normal; font-size: 12px; line-height: 1.6; color: var(--ink-3); margin-top: 3px; }
+.sbtn { display: flex; flex: none; }
+.sbtn button:not(.want) { min-width: 44px; min-height: 44px; font: 500 12px/1 var(--sans); color: var(--ink-2); background: transparent; border: 0; padding: 0 8px; cursor: pointer; }
+.sbtn button:last-child:not(.want) { font-size: 18px; color: var(--ink-3); }
+.stabs { margin-top: 18px; }
+.stabs .chip span { margin-left: 7px; opacity: .7; }
+.mbtns a { font: 500 13px/1 var(--sans); letter-spacing: .06em; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 2px; padding: 11px 16px; }
+.empty { text-align: center; padding: 56px 10px 30px; color: var(--ink-2); }
+.empty svg { width: 34px; height: 34px; stroke: var(--gold-soft); margin: 0 auto 14px; display: block; }
+.empty .links { justify-content: center; }
+.links button { font: inherit; }
+.got { border: 1px solid var(--gold-soft); border-radius: 4px; padding: 20px; margin-top: 20px; }
+.got button, #gall { min-height: 44px; font: 500 13px/1 var(--sans); color: #17140c; background: var(--gold); border: 0; border-radius: 3px; padding: 0 18px; margin-top: 18px; cursor: pointer; }
+.snote { margin: 34px 0 0; font-size: 12px; line-height: 1.9; color: var(--ink-3); }
+.install { display: flex; gap: 14px; margin-top: 36px; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.install img { width: 52px; height: 52px; border-radius: 12px; flex: none; }
+.install b { font-size: 14px; }
+.install p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.8; color: var(--ink-2); }
+.install button { display: none; min-height: 44px; margin-top: 10px; font: 500 13px/1 var(--sans); color: #17140c; background: var(--gold); border: 0; border-radius: 3px; padding: 0 16px; cursor: pointer; }
+.install.can button { display: block; } .install.can .ios { display: none; }
+.chip.luck { border-style: dashed; color: var(--gold); }
+
+/* 知らせ */
+#toast { position: fixed; z-index: 1300; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 16px);
+  width: max-content; max-width: calc(100vw - 32px); padding: 13px 18px; font: 500 13px/1.6 var(--sans); color: #17140c; background: #efe7d6; border-radius: 6px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.5); opacity: 0; visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility .18s; }
+#toast.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+#toast button { margin: -8px -8px -8px 12px; min-height: 40px; padding: 0 8px; font: 700 13px/1 var(--sans); color: #6b4e12; background: none; border: 0; cursor: pointer; }
+
+.back, .tabs { display: none; }
+@media (max-width: 800px) {
+  /* 下の札。片手の親指が届く所に、おもな5つを置く。上の帯からは同じものを外す */
+  .tabs { position: fixed; z-index: 1200; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 0 max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px));
+    background: rgba(15,14,13,.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+  .tabs a { position: relative; display: grid; justify-items: center; align-content: center; gap: 5px; height: 56px;
+    font: 500 10.5px/1 var(--sans); letter-spacing: .02em; color: var(--ink-3); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .tabs svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tabs a[aria-current] { color: var(--gold); }
+  .tabs a:active { color: var(--ink); }
+  #wantn { position: absolute; top: 5px; left: calc(50% + 7px); min-width: 16px; padding: 0 4px; font: 700 10px/16px var(--sans); text-align: center; color: #17140c; background: var(--gold); border-radius: 8px; }
+  header.site nav .intab { display: none; }
+  .back { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -6px 0 -14px; flex: none; align-self: center; }
+  .back svg { width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  header.site .bar { flex-wrap: nowrap; gap: 10px; }
+  header.site .logo { flex: none; font-size: 17px; letter-spacing: .1em; }
+  header.site nav { overflow-x: auto; scrollbar-width: none; margin-left: auto; margin-right: -20px; padding-right: 10px; }
+  header.site nav::-webkit-scrollbar { display: none; }
+  footer.site { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+  #toast { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  .acts > * { max-width: none; }
+  .mbtns { flex-wrap: wrap; }
+  .mbtns a { min-height: 44px; display: inline-flex; align-items: center; }
+
+}
+/* -- 地図のページ（スマホ）。地図アプリの形 --------------------
+   地図を画面いっぱいに敷き、検索と絞り込みは上に、店は横に送る札で下に重ねる。
+   前は画面の半分しか地図が無く、店を見るには下へ巻いて地図を見失うことになっていた */
+.mbar { display: none; }
+.mbtns button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px; margin-right: 7px; }
+@media (max-width: 800px) {
+  .mapapp { --foot: calc(57px + env(safe-area-inset-bottom, 0px)); overflow: hidden; }
+  .mapapp main { padding: 0; }
+  .mapapp footer.site { display: none; }
+  .mapapp .mapwrap { position: fixed; inset: var(--top, 48px) 0 var(--foot); margin: 0; height: auto; display: block; border: 0; }
+  .mapapp #map { position: absolute; inset: 0; height: 100%; }
+  .mapapp .maphead { position: fixed; z-index: 1000; top: var(--top, 48px); left: 0; right: 0; padding: 10px 12px 0; pointer-events: none; }
+  .mapapp .maphead > .eyebrow, .mapapp .maphead > h1, .mapapp .maphead > .sec-lead, .mapapp .maphead > .ladies { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+  .mapapp .maphead .searchbar { margin: 0; pointer-events: auto; background: rgba(20,19,18,.96); border-radius: 26px; border-color: #3a362e; box-shadow: 0 3px 14px rgba(40,30,10,.3); }
+  .mapapp .maphead .searchbar input { padding-block: 9px; }
+  .mapapp #mchips { margin: 10px -12px 0; padding: 0 12px 6px; pointer-events: auto; }
+  .mapapp #mchips .chip { min-height: 38px; background: rgba(20,19,18,.94); color: var(--ink); border-color: #3a362e; box-shadow: 0 2px 8px rgba(40,30,10,.25); }
+  .mapapp #mchips .chip[aria-pressed="true"] { background: var(--gold); color: #17140c; border-color: var(--gold); }
+  .mapapp .maphead .spa-filter { pointer-events: auto; width: fit-content; margin: 4px 0 0; padding: 8px 14px; border-radius: 19px; background: rgba(20,19,18,.94); }
+  .mapapp .mnote { width: fit-content; max-width: 100%; margin: 6px auto 0; padding: 7px 14px; font-size: 12px; line-height: 1.5; color: #2a251c; background: rgba(251,248,241,.95); border-radius: 16px; box-shadow: 0 2px 8px rgba(40,30,10,.25); }
+  .mapapp .mbtns { position: fixed; z-index: 1000; right: 12px; bottom: calc(var(--foot) + 218px); margin: 0; flex-direction: column-reverse; gap: 10px; pointer-events: auto; }
+  .mapapp .mbtns button { width: 48px; height: 48px; padding: 0; flex: none; border-radius: 50%; border: 0; color: #1f5fae; background: #fff; box-shadow: 0 2px 10px rgba(40,30,10,.35); }
+  .mapapp .mbtns button svg { width: 24px; height: 24px; margin: 0; }
+  .mapapp .mbtns #mfit { color: #3c372e; }
+  .mapapp .mbtns span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mbar { position: absolute; z-index: 900; left: 12px; right: 72px; bottom: 170px; margin: 0; display: flex; align-items: center; gap: 8px; pointer-events: none; }
+  .mbar span, .mbar button { pointer-events: auto; font: 500 12.5px/1 var(--sans); color: var(--ink); background: rgba(20,19,18,.94); border: 0; border-radius: 18px; min-height: 36px; padding: 0 14px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; box-shadow: 0 2px 8px rgba(40,30,10,.3); }
+  .mbar b { color: var(--gold); }
+  .mbar button { color: var(--gold); cursor: pointer; }
+  .mbar span button { padding: 0 0 0 10px; box-shadow: none; background: none; }
+  .mbar:has(#mnear2) { bottom: 34px; }
+  .mapapp:has(#mnear2) .mbtns { bottom: calc(var(--foot) + 90px); }
+  .mapapp .leaflet-control-attribution { font-size: 9px; }
+  /* 横に送る札 */
+  .mapapp:not(.aslist) .mlist { position: absolute; z-index: 900; left: 0; right: 0; bottom: 18px; display: flex; gap: 10px; padding: 0 28px; margin: 0; background: none; border: 0;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .mapapp:not(.aslist) .mlist::-webkit-scrollbar { display: none; }
+  .mapapp:not(.aslist) .mhere { display: none; }
+  .mapapp:not(.aslist) .mrow { position: relative; flex: 0 0 min(82vw, 330px); height: 142px; scroll-snap-align: center; border: 2px solid transparent; border-radius: 12px; overflow: hidden; background: #161513; box-shadow: 0 3px 14px rgba(40,30,10,.4); }
+  .mapapp:not(.aslist) .mrow.on { border-color: var(--gold); background: #161513; box-shadow: 0 3px 14px rgba(40,30,10,.4); }
+  .mapapp:not(.aslist) .mrow > button { height: 100%; padding: 0; gap: 12px; align-items: stretch; }
+  .mapapp:not(.aslist) .mrow img, .mapapp:not(.aslist) .mrow .noph { width: 108px; height: 100%; }
+  .mapapp:not(.aslist) .mrow .t { padding: 10px 12px 10px 0; flex: 1; }
+  .mapapp:not(.aslist) .mrow .t b { font-size: 15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .mapapp:not(.aslist) .mrow .t i:not(.st) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mapapp:not(.aslist) .mrow .t em { display: none; }
+  .mapapp:not(.aslist) .mrow .ln { font-size: 11.5px; line-height: 1.5; margin-top: 4px; padding-right: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+  .mapapp:not(.aslist) .mrow u { position: absolute; left: 118px; bottom: 14px; max-width: 105px; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mapapp:not(.aslist) .mrow .go { position: absolute; right: 8px; bottom: 6px; margin: 0; min-height: 34px; padding: 0 12px; color: var(--gold); border-color: var(--gold-soft); border-radius: 17px; }
+  /* 縦の一覧 */
+  .mapapp.aslist .mlist { position: absolute; z-index: 950; inset: 0; padding: 112px 0 70px; overflow-y: auto; background: var(--ground); }
+  .mapapp.aslist .mbtns { display: none; }
+  .mapapp.aslist .mbar { z-index: 960; bottom: 14px; left: 0; right: 0; justify-content: center; }
+  .mapapp.aslist .mbar span { display: none; }
+  .mapapp.aslist .mbar button { background: var(--gold); color: #17140c; min-height: 44px; border-radius: 22px; padding: 0 22px; }
+  .mapapp #toast { bottom: calc(240px + env(safe-area-inset-bottom, 0px)); }
+}
+.notfound .sec-lead, .maphead .sec-lead { margin-top: 12px; }
+/* キーボードが出ているときは、下の札をどける（入力欄の上に乗ってくる） */
+@media (max-width: 800px) { body:has(input[type="search"]:focus) .tabs { display: none; } }
+@media (max-width: 640px) { .store .cover img { max-height: 44svh; } }
+/* ホーム画面から開いたとき。毎回見る扉なので低くして、すぐ探せるようにする */
+.app .heroStage { height: min(calc(46svh - var(--hdr, 0px)), 380px); }
+.app body { -webkit-touch-callout: none; overscroll-behavior-y: none; }
+button, .chip, .tabs a, .want { touch-action: manipulation; }
+/* ページの間を、白く光らせずに軽くつなぐ（対応している閲覧器だけ） */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .14s; }
+  .tabs { view-transition-name: tabs; }
+  header.site { view-transition-name: bar; }
 }
