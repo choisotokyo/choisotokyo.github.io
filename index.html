@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 
-<link rel="stylesheet" href="style.css?v=2ae47b10">
+<link rel="stylesheet" href="style.css?v=bc368c39">
 
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"チョイソの店帳","description":"6年かけて歩いた店の記録","url":"https://choisotokyo.github.io/","inLanguage":"ja"}]</script>
 </head>
@@ -38,48 +38,287 @@
 <header class="site">
   <div class="bar">
     <a class="logo" href="index.html">チョイソの店帳</a>
-    <nav><a class="intab" href="map.html">地図</a><a class="intab" href="feature/index.html">特集</a><a href="areas.html">街</a><a href="worth.html">殿堂</a><a href="index.html#genres">ジャンル</a><a href="index.html#star">★の店</a><a href="index.html#about">この店帳について</a><a class="intab" href="saved.html">行きたい</a><a class="intab" href="spa/index.html">湯帳</a></nav>
+    <nav aria-label="おもなページ"><a href="index.html" aria-current="page">探す</a><a href="map.html">地図</a><a href="saved.html">行きたい</a><a href="feature/index.html">特集</a><a href="spa/index.html">湯帳</a></nav>
   </div>
 </header>
 <main>
-<section class="hero" id="hero">
-  <div class="heroStage">
-    <canvas role="img" aria-label="東京の地図の形に集まる、行った店の写真"></canvas>
-    <div class="heroText">
-      <h1>チョイソの店帳</h1>
-    </div>
-  </div>
-</section>
-
 <section class="search">
-  <p class="eyebrow">SEARCH</p>
-  <h2>店を探す</h2>
-  <p class="sec-lead">条件を選ぶか、街・店名・食べたい物を書いてください。「渋谷 ラーメン」のように並べても探せます。</p>
+  <h1 class="sr">チョイソの店帳</h1>
+  <div class="sbar"><form class="searchbar" id="qf" role="search" onsubmit="return false">
+    <svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    <input type="search" id="q" placeholder="街・店名・食べたい物" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="街・店名・食べたい物で探す">
+    <button type="button" id="qc" class="clear" aria-label="消す" hidden>×</button>
+  </form><button type="button" id="sift" class="sift" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>絞り込み</span><b id="siftn" hidden></b></button></div>
+  <p class="how" id="how" aria-live="polite"></p>
+  <p class="count" id="count" aria-live="polite"></p>
+</section>
+<dialog id="sheet" class="sheet" aria-label="絞り込み"><form method="dialog"><p class="shead"><b>絞り込み</b><button type="submit" class="sx" aria-label="閉じる">×</button></p>
   <div class="picks" id="picks">
     <label><span>街</span><select id="pArea"></select></label>
     <label><span>ジャンル</span><select id="pGenre"></select></label>
     <label><span>予算</span><select id="pYen"></select></label>
+    <label><span>場面</span><select id="pScene"></select></label>
     <label><span>曜日</span><select id="pDay"></select></label>
     <label><span>時間</span><select id="pTime"></select></label>
-    <label><span>場面</span><select id="pScene"></select></label>
   </div>
-  <form class="searchbar" id="qf" role="search" onsubmit="return false">
-    <svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
-    <input type="search" id="q" placeholder="街・店名・食べたい物" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="街・店名・食べたい物で探す">
-    <button type="button" id="qc" class="clear" aria-label="消す" hidden>×</button>
-  </form>
-  <p class="how" id="how" aria-live="polite"></p>
-  <p class="filters">
-    <span class="hint">どこから探すか</span>
-    <button type="button" class="chip" data-f="理由" aria-pressed="true">殿堂</button>
-    <button type="button" class="chip" data-f="推し">また行きたい店</button>
-    <button type="button" class="chip" data-f="全部">全部</button>
-    <button type="button" class="chip luck" id="luck">迷ったら1軒</button>
-  </p>
-  <p class="count" id="count" aria-live="polite"></p>
+  <p class="filters" id="modes"><button type="button" class="chip" data-f="全部" aria-pressed="true">ぜんぶの店</button><button type="button" class="chip" data-f="理由">殿堂だけ</button><button type="button" class="chip" data-f="推し">★ また行きたい店だけ</button></p>
+<p class="sfoot"><button type="button" id="sreset">ぜんぶ外す</button><button type="submit" id="sgo"></button></p></form></dialog>
+<ul class="cards" id="results"></ul>
+<button class="more" id="more" hidden></button>
+
+<div class="home">
+<section class="hero" id="hero">
+  <div class="heroStage">
+    <canvas role="img" aria-label="東京の地図の形に集まる、行った店の写真"></canvas>
+    <div class="heroText"><p class="htitle">チョイソの店帳</p></div>
+  </div>
 </section>
+
+<section id="genres">
+  <h2>ジャンル<a class="all" href="genres.html">すべて</a></h2>
+  <ul class="tiles"><li><a href="g/%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3.html"><img src="img/T0752.jpg" alt="" loading="lazy" decoding="async" width="160" height="160"><b>ラーメン</b><i>298</i></a></li><li><a href="g/%E3%82%AB%E3%83%95%E3%82%A7.html"><img src="img/T0604.jpg" alt="" loading="lazy" decoding="async" width="160" height="160"><b>カフェ</b><i>131</i></a></li><li><a href="g/%E3%82%B9%E3%82%A4%E3%83%BC%E3%83%84.html"><img src="img/T1015.jpg" alt="" loading="lazy" decoding="async" width="160" height="160"><b>スイーツ</b><i>129</i></a></li><li><a href="g/%E7%84%BC%E8%82%89.html"><img src="img/T1295.jpg" alt="" loading="lazy" decoding="async" width="160" height="160"><b>焼肉</b><i>88</i></a></li><li><a href="g/%E3%82%A4%E3%82%BF%E3%83%AA%E3%82%A2%E3%83%B3.html"><img src="img/T1787.jpg" alt="" loading="lazy" decoding="async" width="160" height="160"><b>イタリアン</b><i>72</i></a></li><li><a href="g/%E5%92%8C%E9%A3%9F%E3%83%BB%E5%AE%9A%E9%A3%9F.html"><img src="img/T1658.jpg" alt="" loading="lazy" decoding="async" width="160" height="160"><b>和食・定食</b><i>55</i></a></li><li><a href="g/%E8%82%89%E6%96%99%E7%90%86.html"><img src="img/T0928.jpg" alt="" loading="lazy" decoding="async" width="160" height="160"><b>肉料理</b><i>54</i></a></li><li><a href="g/%E6%B5%B7%E9%AE%AE%E3%83%BB%E9%AD%9A.html"><img src="img/T0956.jpg" alt="" loading="lazy" decoding="async" width="160" height="160"><b>海鮮・魚</b><i>53</i></a></li><li><a href="g/%E7%94%BA%E4%B8%AD%E8%8F%AF.html"><img src="img/T0237.jpg" alt="" loading="lazy" decoding="async" width="160" height="160"><b>町中華</b><i>52</i></a></li><li><a href="g/%E3%83%90%E3%83%BC.html"><img src="img/T0958.jpg" alt="" loading="lazy" decoding="async" width="160" height="160"><b>バー</b><i>51</i></a></li><li><a href="g/%E5%B1%85%E9%85%92%E5%B1%8B.html"><img src="img/T0704.jpg" alt="" loading="lazy" decoding="async" width="160" height="160"><b>居酒屋</b><i>50</i></a></li><li><a href="g/%E3%81%9D%E3%81%B0%E3%83%BB%E3%81%86%E3%81%A9%E3%82%93.html"><img src="img/T1086.jpg" alt="" loading="lazy" decoding="async" width="160" height="160"><b>そば・うどん</b><i>46</i></a></li></ul>
+</section>
+
+<section id="areas">
+  <h2>街<a class="all" href="areas.html">すべて</a></h2>
+  <ul class="tags"><li><a href="a/%E6%81%B5%E6%AF%94%E5%AF%BF.html">恵比寿</a></li><li><a href="a/%E6%B8%8B%E8%B0%B7.html">渋谷</a></li><li><a href="a/%E9%BA%BB%E5%B8%83%E5%8D%81%E7%95%AA.html">麻布十番</a></li><li><a href="a/%E8%A1%A8%E5%8F%82%E9%81%93%E3%83%BB%E9%9D%92%E5%B1%B1.html">表参道・青山</a></li><li><a href="a/%E4%B8%AD%E7%9B%AE%E9%BB%92.html">中目黒</a></li><li><a href="a/%E4%B8%89%E8%BB%92%E8%8C%B6%E5%B1%8B.html">三軒茶屋</a></li><li><a href="a/%E8%87%AA%E7%94%B1%E3%81%8C%E4%B8%98.html">自由が丘</a></li><li><a href="a/%E5%85%AD%E6%9C%AC%E6%9C%A8.html">六本木</a></li><li><a href="a/%E8%B5%A4%E5%9D%82.html">赤坂</a></li><li><a href="a/%E4%BA%94%E5%8F%8D%E7%94%B0.html">五反田</a></li><li><a href="a/%E7%9B%AE%E9%BB%92.html">目黒</a></li><li><a href="a/%E4%BA%8C%E5%AD%90%E7%8E%89%E5%B7%9D.html">二子玉川</a></li><li><a href="a/%E7%99%BD%E9%87%91%E9%AB%98%E8%BC%AA.html">白金高輪</a></li><li><a href="a/%E5%8E%9F%E5%AE%BF.html">原宿</a></li></ul>
+</section>
+
+<section id="worth">
+  <h2>殿堂<a class="all" href="worth.html">87軒すべて</a></h2>
+  <p class="sec-lead">わざわざ出かけてでも食べたい店。</p>
+  <ul class="cards shelf"><li class="card">
+  <a href="s/T0507.html">
+    <span class="ph"><img src="img/T0507.jpg" alt="音楽と珈琲の店 岬｜ストレートコーヒー（鋸山の湧き水で淹れるブルーマウンテンなど7種）・コーヒー" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">コーヒー　保田駅</span>
+    <span class="nm">音楽と珈琲の店 岬</span>
+    <span class="hook">鋸山の湧き水でコーヒーを淹れ、その水は店の外に持ち出せない</span>
+    <span class="price"><span>昼 ～¥999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T0338.html">
+    <span class="ph"><img src="img/T0338.jpg" alt="煮干しNoodles Nibo Nibo Cino｜「ニボニボチーノ」煮干し×オリーブオイル×ニンニク×鶏出汁×玉ねぎのイタリアン風煮干しラーメン・煮干し・魚介" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">煮干し・魚介　旗の台</span>
+    <span class="nm">煮干しNoodles Nibo Nibo Cino</span>
+    <span class="hook">煮干しにオリーブオイルとニンニクを効かせた独自の「ニボニボチーノ」という一杯</span>
+    <span class="price"><span>昼 ¥1,000～¥1,999</span> <span>夜 ¥1,000～¥1,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T0230.html">
+    <span class="ph"><img src="img/T0230.jpg" alt="蓮爾 登戸店（はすみ）｜大ラーメン、二郎系つけ麺・二郎系(インスパイア)" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">二郎系(インスパイア)　向ヶ丘遊園</span>
+    <span class="nm">蓮爾 登戸店（はすみ）</span>
+    <span class="hook">大盛りはグラム自己申告、二郎町田店の血を引く極太麺</span>
+    <span class="price"><span>昼 ～¥999</span> <span>夜 ～¥999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T1792.html">
+    <span class="ph"><img src="img/T1792.jpg" alt="味楽亭｜塩タン、ユッケ、特製やきにくライス・焼肉" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">焼肉　西日暮里</span>
+    <span class="nm">味楽亭</span>
+    <span class="hook">1975年創業、家族経営の塩タンとやきにくライス</span>
+    <span class="price"><span>夜 ¥4,000～¥4,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T1496.html">
+    <span class="ph"><img src="img/T1496.jpg" alt="天錦(てんきん)｜天丼（海老3尾・白身魚・半熟卵天など）・天ぷら・天丼" loading="lazy" decoding="async" width="640" height="480">
+      </span>
+    <span class="kicker">天ぷら・天丼　第一通り駅・浜松駅</span>
+    <span class="nm">天錦(てんきん)</span>
+    <span class="hook">指先で油温を見極める大将の天丼、半熟卵天ものる</span>
+    <span class="price"><span>昼 ¥1,000～¥1,999</span> <span>夜 ¥5,000～¥5,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T0138.html">
+    <span class="ph"><img src="img/T0138.jpg" alt="エスディコーヒー 北千住 (Sd Coffee)｜自家焙煎コーヒー、精肉店のソーセージを使ったホットドッグ、ミルクボトルシェイク・コーヒー" loading="lazy" decoding="async" width="640" height="480">
+      </span>
+    <span class="kicker">コーヒー　北千住</span>
+    <span class="nm">エスディコーヒー 北千住 (Sd Coffee)</span>
+    <span class="hook">銭湯画家の壁画と実家の電気店を再現した二つのエリアが同居する内装</span>
+    <span class="price"><span>昼 ¥1,000～¥1,999</span> <span>夜 ¥2,000～¥2,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T0958.html">
+    <span class="ph"><img src="img/T0958.jpg" alt="BAR MARTHA｜バー外観・バー" loading="lazy" decoding="async" width="640" height="480">
+      </span>
+    <span class="kicker">バー　恵比寿駅</span>
+    <span class="nm">BAR MARTHA</span>
+    <span class="hook">タンノイのオートグラフや年代物の真空管アンプでレコードを1曲ずつ鳴らす</span>
+    <span class="price"><span>夜 ¥2,000～¥2,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T1629.html">
+    <span class="ph"><img src="img/T1629.jpg" alt="Venus Cafe（ヴィーナスカフェ）｜ハンバーガー、タコス、メキシカンピザ、ロコモコ・ハンバーガー" loading="lazy" decoding="async" width="640" height="480">
+      </span>
+    <span class="kicker">ハンバーガー　江ノ電長谷駅</span>
+    <span class="nm">Venus Cafe（ヴィーナスカフェ）</span>
+    <span class="hook">1955年創業、映画のモデルとなった海を望むテラス席が今も残る老舗カフェ</span>
+    <span class="price"><span>昼 ¥2,000～¥2,999</span> <span>夜 ¥2,000～¥2,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T0612.html">
+    <span class="ph"><img src="img/T0612.jpg" alt="魚屋 さんじゅうまる｜金目鯛の煮付け、刺身・海鮮居酒屋" loading="lazy" decoding="async" width="640" height="480">
+      </span>
+    <span class="kicker">海鮮居酒屋　三軒茶屋</span>
+    <span class="nm">魚屋 さんじゅうまる</span>
+    <span class="hook">銚子港から自社便で直送する地魚だけを刺身や郷土料理で提供する</span>
+    <span class="price"><span>夜 ¥3,000～¥3,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T0899.html">
+    <span class="ph"><img src="img/T0899.jpg" alt="ヤキニク ホルモン どうげん｜「りんご」（薄焼きの和牛でりんごを巻いて食べる名物）・ホルモン" loading="lazy" decoding="async" width="640" height="480">
+      </span>
+    <span class="kicker">ホルモン　神泉駅</span>
+    <span class="nm">ヤキニク ホルモン どうげん</span>
+    <span class="hook">薄焼き和牛でりんごを巻く名物「りんご」はここだけの独自メニュー</span>
+    <span class="price"><span>夜 ¥6,000～¥7,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T1184.html">
+    <span class="ph"><img src="img/T1184.jpg" alt="三田ばさら 本店｜トマトすき焼き、レタスしゃぶしゃぶ・しゃぶしゃぶ・すき焼き" loading="lazy" decoding="async" width="640" height="480">
+      </span>
+    <span class="kicker">しゃぶしゃぶ・すき焼き　三田</span>
+    <span class="nm">三田ばさら 本店</span>
+    <span class="hook">砂糖を使わずトマトの酸味で仕立てるすき焼き</span>
+    <span class="price"><span>夜 ¥10,000～¥14,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T1021.html">
+    <span class="ph"><img src="img/T1021.jpg" alt="Keens Steakhouse｜マトンチョップ（マトンのロース肉）、ステーキ・ステーキ" loading="lazy" decoding="async" width="640" height="480">
+      </span>
+    <span class="kicker">ステーキ　34th St-Herald Sq</span>
+    <span class="nm">Keens Steakhouse</span>
+    <span class="hook">ヘラルド・スクエア劇場街で唯一現存し陶製パイプ5万本が飾られている</span>
+    
+  </a>
+</li></ul>
+</section>
+
+<section id="feature">
+  <h2>今月の特集<a class="all" href="feature/index.html">これまでの号</a></h2>
+  <a class="banner" href="feature/2026-12.html"><img src="img/T0220.jpg" alt="" loading="lazy" width="960" height="540"><span><b>家系の源流から出た店</b><i>10軒</i></span></a>
+</section>
+
+<section id="star">
+  <h2>また行きたい店<a class="all" href="index.html?f=%E6%8E%A8%E3%81%97">141軒すべて</a></h2>
+  <ul class="cards shelf"><li class="card">
+  <a href="s/T1718.html">
+    <span class="ph"><img src="img/T1718.jpg" alt="AALIYA COFFEE ROASTERS｜フレンチトースト（フレッシュフルーツ／ポーチドエッグの2種）・コーヒー" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">コーヒー　新宿三丁目</span>
+    <span class="nm">AALIYA COFFEE ROASTERS</span>
+    <span class="hook">37年続く本店譲りのフレンチトーストを並ばず味わえる</span>
+    <span class="price"><span>昼 ¥1,000～¥1,999</span> <span>夜 ¥1,000～¥1,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T1676.html">
+    <span class="ph"><img src="img/T1676.jpg" alt="ラーメン 末廣家｜チャーシューメン・家系" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">家系　白楽駅</span>
+    <span class="nm">ラーメン 末廣家</span>
+    <span class="hook">吉村家直系、吊るし焼きチャーシューが看板の家系</span>
+    <span class="price"><span>夜 ～¥999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T1254.html">
+    <span class="ph"><img src="img/T1254.jpg" alt="らぁ麺 すぎ本｜醤油らぁ麺・塩らぁ麺（時期により冷やし塩そば等も）・つけ麺" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">つけ麺　青葉台駅</span>
+    <span class="nm">らぁ麺 すぎ本</span>
+    <span class="hook">ラーメンの鬼、最後の弟子が作る自家製麺のつけ麺</span>
+    <span class="price"><span>昼 ¥1,000～¥1,999</span> <span>夜 ¥1,000～¥1,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T0670.html">
+    <span class="ph"><img src="img/T0670.jpg" alt="ラーメン 健やか｜貝出汁の特製塩ラーメン、特製煮干ラーメン・煮干し・魚介" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">煮干し・魚介　三鷹駅</span>
+    <span class="nm">ラーメン 健やか</span>
+    <span class="hook">鶏と大アサリのダブル出汁が効いた無添加スープ</span>
+    <span class="price"><span>昼 ¥1,000～¥1,999</span> <span>夜 ¥1,000～¥1,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T0644.html">
+    <span class="ph"><img src="img/T0644.jpg" alt="つけそば 神田勝本｜清湯つけそば（浅草開化楼の細麺と平打ち麺の2種盛り）・つけ麺" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">つけ麺　神保町駅</span>
+    <span class="nm">つけそば 神田勝本</span>
+    <span class="hook">銀座の一つ星フレンチシェフが手がける清湯つけそば</span>
+    <span class="price"><span>昼 ～¥999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T0190.html">
+    <span class="ph"><img src="img/T0190.jpg" alt="MEN YARD FIGHT｜二郎系ラーメン、まぜそば・二郎系(インスパイア)" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">二郎系(インスパイア)　反町駅</span>
+    <span class="nm">MEN YARD FIGHT</span>
+    <span class="hook">二郎系「蓮爾」登戸店仕込みの縄のように極太な麺</span>
+    <span class="price"><span>夜 ¥1,000～¥1,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T1753.html">
+    <span class="ph"><img src="img/T1753.jpg" alt="ハイパーファットン｜圧力鍋で炊いた豚出汁と自家製麺のラーメン。ボリューム満点の豚は「神豚」とも称される。・二郎系(インスパイア)" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">二郎系(インスパイア)　新羽駅</span>
+    <span class="nm">ハイパーファットン</span>
+    <span class="hook">白楽の人気店「ファットン」後継、圧力鍋で炊いた豚出汁の自家製麺</span>
+    <span class="price"><span>昼 ¥1,000～¥1,999</span> <span>夜 ¥1,000～¥1,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T1050.html">
+    <span class="ph"><img src="img/T1050.jpg" alt="ラーメン荘 歴史を刻め 本店｜自家製麺の二郎系ラーメン・二郎系(インスパイア)" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">二郎系(インスパイア)　下新庄駅</span>
+    <span class="nm">ラーメン荘 歴史を刻め 本店</span>
+    <span class="hook">元プロ格闘家が創業した大阪の二郎インスパイア系</span>
+    <span class="price"><span>昼 ～¥999</span> <span>夜 ～¥999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T0667.html">
+    <span class="ph"><img src="img/T0667.jpg" alt="純手打ち 麺と未来｜醤油ワンタン麺（海老ワンタン入り）・醤油・中華そば" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">醤油・中華そば　下北沢</span>
+    <span class="nm">純手打ち 麺と未来</span>
+    <span class="hook">もちもち極太手打ち麺と海老ワンタンの醤油ラーメン</span>
+    <span class="price"><span>昼 ¥1,000～¥1,999</span> <span>夜 ¥1,000～¥1,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T1732.html">
+    <span class="ph"><img src="img/T1732.jpg" alt="白河手打中華そば 一番いちばん｜白河ラーメン（手打ち太縮れ麺の中華そば）・醤油・中華そば" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">醤油・中華そば　町田駅</span>
+    <span class="nm">白河手打中華そば 一番いちばん</span>
+    <span class="hook">白河ラーメン元祖「とら食堂」仕込みの手打ち太縮れ麺</span>
+    <span class="price"><span>昼 ¥1,000～¥1,999</span> <span>夜 ¥1,000～¥1,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T1736.html">
+    <span class="ph"><img src="img/T1736.jpg" alt="炭火焼肉ホルモン時楽（板橋本町本店）｜極厚切りの牛タン「ワイルドタン®」（商標登録済み）・焼肉" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">焼肉　板橋本町</span>
+    <span class="nm">炭火焼肉ホルモン時楽（板橋本町本店）</span>
+    <span class="hook">名物「ワイルドタン」は商標登録済みで、この店だけの呼称</span>
+    <span class="price"><span>夜 ¥5,000～¥5,999</span></span>
+  </a>
+</li><li class="card">
+  <a href="s/T0585.html">
+    <span class="ph"><img src="img/T0585.jpg" alt="中華そば 千乃鶏｜中華そば／夜限定の釜玉油そば・醤油・中華そば" loading="lazy" decoding="async" width="640" height="480">
+      <span class="mypick" title="また行きたい店">★</span></span>
+    <span class="kicker">醤油・中華そば　池尻大橋駅</span>
+    <span class="nm">中華そば 千乃鶏</span>
+    <span class="hook">下北沢「千里眼」の系譜、夜限定の釜玉油そばも人気</span>
+    <span class="price"><span>昼 ¥1,000～¥1,999</span> <span>夜 ¥1,000～¥1,999</span></span>
+  </a>
+</li></ul>
+</section>
+<p class="lucky"><button type="button" id="luck">迷ったら、1軒ひらく</button></p>
+</div>
+
 <section class="ask" id="askBox" hidden>
-  <p class="eyebrow">ASK</p>
   <h2>この店帳に聞く</h2>
   <p class="sec-lead">検索ではうまく出てこない聞き方でも大丈夫です。答えは、この店帳にある記録だけから作ります。</p>
   <div class="askrow">
@@ -89,379 +328,6 @@
   <p class="examples"><button type="button" class="aex">雨の日にひとりで落ち着ける店は？</button><button type="button" class="aex">はじめて東京に来た人を連れていくなら？</button><button type="button" class="aex">遠くても一度は行くべき店は？</button></p>
   <p class="answer" id="ao"></p>
   <ul class="cards" id="acards"></ul>
-</section>
-
-<ul class="cards" id="results"></ul>
-<button class="more" id="more" hidden></button>
-
-<section id="feature" class="issue">
-  <p class="eyebrow">THIS MONTH</p>
-  <h2>今月の10軒<span class="n">家系の源流から出た店</span></h2>
-  <p class="sec-lead">1974年に横浜で生まれた吉村家と、そこから分かれた王道家。弟子が独立するときに店名へ「家」を付けたことが、ジャンルの名前になりました。系譜を吉村家まで辿れる店だけを並べています。</p>
-  <ul class="cards"><li class="card">
-  <a href="s/T0220.html">
-    <span class="ph"><img src="img/T0220.jpg" alt="厚木家｜チャーシューメン、ラーメン・家系" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">家系　本厚木駅</span>
-    <span class="nm">厚木家</span>
-    <span class="hook">家系総本山「吉村家」創業者の実子が営む直系の一杯</span>
-    <span class="price">昼 ～¥999　夜 ～¥999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T1676.html">
-    <span class="ph"><img src="img/T1676.jpg" alt="ラーメン 末廣家｜チャーシューメン・家系" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">家系　白楽駅</span>
-    <span class="nm">ラーメン 末廣家</span>
-    <span class="hook">吉村家直系、吊るし焼きチャーシューが看板の家系</span>
-    <span class="price">夜 ～¥999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0168.html">
-    <span class="ph"><img src="img/T0168.jpg" alt="渡来武（トライブ）｜醤油豚骨ベースの家系ラーメン・家系" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">家系　自由が丘</span>
-    <span class="nm">渡来武（トライブ）</span>
-    <span class="hook">「武蔵家から渡って来た」が店名の由来のどろどろ濃厚家系</span>
-    <span class="price">昼 ～¥999　夜 ～¥999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T1234.html">
-    <span class="ph"><img src="img/T1234.jpg" alt="武蔵家 中野本店｜チャーシューメン、家系ラーメン・家系" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">家系　新中野駅</span>
-    <span class="nm">武蔵家 中野本店</span>
-    <span class="hook">吉村家から続く系譜の末にある家系ラーメンの本店</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0133.html">
-    <span class="ph"><img src="img/T0133.jpg" alt="家系ラーメン まこと家｜チャーシューメンなどの家系ラーメン・家系" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">家系　青物横丁</span>
-    <span class="nm">家系ラーメン まこと家</span>
-    <span class="hook">吉村家から続く系譜を継ぐ、朝から深夜まで無休の家系</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T1166.html">
-    <span class="ph"><img src="img/T1166.jpg" alt="横浜らーめん 大塚家｜家系ラーメン（豚骨醤油）・家系" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">家系　三軒茶屋駅</span>
-    <span class="nm">横浜らーめん 大塚家</span>
-    <span class="hook">吉村家から連なる系譜の末に位置する家系ラーメン</span>
-    
-  </a>
-</li><li class="card">
-  <a href="s/T0584.html">
-    <span class="ph"><img src="img/T0584.jpg" alt="横浜家系ラーメン武骨家 溝口店｜豚骨・鶏がらスープに醤油/塩だれ、鶏油を効かせた濃厚スープと中太〜太麺の家系ラーメン・家系" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">家系　武蔵溝ノ口駅</span>
-    <span class="nm">横浜家系ラーメン武骨家 溝口店</span>
-    <span class="hook">家系の由来「吉村家」を汲む、脂も麺も好みで選べる一杯</span>
-    <span class="price">昼 ~¥999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T1054.html">
-    <span class="ph"><img src="img/T1054.jpg" alt="王道家直系 IEKEI TOKYO｜家系ラーメン・家系" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">家系　末広町駅</span>
-    <span class="nm">王道家直系 IEKEI TOKYO</span>
-    <span class="hook">家系四天王「王道家」の直系、東京店だけの自家製麺</span>
-    <span class="price">昼 ～¥999　夜 ～¥999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T1708.html">
-    <span class="ph"><img src="img/T1708.jpg" alt="家系ラーメン とらきち家(現:とらきち家 光)｜家系ラーメン・家系" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">家系　東白楽駅</span>
-    <span class="nm">家系ラーメン とらきち家(現:とらきち家 光)</span>
-    <span class="hook">屋号は継いだ二代目店主の名にちなむ家系ラーメン</span>
-    <span class="price">夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0641.html">
-    <span class="ph"><img src="img/T0641.jpg" alt="輝道家直系 皇綱家（きづなや）｜特製ラーメン（トッピング増し）。ライスはお替り自由（100円）。・家系" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">家系　池袋</span>
-    <span class="nm">輝道家直系 皇綱家（きづなや）</span>
-    <span class="hook">元力士の店主が営む、輝道家直系の家系ラーメン</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li></ul>
-  
-  <p class="more-link"><a href="feature/index.html">これまでの号を見る</a></p>
-</section>
-
-<section id="star">
-  <p class="eyebrow">MY PICKS</p>
-  <h2>また行きたい店<span class="n">141軒</span></h2>
-  <p class="sec-lead">点数とは関係なく、自分がもう一度行きたいと思った店。</p>
-  <ul class="cards"><li class="card">
-  <a href="s/T1718.html">
-    <span class="ph"><img src="img/T1718.jpg" alt="AALIYA COFFEE ROASTERS｜フレンチトースト（フレッシュフルーツ／ポーチドエッグの2種）・コーヒー" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">コーヒー　新宿三丁目</span>
-    <span class="nm">AALIYA COFFEE ROASTERS</span>
-    <span class="hook">37年続く本店譲りのフレンチトーストを並ばず味わえる</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0324.html">
-    <span class="ph"><img src="img/T0324.jpg" alt="ラーメン二郎 ひばりヶ丘駅前店｜豚入りラーメン(乳化した濃いめの醤油スープ、キャベツ中心の野菜タワー、豚バラ2枚)・二郎系(直系)" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">二郎系(直系)　ひばりヶ丘</span>
-    <span class="nm">ラーメン二郎 ひばりヶ丘駅前店</span>
-    <span class="hook">笑顔の店主が迎える、二郎初心者にも入りやすい直系店</span>
-    <span class="price">昼 ～¥999　夜 ～¥999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0220.html">
-    <span class="ph"><img src="img/T0220.jpg" alt="厚木家｜チャーシューメン、ラーメン・家系" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">家系　本厚木駅</span>
-    <span class="nm">厚木家</span>
-    <span class="hook">家系総本山「吉村家」創業者の実子が営む直系の一杯</span>
-    <span class="price">昼 ～¥999　夜 ～¥999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0752.html">
-    <span class="ph"><img src="img/T0752.jpg" alt="麺屋 一燈｜特製濃厚魚介豚骨つけ麺・つけ麺" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">つけ麺　新小岩</span>
-    <span class="nm">麺屋 一燈</span>
-    <span class="hook">フレンチ出身の店主が42歳で始めた濃厚魚介豚骨つけ麺</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T1586.html">
-    <span class="ph"><img src="img/T1586.jpg" alt="饗 くろ㐂(もてなし くろき)｜特製塩そば、醤油そば・塩" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">塩　浅草橋</span>
-    <span class="nm">饗 くろ㐂(もてなし くろき)</span>
-    <span class="hook">料亭やイタリアンの総料理長経験を持つ店主の塩そば</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T1689.html">
-    <span class="ph"><img src="img/T1689.jpg" alt="there is ramen｜チャーシュー麺（味玉チャーシュー麺）・煮干し・魚介" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">煮干し・魚介　荻窪</span>
-    <span class="nm">there is ramen</span>
-    <span class="hook">開業1年でミシュランのビブグルマンを獲得した花びらチャーシュー</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T1134.html">
-    <span class="ph"><img src="img/T1134.jpg" alt="中華蕎麦にし乃｜中華そば、山椒そば（メニューはこの2種類のみ）・まぜそば・油そば" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">まぜそば・油そば　本郷三丁目</span>
-    <span class="nm">中華蕎麦にし乃</span>
-    <span class="hook">メニューは2種類のみ、生姜香る肉厚ワンタン入りの中華そば</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0858.html">
-    <span class="ph"><img src="img/T0858.jpg" alt="手打ち正麺 Hachimitsu（八光）｜しなそば・白だししなそば、ワンタン麺（貝の出汁を使ったワンタン）・鶏白湯" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">鶏白湯　大崎広小路駅</span>
-    <span class="nm">手打ち正麺 Hachimitsu（八光）</span>
-    <span class="hook">注文後に手でこね切る自家製麺と貝出汁のワンタン</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0916.html">
-    <span class="ph"><img src="img/T0916.jpg" alt="中華そば 髙野｜特製鶏の中華そば・鶏つけそば・醤油・中華そば" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">醤油・中華そば　大口駅</span>
-    <span class="nm">中華そば 髙野</span>
-    <span class="hook">元美容師の店主が作る、昆布水に浸した自家製麺の中華そば</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0638.html">
-    <span class="ph"><img src="img/T0638.jpg" alt="ラーメン二郎 八王子野猿街道店2｜ラーメン（豚・野菜マシマシで知られる二郎系の一杯）・二郎系(直系)" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">二郎系(直系)　京王堀之内駅</span>
-    <span class="nm">ラーメン二郎 八王子野猿街道店2</span>
-    <span class="hook">父も二郎系店主だった、父子二代にわたる直系二郎</span>
-    <span class="price">昼 ~¥999　夜 ~¥999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0924.html">
-    <span class="ph"><img src="img/T0924.jpg" alt="燦燦斗（さんさんと）｜ラーメン、つけめん、油そばの3本柱メニュー・つけ麺" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">つけ麺　東十条</span>
-    <span class="nm">燦燦斗（さんさんと）</span>
-    <span class="hook">1日2時間半だけの営業、寺子屋仕込みのつけ麺</span>
-    <span class="price">夜 ～¥999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T1676.html">
-    <span class="ph"><img src="img/T1676.jpg" alt="ラーメン 末廣家｜チャーシューメン・家系" loading="lazy" decoding="async" width="640" height="480">
-      <span class="mypick" title="また行きたい店">★</span></span>
-    <span class="kicker">家系　白楽駅</span>
-    <span class="nm">ラーメン 末廣家</span>
-    <span class="hook">吉村家直系、吊るし焼きチャーシューが看板の家系</span>
-    <span class="price">夜 ～¥999</span>
-  </a>
-</li></ul>
-</section>
-
-<section id="pickup">
-  <p class="eyebrow">PICK UP</p>
-  <h2>今日はこの12軒から</h2>
-  <ul class="cards"><li class="card">
-  <a href="s/T1149.html">
-    <span class="ph"><img src="img/T1149.jpg" alt="MILK DO dore iku? 品川天王洲アイル店｜生ドーナツ・スイーツ" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">スイーツ　天王洲アイル駅</span>
-    <span class="nm">MILK DO dore iku? 品川天王洲アイル店</span>
-    <span class="hook">天王洲アイル限定フレーバーもある札幌発の生ドーナツ</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0794.html">
-    <span class="ph"><img src="img/T0794.jpg" alt="東京油組総本店 五反田組｜油そば・辛味噌油そば（並・大盛・W盛すべて同一価格）・まぜそば・油そば" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">まぜそば・油そば　五反田駅</span>
-    <span class="nm">東京油組総本店 五反田組</span>
-    <span class="hook">酢とラー油で味変する「給油」スタイルの油そば</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0841.html">
-    <span class="ph"><img src="img/T0841.jpg" alt="Gelato 9.（ジェラート ナイン）｜九州の食材を使ったジェラート（定番フレーバーを置かず季節替わり）・アイス・ジェラート" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">アイス・ジェラート　二子玉川</span>
-    <span class="nm">Gelato 9.（ジェラート ナイン）</span>
-    <span class="hook">九州直送食材で毎回替わる、定番を置かないジェラート</span>
-    <span class="price">昼 ～¥999　夜 ～¥999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0183.html">
-    <span class="ph"><img src="img/T0183.jpg" alt="ROJU CAFE（ROJU NAKAMEGURO内）｜カフェ外観・テラス席・カフェ" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">カフェ　中目黒</span>
-    <span class="nm">ROJU CAFE（ROJU NAKAMEGURO内）</span>
-    <span class="hook">築33年の元倉庫をリノベしたペット可のテラス席カフェ</span>
-    <span class="price">昼 ～¥999　夜 ～¥999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0521.html">
-    <span class="ph"><img src="img/T0521.jpg" alt="くるむ サンパ店｜15種類の野菜で包んで食べる韓国焼肉、牛のサムギョプサル・韓国" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">韓国　新大久保</span>
-    <span class="nm">くるむ サンパ店</span>
-    <span class="hook">15種の野菜で牛肉を包んで食べるサムギョプサル</span>
-    <span class="price">夜 ¥3,000～¥3,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T1556.html">
-    <span class="ph"><img src="img/T1556.jpg" alt="ラ・ビスボッチャ（LA BISBOCCIA）｜手長海老のパッパルデッレ、パルメザンのリゾット、ズッキーニの花のフリット・イタリアン" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">イタリアン　広尾駅</span>
-    <span class="nm">ラ・ビスボッチャ（LA BISBOCCIA）</span>
-    <span class="hook">イタリア政府公認、手長海老のパッパルデッレなど郷土料理</span>
-    <span class="price">夜 ¥20,000～¥29,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0625.html">
-    <span class="ph"><img src="img/T0625.jpg" alt="Granja M. Viader｜カカオラット（ボトル入りチョコレートミルク）、チュロス、ホットチョコレート・ドリンク" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">ドリンク　リセウ駅 (L3)</span>
-    <span class="nm">Granja M. Viader</span>
-    <span class="hook">1931年に世界初のボトル入りチョコレートミルクをこの店で考案した</span>
-    
-  </a>
-</li><li class="card">
-  <a href="s/T0083.html">
-    <span class="ph"><img src="img/T0083.jpg" alt="メレンゲ たまプラーザ店（Merengue）｜メレンゲ風ふわふわパンケーキ、ロコモコ、ガーリックシュリンプ・ハワイ" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">ハワイ　たまプラーザ</span>
-    <span class="nm">メレンゲ たまプラーザ店（Merengue）</span>
-    <span class="hook">メレンゲ使用のふわふわパンケーキとロコモコが名物のハワイアン</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0535.html">
-    <span class="ph"><img src="img/T0535.jpg" alt="Ralph's Coffee Omotesando｜ラルフズ チョコレートケーキ、BLATサンドイッチ、カフェラテ・コーヒー" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">コーヒー　明治神宮前駅・表参道駅</span>
-    <span class="nm">Ralph's Coffee Omotesando</span>
-    <span class="hook">NYの人気店「ラ・コロンブ」特別ブレンドのカフェラテ</span>
-    
-  </a>
-</li><li class="card">
-  <a href="s/T0724.html">
-    <span class="ph"><img src="img/T0724.jpg" alt="トラットリア ピッツェリア ラルテ（Trattoria e Pizzeria L'ARTE）｜ナポリピッツァ・パスタ" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">パスタ　三軒茶屋駅</span>
-    <span class="nm">トラットリア ピッツェリア ラルテ（Trattoria e Pizzeria L'ARTE）</span>
-    <span class="hook">ビブグルマン掲載、ピザ百名店4度選出のVPN認定ナポリピッツァ</span>
-    <span class="price">昼 ¥3,000～¥3,999　夜 ¥8,000～¥9,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T1540.html">
-    <span class="ph"><img src="img/T1540.jpg" alt="C&amp;C BREAKFAST OKINAWA｜エッグベネディクト、パンケーキ、アサイーボウル、オリジナルグラノーラ・ブランチ" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">ブランチ　牧志駅</span>
-    <span class="nm">C&amp;C BREAKFAST OKINAWA</span>
-    <span class="hook">牧志公設市場の食材を使うエッグベネディクトと沖縄ハワイ北欧融合の空間</span>
-    <span class="price">昼 ¥1,000～¥1,999</span>
-  </a>
-</li><li class="card">
-  <a href="s/T0250.html">
-    <span class="ph"><img src="img/T0250.jpg" alt="氷おばけ｜マンゴーかき氷、マンゴー&amp;パッションフルーツかき氷など台湾産マンゴーを使ったかき氷・かき氷" loading="lazy" decoding="async" width="640" height="480">
-      </span>
-    <span class="kicker">かき氷　西武新宿駅</span>
-    <span class="nm">氷おばけ</span>
-    <span class="hook">歌舞伎町の居酒屋を間借り、メレンゲの「おばけ」がのるかき氷</span>
-    <span class="price">昼 ¥1,000～¥1,999　夜 ¥1,000～¥1,999</span>
-  </a>
-</li></ul>
-</section>
-
-<section id="genres">
-  <p class="eyebrow">BY GENRE</p>
-  <h2>ジャンルから</h2>
-  <ul class="tags"><li><a href="g/%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3.html">ラーメン<span>298</span></a></li><li><a href="g/%E3%82%AB%E3%83%95%E3%82%A7.html">カフェ<span>131</span></a></li><li><a href="g/%E3%82%B9%E3%82%A4%E3%83%BC%E3%83%84.html">スイーツ<span>129</span></a></li><li><a href="g/%E7%84%BC%E8%82%89.html">焼肉<span>88</span></a></li><li><a href="g/%E3%82%A4%E3%82%BF%E3%83%AA%E3%82%A2%E3%83%B3.html">イタリアン<span>72</span></a></li><li><a href="g/%E5%92%8C%E9%A3%9F%E3%83%BB%E5%AE%9A%E9%A3%9F.html">和食・定食<span>55</span></a></li><li><a href="g/%E8%82%89%E6%96%99%E7%90%86.html">肉料理<span>54</span></a></li><li><a href="g/%E6%B5%B7%E9%AE%AE%E3%83%BB%E9%AD%9A.html">海鮮・魚<span>53</span></a></li><li><a href="g/%E7%94%BA%E4%B8%AD%E8%8F%AF.html">町中華<span>52</span></a></li><li><a href="g/%E3%83%90%E3%83%BC.html">バー<span>51</span></a></li><li><a href="g/%E5%B1%85%E9%85%92%E5%B1%8B.html">居酒屋<span>50</span></a></li><li><a href="g/%E3%81%9D%E3%81%B0%E3%83%BB%E3%81%86%E3%81%A9%E3%82%93.html">そば・うどん<span>46</span></a></li><li><a href="g/%E3%82%A8%E3%82%B9%E3%83%8B%E3%83%83%E3%82%AF%E3%83%BB%E5%90%84%E5%9B%BD%E6%96%99%E7%90%86.html">エスニック・各国料理<span>34</span></a></li><li><a href="g/%E4%B8%AD%E8%8F%AF.html">中華<span>27</span></a></li><li><a href="g/%E3%83%91%E3%83%B3.html">パン<span>26</span></a></li><li><a href="g/%E3%82%AB%E3%83%AC%E3%83%BC.html">カレー<span>22</span></a></li><li><a href="g/%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E3%83%BB%E6%8F%9A%E3%81%92%E7%89%A9.html">とんかつ・揚げ物<span>22</span></a></li><li><a href="g/%E3%83%95%E3%83%AC%E3%83%B3%E3%83%81.html">フレンチ<span>22</span></a></li><li><a href="g/%E5%AF%BF%E5%8F%B8.html">寿司<span>22</span></a></li><li><a href="g/%E9%8D%8B%E3%83%BB%E3%81%97%E3%82%83%E3%81%B6%E3%81%97%E3%82%83%E3%81%B6.html">鍋・しゃぶしゃぶ<span>20</span></a></li><li><a href="g/%E3%81%86%E3%81%AA%E3%81%8E%E3%83%BB%E5%A4%A9%E3%81%B7%E3%82%89.html">うなぎ・天ぷら<span>19</span></a></li><li><a href="g/%E3%83%8F%E3%83%B3%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC.html">ハンバーガー<span>19</span></a></li><li><a href="g/%E7%84%BC%E3%81%8D%E9%B3%A5%E3%83%BB%E4%B8%B2.html">焼き鳥・串<span>19</span></a></li><li><a href="g/%E3%82%B9%E3%83%9A%E3%82%A4%E3%83%B3.html">スペイン<span>11</span></a></li><li><a href="g/%E6%B4%8B%E9%A3%9F.html">洋食<span>8</span></a></li><li><a href="g/%E3%81%8A%E5%A5%BD%E3%81%BF%E7%84%BC%E3%81%8D%E3%83%BB%E3%82%82%E3%82%93%E3%81%98%E3%82%83.html">お好み焼き・もんじゃ<span>7</span></a></li><li><a href="g/%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E3%83%B3%E3%83%80%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0.html">アメリカンダイニング<span>1</span></a></li><li><a href="g/%E3%81%99%E3%81%8D%E7%84%BC%E3%81%8D%E3%83%BB%E3%81%97%E3%82%83%E3%81%B6%E3%81%97%E3%82%83%E3%81%B6.html">すき焼き・しゃぶしゃぶ<span>1</span></a></li><li><a href="g/%E3%81%9D%E3%81%AE%E4%BB%96.html">その他<span>1</span></a></li></ul>
-</section>
-
-<section id="areas">
-  <p class="eyebrow">BY TOWN</p>
-  <h2>街から</h2>
-  <p class="more-link"><a href="areas.html">地図から街を選ぶ</a></p>
-  <ul class="tags"><li><a href="a/%E6%81%B5%E6%AF%94%E5%AF%BF.html">恵比寿<span>94</span></a></li><li><a href="a/%E6%B8%8B%E8%B0%B7.html">渋谷<span>54</span></a></li><li><a href="a/%E9%BA%BB%E5%B8%83%E5%8D%81%E7%95%AA.html">麻布十番<span>46</span></a></li><li><a href="a/%E8%A1%A8%E5%8F%82%E9%81%93%E3%83%BB%E9%9D%92%E5%B1%B1.html">表参道・青山<span>39</span></a></li><li><a href="a/%E4%B8%AD%E7%9B%AE%E9%BB%92.html">中目黒<span>38</span></a></li><li><a href="a/%E4%B8%89%E8%BB%92%E8%8C%B6%E5%B1%8B.html">三軒茶屋<span>37</span></a></li><li><a href="a/%E8%87%AA%E7%94%B1%E3%81%8C%E4%B8%98.html">自由が丘<span>29</span></a></li><li><a href="a/%E5%85%AD%E6%9C%AC%E6%9C%A8.html">六本木<span>28</span></a></li><li><a href="a/%E8%B5%A4%E5%9D%82.html">赤坂<span>27</span></a></li><li><a href="a/%E4%BA%94%E5%8F%8D%E7%94%B0.html">五反田<span>23</span></a></li><li><a href="a/%E7%9B%AE%E9%BB%92.html">目黒<span>23</span></a></li><li><a href="a/%E4%BA%8C%E5%AD%90%E7%8E%89%E5%B7%9D.html">二子玉川<span>23</span></a></li><li><a href="a/%E7%99%BD%E9%87%91%E9%AB%98%E8%BC%AA.html">白金高輪<span>22</span></a></li><li><a href="a/%E5%8E%9F%E5%AE%BF.html">原宿<span>21</span></a></li><li><a href="a/%E9%82%A3%E8%A6%87.html">那覇（沖縄）<span>21</span></a></li><li><a href="a/%E5%BA%83%E5%B0%BE.html">広尾<span>20</span></a></li><li><a href="a/%E6%B1%9F%E3%83%8E%E5%B3%B6.html">江ノ島（神奈川）<span>18</span></a></li><li><a href="a/%E6%BA%9D%E3%81%AE%E5%8F%A3.html">溝の口（神奈川）<span>17</span></a></li><li><a href="a/%E4%BB%A3%E5%AE%98%E5%B1%B1.html">代官山<span>17</span></a></li><li><a href="a/%E4%B8%8B%E5%8C%97%E6%B2%A2.html">下北沢<span>16</span></a></li><li><a href="a/%E8%A5%BF%E9%BA%BB%E5%B8%83.html">西麻布<span>16</span></a></li><li><a href="a/%E3%83%AF%E3%82%A4%E3%82%AD%E3%82%AD.html">ワイキキ（ハワイ）<span>15</span></a></li><li><a href="a/%E6%B5%85%E8%8D%89.html">浅草<span>14</span></a></li><li><a href="a/%E3%81%9F%E3%81%BE%E3%83%97%E3%83%A9%E3%83%BC%E3%82%B6.html">たまプラーザ（神奈川）<span>14</span></a></li><li><a href="a/%E7%A5%9E%E4%BF%9D%E7%94%BA.html">神保町<span>12</span></a></li><li><a href="a/%E6%96%B0%E6%A9%8B.html">新橋<span>11</span></a></li><li><a href="a/%E7%AE%B1%E6%A0%B9%E6%B9%AF%E6%9C%AC.html">箱根湯本（神奈川）<span>11</span></a></li><li><a href="a/%E7%94%B0%E7%94%BA%E3%83%BB%E4%B8%89%E7%94%B0.html">田町・三田<span>11</span></a></li><li><a href="a/%E7%99%BB%E6%88%B8.html">登戸（神奈川）<span>10</span></a></li><li><a href="a/%E6%9D%B1%E4%BA%AC%E3%83%BB%E4%B8%B8%E3%81%AE%E5%86%85.html">東京・丸の内<span>10</span></a></li><li><a href="a/%E9%8A%80%E5%BA%A7.html">銀座<span>10</span></a></li><li><a href="a/%E6%AD%A6%E8%94%B5%E5%B0%8F%E5%B1%B1.html">武蔵小山<span>9</span></a></li><li><a href="a/%E7%A5%9E%E6%A5%BD%E5%9D%82.html">神楽坂<span>9</span></a></li><li><a href="a/%E7%A5%9E%E6%B3%89.html">神泉<span>9</span></a></li><li><a href="a/%E6%B1%A0%E5%B0%BB%E5%A4%A7%E6%A9%8B.html">池尻大橋<span>8</span></a></li><li><a href="a/%E8%92%B2%E7%94%B0.html">蒲田<span>8</span></a></li><li><a href="a/%E5%B7%9D%E5%B4%8E.html">川崎（神奈川）<span>8</span></a></li><li><a href="a/%E5%A4%96%E8%8B%91%E5%89%8D.html">外苑前<span>8</span></a></li><li><a href="a/%E6%9C%89%E6%A5%BD%E7%94%BA.html">有楽町<span>8</span></a></li><li><a href="a/%E5%A4%A7%E4%BA%95%E7%94%BA.html">大井町<span>7</span></a></li></ul>
-  <p class="more-link"><a href="areas.html">ぜんぶの街を見る（101）</a></p>
-</section>
-<section id="numbers">
-  <p class="eyebrow">BY THE NUMBERS</p>
-  <h2>この6年を数字で</h2>
-  <ul class="nums">
-    <li><b>1,360</b><span>軒</span><em>行った店</em></li>
-    <li><b>29</b><span>ジャンル</span><em>いちばん多いのはラーメン</em></li>
-    <li><b>101</b><span>エリア</span><em>3軒以上行った街</em></li>
-    <li><b>87</b><span>軒</span><em>殿堂入り</em></li>
-    <li><b>141</b><span>軒</span><em>また行きたい</em></li>
-    <li><b>1,315</b><span>軒</span><em>口コミを要約した</em></li>
-  </ul>
-  <div class="numrows">
-    <div>
-      <h3>殿堂入りの理由</h3>
-      <ul class="bars"><li><a class="row" href="why/%E3%81%93%E3%81%93%E3%81%A0%E3%81%91%E3%81%AE%E4%B8%80%E5%93%81.html"><span>ここだけの一品</span><i style="width:28%"></i><b>24</b></a></li><li><a class="row" href="why/%E5%BA%97%E3%81%AE%E4%BD%87%E3%81%BE%E3%81%84.html"><span>店の佇まい</span><i style="width:23%"></i><b>20</b></a></li><li><a class="row" href="why/%E3%81%9D%E3%81%AE%E5%9C%9F%E5%9C%B0%E3%81%AE%E5%91%B3.html"><span>その土地の味</span><i style="width:9%"></i><b>8</b></a></li><li><a class="row" href="why/%E5%BA%97%E4%B8%BB%E3%81%AE%E6%89%8B%E4%BB%95%E4%BA%8B.html"><span>店主の手仕事</span><i style="width:2%"></i><b>2</b></a></li></ul>
-    </div>
-    <div>
-      <h3>どこまで行ったか</h3>
-      <ul class="bars"><li><span class="row"><span>都心</span><i style="width:53%"></i><b>726</b></span></li><li><span class="row"><span>23区の外れ・近郊</span><i style="width:21%"></i><b>283</b></span></li><li><span class="row"><span>東京から1時間ほど</span><i style="width:9%"></i><b>123</b></span></li><li><span class="row"><span>遠方</span><i style="width:7%"></i><b>92</b></span></li><li><span class="row"><span>海外</span><i style="width:6%"></i><b>76</b></span></li><li><span class="row"><span>日帰りで行ける遠さ</span><i style="width:4%"></i><b>49</b></span></li></ul>
-    </div>
-  </div>
-</section>
-<section id="about">
-  <p class="eyebrow">ABOUT</p>
-  <h2>この店帳について</h2>
-  <p class="ab">2021年から、行った店をインスタグラムのストーリーに残してきました。それを1軒ずつ数え直して、並べたのがこのサイトです。</p><p class="ab">店は東京とその周りが中心。写真はすべて自分で撮ったもので、行っていない店は1軒も載せていません。</p><p class="ab">並べる基準は点数ではなく、「また行きたいか」と「わざわざ行く理由があるか」です。点数と口コミの要約は、参考として添えているだけです。</p>
-  
 </section>
 
 <script src="data/shops.js?v=c02c5ee6"></script>
@@ -631,7 +497,7 @@ const ASK_URL = "";
 const YOMI = [[/寿司|鮨|鮓/g, "すし"], [/蕎麦/g, "そば"], [/饂飩/g, "うどん"], [/拉麺/g, "らーめん"],
   [/珈琲/g, "こーひー"], [/咖喱|咖哩/g, "かれー"], [/餃子/g, "ぎょうざ"], [/天麩羅/g, "てんぷら"],
   [/焼き?鳥/g, "やきとり"], [/焼き?肉/g, "やきにく"], [/中華そば/g, "ちゅうかそば"], [/炉端/g, "ろばた"],
-  [/温泉/g, "おんせん"], [/銭湯/g, "せんとう"], [/浴場/g, "よくじょう"], [/風呂/g, "ふろ"],
+  [/ぎょーざ|ギョーザ|ギョウザ/g, "ぎょうざ"], [/つけめん|ツケメン/g, "つけ麺"], [/温泉/g, "おんせん"], [/銭湯/g, "せんとう"], [/浴場/g, "よくじょう"], [/風呂/g, "ふろ"],
   [/健康/g, "けんこう"], [/湯/g, "ゆ"], [/([一-龥])[ヶケヵ](?=[一-龥])/g, "$1が"]];
 const KANJI = { 燈: "灯", 龍: "竜", 齋: "斎", 齊: "斉", 廣: "広", 邊: "辺", 邉: "辺", 澤: "沢", 櫻: "桜",
   濱: "浜", 國: "国", 藝: "芸", 麵: "麺", 燒: "焼", 圓: "円", 萬: "万", 舖: "舗", 舘: "館", 醬: "醤",
@@ -659,6 +525,13 @@ const TOWN_YOMI = {};
   + "こうえんじ 高円寺,たかだのばば 高田馬場,ばば 高田馬場,にほんばし 日本橋,つきしま 月島,なかの 中野,うえの 上野,つきじ 築地,かまくら 鎌倉,おだわら 小田原,"
   + "きょうと 京都,おおさか 大阪,おきなわ 沖縄,ほっかいどう 北海道,さっぽろ 札幌,ふくおか 福岡,はかた 博多,なごや 名古屋,かながわ 神奈川,ちば 千葉,さいたま 埼玉,しずおか 静岡")
   .split(",").forEach((x) => { const [y, t] = x.split(" "); TOWN_YOMI[kana(y)] = kana(t); });
+const ROMA = { きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",しょ:"sho",ちゃ:"cha",ちゅ:"chu",ちょ:"cho",にゃ:"nya",にゅ:"nyu",にょ:"nyo",ひゃ:"hya",ひゅ:"hyu",ひょ:"hyo",みゃ:"mya",みゅ:"myu",みょ:"myo",りゃ:"rya",りゅ:"ryu",りょ:"ryo",ぎゃ:"gya",ぎゅ:"gyu",ぎょ:"gyo",じゃ:"ja",じゅ:"ju",じょ:"jo",ぢゃ:"ja",びゃ:"bya",びゅ:"byu",びょ:"byo",し:"shi",ち:"chi",つ:"tsu",ふ:"fu",じ:"ji",ぢ:"ji",づ:"zu",ん:"n",を:"o" };
+[["", "あいうえお"], ["k", "かきくけこ"], ["s", "さしすせそ"], ["t", "たちつてと"], ["n", "なにぬねの"], ["h", "はひふへほ"], ["m", "まみむめも"], ["y", "や ゆ よ"], ["r", "らりるれろ"], ["w", "わ"],
+  ["g", "がぎぐげご"], ["z", "ざじずぜぞ"], ["d", "だぢづでど"], ["b", "ばびぶべぼ"], ["p", "ぱぴぷぺぽ"]]
+  .forEach(([c, row]) => [...row].forEach((k, i) => { if (k !== " " && !ROMA[k]) ROMA[k] = c + "aiueo"[i]; }));
+const roma = (t) => { let o = ""; for (let i = 0; i < t.length;) { const two = ROMA[t.slice(i, i + 2)]; if (t[i] === "っ") { o += (ROMA[t.slice(i + 1, i + 3)] || ROMA[t[i + 1]] || "")[0] || ""; i++; } else if (two && t.length > i + 1) { o += two; i += 2; } else { o += ROMA[t[i]] || ""; i++; } } return o; };
+for (const [y, t] of Object.entries(TOWN_YOMI)) if (/^[ぁ-ん]{3,}$/.test(y)) { const r = roma(y); if (r.length > 3) { TOWN_YOMI[r] = t; TOWN_YOMI[r.replace(/ou|oo/g, "o").replace(/uu/g, "u")] = t; } }
+const SCENE = [[/^(ひとり|1人|一人|おひとりさま|お一人様)/, "ひとり"], [/^デート/, "!デートに向かない"]];
 
 function dist(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -714,6 +587,11 @@ function makeFinder(D) {
       }
       return { kind: "place", hit };
     }
+    const sn = SCENE.find(([re]) => re.test(raw.normalize("NFKC").trim()));
+    if (sn && X.some((x) => x.s.sc)) {
+      for (const x of X) { const sc = x.s.sc || ""; if (sn[1][0] === "!" ? !sc.includes(sn[1].slice(1)) : sc.includes(sn[1])) put(x, x.s.w ? 0 : 1); }
+      if (hit.size) return { kind: "cat", hit };
+    }
     if (CATS.has(typed)) {
       for (const x of X) {
         if (x.cats.includes(typed)) put(x, 0);
@@ -730,6 +608,7 @@ function makeFinder(D) {
       else if (typed.length > 1 && x.cats.some((c) => c.includes(typed))) put(x, 3);
       else if (typed.length > 1 && x.e.includes(typed)) put(x, 4);
     }
+    if (!hit.size && /^お./.test(raw)) return word(raw.slice(1));          // お寿司・お好み焼き
     return hit.size ? { kind: "text", hit } : null;
   }
   function split(raw) {
@@ -750,7 +629,8 @@ function makeFinder(D) {
     let like = false, hits = [];
     const whole = kana(text);
     const asOne = words.length > 1 || asName ? X.filter((x) => whole && (x.n.includes(whole) || x.al.includes(whole))) : [];
-    if (asOne.length) hits = [{ kind: "text", hit: new Map(asOne.map((x) => [x.s, x.n.startsWith(whole) ? 0 : 1])) }];
+    const parts = words.length > 1 && !asName && words.every((w) => { const h = word(w); return h && h.kind !== "text"; });
+    if (asOne.length && !parts) hits = [{ kind: "text", hit: new Map(asOne.map((x) => [x.s, x.n.startsWith(whole) ? 0 : 1])) }];
     else for (const w of words) {
       const h = word(w);
       if (h) { hits.push(h); continue; }
@@ -877,6 +757,7 @@ function explainPicked(f) {
   if (f.day != null) p.push(["d", WEEK[f.day] + "曜"]);
   if (f.min != null) p.push(["t", esc($("#pTime").selectedOptions[0].textContent)]);
   if (f.scene) p.push(["sc", esc($("#pScene").selectedOptions[0].textContent)]);
+  if (mode !== "全部") p.push(["f", mode === "理由" ? "殿堂" : "★ また行きたい店"]);
   if (f.name) p.push(["q", "「" + esc($("#q").value.trim()) + "」"]);
   return p;
 }
@@ -904,17 +785,16 @@ function matchPicked(s, f) {
 }
 
 let shown = 24, list = [], openMark = null;
-let mode = "理由", touched = false;
+let mode = "全部";
 let nameOnly = false;                    // 「横浜」を場所ではなく店名として探し直すとき
 const MODES = ["理由", "推し", "全部"];
-const active = () => !!$("#q").value.trim() || Object.values(PICKS).some((el) => $(el) && $(el).value);
+const active = () => mode !== "全部" || !!$("#q").value.trim() || Object.values(PICKS).some((el) => $(el) && $(el).value);
 function showMode() {
   document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.f === mode)));
 }
 function search(keep) {
   const f = picked();
   const on = active();
-  if (!touched) mode = on ? "全部" : "理由";
   showMode();
   const base = D.filter((s) => matchPicked(s, f));
   // 店名を打ったときは「殿堂」「推し」の絞りを外して全部から探す。
@@ -924,7 +804,7 @@ function search(keep) {
   let note = "";
   if (!list.length) {
     note = base.length
-      ? `「${mode === "理由" ? "殿堂" : "また行きたい店"}」の中にはありませんでした。「全部」に切り替えると${base.length}軒あります`
+      ? `「${mode === "理由" ? "殿堂" : "また行きたい店"}」の中にはありませんでした。<button type="button" class="cond go" data-k="f">ぜんぶの店から見る（${base.length}軒）</button>`
       : f.name && !f.name.score.size
         ? (f.name.kinds.length > 1 ? "この組み合わせの店はありませんでした。言葉を1つ減らすと見つかるかもしれません" : "見つかりませんでした。行ったことのない街か、店名が少し違うのかもしれません")
         : "この条件では見つかりませんでした。上の条件の × を押して、どれか外してみてください";
@@ -934,14 +814,13 @@ function search(keep) {
   list.sort((a, b) => sc(a) - sc(b)
     || (f.day != null && f.min != null ? openAt(b, f.day, f.min) - openAt(a, f.day, f.min) : 0)
     || (b.w - a.w) || (b.s - a.s));
-  const p = explainPicked(f);
+  const p = explainPicked(f), pp = p.filter(([k]) => k !== "q");      // 打った言葉は検索欄に見えているので、札にはしない
   $("#qc").hidden = !$("#q").value.trim();
-  $("#how").innerHTML = (p.length
-    ? '<span class="hint">この条件で：</span>'
-      + p.map(([k, label]) => `<button type="button" class="cond" data-k="${k}" title="この条件を外す">${label}<span aria-hidden="true">×</span></button>`).join("")
-      + (p.length > 1 ? '<button type="button" class="cond all" data-k="*">ぜんぶ外す</button>' : "")
+  $("#how").innerHTML = (pp.length
+    ? pp.map(([k, label]) => `<button type="button" class="cond" data-k="${k}" title="この条件を外す">${label}<span aria-hidden="true">×</span></button>`).join("")
+      + (pp.length > 1 ? '<button type="button" class="cond all" data-k="*">ぜんぶ外す</button>' : "")
     : "")
-    + (f.name && f.name.sameName ? `<button type="button" class="cond alt" data-k="name">店名に「${esc($("#q").value.trim())}」が付く、別の場所の店（${f.name.sameName}）</button>` : "")
+    + (f.name && f.name.sameName ? `<button type="button" class="cond alt" data-k="name">店名が「${esc($("#q").value.trim())}」の店も見る（${f.name.sameName}）</button>` : "")
     + (note ? '<span class="loose">' + note + "</span>" : "");
   // 曜日か時間を選んだときだけ、開いているかの札を出す
   openMark = (f.day != null || f.min != null)
@@ -951,6 +830,9 @@ function search(keep) {
   // 探しているあいだは、下に続く「今月の10軒」「また行きたい店」をしまう。
   // 結果のすぐ下に関係のない街の店が並ぶと、それも結果に見える
   document.body.classList.toggle("searching", on);
+  const n = p.filter(([k]) => k !== "q").length;
+  $("#siftn").textContent = n || ""; $("#siftn").hidden = !n;
+  $("#sgo").textContent = !on ? "閉じる" : list.length ? `${list.length}軒を見る` : "この条件の店はありません"; $("#sreset").hidden = !n;
   if (!keep) shown = 24;
   render();
 }
@@ -958,19 +840,15 @@ function search(keep) {
 function render() {
   // 数字だけだと、検索が効いたのか分からない。言葉にして出す
   $("#qc").hidden = !$("#q").value.trim();
-  $("#count").innerHTML = list.length === 0 ? "0軒"
-    : active() ? `${explainPicked(picked()).map(([, x]) => x).join("・")}　<b>${list.length}軒</b>`
-      : `<b>${list.length}軒</b>を出しています`;
+  $("#count").innerHTML = list.length ? `<b>${list.length}軒</b>` : "";
   $("#results").innerHTML = list.slice(0, shown).map((s) => '<li class="card"><a href="s/' + s.i + '.html">'
     + '<span class="ph">' + (s.f ? '<img src="img/' + s.f + '" alt="' + esc(s.n) + '" loading="lazy" width="640" height="480">' : '<span class="noph">写真なし</span>')
     + (s.s ? '<span class="mypick">★</span>' : "") + '</span>'
     + '<span class="kicker">' + esc(s.b || s.g) + (s.t || s.r ? "　" + esc(s.t || s.r) : "") + "</span>"
     + '<span class="nm">' + esc(s.n) + "</span>"
-    + ((s.y || openMark) ? '<span class="tags">'
-      + (openMark ? openMark(s) : "")
-      + (s.y ? s.y.split("・").map((x) => "<i>" + esc(x) + "</i>").join("") : "") + "</span>" : "")
+    + (openMark && openMark(s) ? '<span class="tags">' + openMark(s) + "</span>" : "")
     + (s.wy ? '<span class="hook">' + esc(s.wy) + "</span>" : s.h ? '<span class="hook">' + esc(s.h) + "</span>" : "")
-    + (s.p ? '<span class="price">' + esc(s.p) + "</span>" : "")
+    + (s.p ? '<span class="price">' + s.p.split("　").map((x) => "<span>" + esc(x) + "</span>").join(" ") + "</span>" : "")
     + "</a></li>").join("");
   $("#more").hidden = list.length <= shown;
   $("#more").textContent = "もっと見る（残り " + (list.length - shown) + "店）";
@@ -983,7 +861,7 @@ function syncUrl() {
     const p = new URLSearchParams();
     if ($("#q").value.trim()) p.set("q", $("#q").value.trim());
     for (const [k, el] of Object.entries(PICKS)) if ($(el).value) p.set(k, $(el).value);
-    if (touched) p.set("f", mode);          // 自分で押したときだけ残す
+    if (mode !== "全部") p.set("f", mode);
     const s = p.toString();
     history.replaceState(history.state, "", s ? "?" + s : location.pathname);
   }, 400);
@@ -994,15 +872,15 @@ function readUrl() {
   if (p.get("q")) $("#q").value = p.get("q");
   for (const [k, el] of Object.entries(PICKS)) if (p.get(k)) $(el).value = p.get(k);
   // 前の版が作ったURL（f=なし）も読めるようにしておく
-  if (p.has("f")) { touched = true; mode = MODES.includes(p.get("f")) ? p.get("f") : "全部"; }
+  if (p.has("f")) { mode = MODES.includes(p.get("f")) ? p.get("f") : "全部"; }
 }
-const toResults = () => $("#count").scrollIntoView({ behavior: "smooth", block: "start" });
+const toResults = () => scrollTo({ top: 0, behavior: "smooth" });
 
 $("#q").oninput = () => { nameOnly = false; search(); syncUrl(); };
-$("#luck").onclick = () => { const s = list[Math.floor(Math.random() * list.length)]; if (s) location.href = "s/" + s.i + ".html"; };
+$("#luck").onclick = () => { const l = D.filter((s) => s.w), s = l[Math.floor(Math.random() * l.length)]; if (s) location.href = "s/" + s.i + ".html"; };
 $("#more").onclick = () => { shown += 48; render(); };
 document.querySelectorAll(".chip").forEach((b) => {
-  b.onclick = () => { touched = true; mode = b.dataset.f; search(); syncUrl(); };
+  b.onclick = () => { mode = b.dataset.f; search(); syncUrl(); };
 });
 $("#qf").addEventListener("submit", () => { $("#q").blur(); search(); toResults(); });
 $("#qc").onclick = () => { $("#q").value = ""; nameOnly = false; $("#q").focus(); search(); syncUrl(); };
@@ -1011,11 +889,17 @@ $("#how").addEventListener("click", (e) => {
   const b = e.target.closest(".cond"); if (!b) return;
   const k = b.dataset.k;
   if (k === "name") nameOnly = true;
-  else if (k === "*") { for (const el of Object.values(PICKS)) if ($(el)) $(el).value = ""; $("#q").value = ""; nameOnly = false; }
+  else if (k === "*") { for (const el of Object.values(PICKS)) if ($(el)) $(el).value = ""; $("#q").value = ""; nameOnly = false; mode = "全部"; }
+  else if (k === "f") mode = "全部";
   else if (k === "q") { $("#q").value = ""; nameOnly = false; }
   else $(PICKS[k]).value = "";
   search(); syncUrl();
 });
+const sheet = $("#sheet");
+$("#sift").onclick = () => { sheet.showModal(); document.body.classList.add("sheeton"); };
+sheet.addEventListener("close", () => { document.body.classList.remove("sheeton"); if (active()) scrollTo({ top: 0, behavior: "instant" }); });
+sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+$("#sreset").onclick = () => { for (const el of Object.values(PICKS)) $(el).value = ""; mode = "全部"; search(); syncUrl(); };
 readUrl();
 try {
   const back = JSON.parse(sessionStorage.getItem("find") || "null");
@@ -1030,18 +914,12 @@ function openHash() {
   const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!t || !document.body.classList.contains("searching") || t.offsetParent) return;
   for (const el of Object.values(PICKS)) if ($(el)) $(el).value = "";
-  $("#q").value = ""; nameOnly = false; touched = false;
+  $("#q").value = ""; nameOnly = false; mode = "全部";
   search(); syncUrl();
   t.scrollIntoView({ behavior: "instant", block: "start" });
 }
 addEventListener("hashchange", openHash);
 document.querySelectorAll('header.site a[href*="#"]').forEach((a) => a.addEventListener("click", () => setTimeout(openHash, 0)));
-
-if (active()) {
-  const nav = performance.getEntriesByType("navigation")[0];
-  if ((!nav || nav.type === "navigate") && !location.hash) $("#qf").scrollIntoView({ behavior: "instant", block: "start" });
-}
-
 
 
 const askBox = document.getElementById("askBox");
@@ -1161,10 +1039,10 @@ if (askBox && typeof ASK_URL === "string" && ASK_URL) {
 </main>
 <footer class="site">
   <p class="fname">チョイソの店帳</p>
-  <p class="ftag">6年かけて歩いた店の記録</p>
+  <p class="flinks"><a href="feature/index.html">特集</a><a href="worth.html">殿堂</a><a href="genres.html">ジャンル</a><a href="areas.html">街</a><a href="about.html">この店帳について</a></p>
   <p class="note">写真はすべて自分で撮ったものです。予算・定休日・営業状況は調べた時点のもので変わることがあるので、行く前にお店の公式情報で確かめてください。誤りがあれば直します。</p>
 </footer>
-<nav class="tabs" aria-label="おもなページ"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>店を探す</a><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21z"/><circle cx="12" cy="9.700" r="2.400"/></svg>地図</a><a href="saved.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.300 4.600 13a4.900 4.900 0 0 1 0-7 4.900 4.900 0 0 1 7 0l.4.5.4-.5a4.900 4.900 0 0 1 7 7z"/></svg>行きたい<b id="wantn" hidden></b></a><a href="feature/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500h10.500a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2zM17.500 8H20v10a2 2 0 0 1-2 2M8 8.500h6M8 12h6M8 15.500h4"/></svg>特集</a><a href="spa/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c0 3.900 3.600 6 8 6s8-2.100 8-6M8.500 13c-1.800-2.300 1.700-3.700 0-6.500M12 13c-1.800-2.800 1.700-4.700 0-9M15.500 13c-1.800-2.300 1.700-3.700 0-6.500"/></svg>湯帳</a></nav>
+<nav class="tabs" aria-label="おもなページ"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>探す</a><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21z"/><circle cx="12" cy="9.700" r="2.400"/></svg>地図</a><a href="saved.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.300 4.600 13a4.900 4.900 0 0 1 0-7 4.900 4.900 0 0 1 7 0l.4.5.4-.5a4.900 4.900 0 0 1 7 7z"/></svg>行きたい<b id="wantn" hidden></b></a><a href="spa/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c0 3.900 3.600 6 8 6s8-2.100 8-6M8.500 13c-1.800-2.300 1.700-3.700 0-6.500M12 13c-1.800-2.800 1.700-4.700 0-9M15.500 13c-1.800-2.300 1.700-3.700 0-6.500"/></svg>湯帳</a></nav>
 
 </body>
 </html>

@@ -1,5 +1,6 @@
 :root {
-  --ground: #0b0a09; --panel: #141416; --ink: #f0ece5; --ink-2: #b3ada2; --ink-3: #7d786f;
+  color-scheme: dark;
+  --ground: #0b0a09; --panel: #141416; --ink: #f0ece5; --ink-2: #b3ada2; --ink-3: #979084;
   --line: #26262a; --gold: #c2a15c; --gold-soft: #4a3c1f;
   --serif: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
@@ -1129,4 +1130,245 @@ button, .chip, .tabs a, .want { touch-action: manipulation; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .14s; }
   .tabs { view-transition-name: tabs; }
   header.site { view-transition-name: bar; }
+}
+
+/* ==================================================================
+   単純にする層（12/24）。
+   使ってみて「目次が分かりにくい・もっと単純な方がいい」となったところを、まとめて引き算した。
+     ・目次は1種類。スマホは下の4つ、広い画面は上の5つ。両方は出さない
+     ・探す条件はふだん出さない（「絞り込み」の一枚にしまう）
+     ・スマホの一覧は、1画面に1軒の大きな札から、5軒見渡せる行に
+     ・金色は「押せる・選んでいる」所だけ。ただの説明は灰色に
+   ================================================================== */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+header.site .bar { align-items: center; }
+header.site nav { margin-left: auto; gap: 26px; font-size: 13.5px; letter-spacing: .04em; }
+header.site nav a { color: var(--ink-2); padding: 8px 0; }
+header.site nav a[aria-current] { color: var(--ink); }
+header.site nav a[aria-current]::after { transform: none; }
+.card .kicker, .issues .kicker, .mp i { color: var(--ink-3); letter-spacing: .04em; font-size: 12px; }
+.card .nm { font-size: 16.5px; letter-spacing: .02em; }
+.sec-lead { letter-spacing: 0; }
+section { padding-block: 44px 0; }
+main > section > h2, .home h2 { font-size: 21px; letter-spacing: .03em; margin-bottom: 16px; }
+.tags a, .chip { letter-spacing: .02em; }
+.tags a { border-radius: 999px; padding: 10px 17px; }
+.links a, .mbtns button, .mbtns a, .more, .acts > *, .searchbar { border-radius: 10px; }
+.card .ph { border-radius: 10px; }
+.card .ph::after { display: none; }
+.facts th { color: var(--ink-3); letter-spacing: .04em; font-size: 12.5px; }
+.voice, .official { border-radius: 14px; border: 0; }
+.voice .scores { margin-top: 4px; }
+
+/* 探す */
+.search { padding-block: 22px 0; }
+.search .top { font-size: 26px; margin-bottom: 16px; }
+.search .top span { display: block; margin-top: 6px; font: 400 13px/1.6 var(--sans); letter-spacing: 0; color: var(--ink-3); }
+.sbar { display: flex; gap: 10px; max-width: 720px; }
+.sbar .searchbar { flex: 1; min-width: 0; border-radius: 14px; background: #1c1916; border-color: transparent; }
+.sbar .searchbar:focus-within { border-color: var(--gold); }
+.searchbar input:focus-visible { outline: 0; }
+.sift { position: relative; flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 18px; border: 0; border-radius: 14px; cursor: pointer;
+  font: 500 14px/1 var(--sans); color: var(--ink); background: #1c1916; }
+.sift svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.sift b { min-width: 20px; padding: 0 5px; font: 700 12px/20px var(--sans); text-align: center; color: #17140c; background: var(--gold); border-radius: 10px; }
+.how { gap: 8px; margin: 0; min-height: 0; }
+.how:not(:empty) { margin-top: 14px; }
+.how .cond { border-radius: 999px; min-height: 38px !important; padding: 0 14px; font-size: 13px; }
+.search .count { border: 0; margin: 18px 0 2px; padding: 0; font-size: 15px; }
+.search .count b { color: var(--ink); }
+body:not(.searching) .search .count, body:not(.searching) #results, body:not(.searching) #more { display: none; }
+body.searching .home { display: none; }
+#results { margin-top: 14px; }
+
+/* 絞り込みの一枚。スマホは下から、広い画面は真ん中に */
+.sheet { width: min(520px, 100%); max-width: none; max-height: 88svh; margin: auto; padding: 0; border: 0; border-radius: 20px; color: var(--ink); background: #1a1714; overflow: auto; overscroll-behavior: contain; }
+.sheet::backdrop { background: rgba(0,0,0,.6); }
+.sheet form { padding: 8px 20px 0; }
+.shead { display: flex; align-items: center; justify-content: space-between; margin: 0 -8px 6px 0; }
+.shead b { font: 700 18px/1 var(--serif); }
+.sx { width: 48px; height: 48px; border: 0; background: none; color: var(--ink-2); font: 400 24px/1 var(--sans); cursor: pointer; }
+.sheet .picks { grid-template-columns: 1fr 1fr; gap: 16px 12px; margin: 0; }
+.sheet .picks label span { font-size: 12.5px; letter-spacing: 0; color: var(--ink-2); }
+.sheet .picks select { border-radius: 10px; background-color: #26221d; border-color: transparent; min-height: 48px; }
+.sheet .filters { margin: 22px 0 0; }
+.sheet .chip { min-height: 44px; }
+.sheet .spa-filter { display: flex; margin: 16px 0 0; font-size: 14px; color: var(--ink); min-height: 32px; }
+.sfoot { position: sticky; bottom: 0; display: flex; gap: 10px; margin: 18px -20px 0; padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, #1a1714 14px); }
+.sfoot button { min-height: 52px; border: 0; border-radius: 14px; font: 500 14px/1 var(--sans); cursor: pointer; }
+#sreset { padding: 0 18px; color: var(--ink-2); background: #26221d; }
+#sgo { flex: 1; font-weight: 700; font-size: 15px; color: #17140c; background: var(--gold); }
+.sheeton { overflow: hidden; }
+
+/* トップの棚 */
+.home h2, .related h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.all { flex: none; font: 500 13px/1 var(--sans); letter-spacing: 0; color: var(--gold); text-decoration: none; padding: 14px 0 14px 12px; margin: -14px 0; }
+.home .hero { margin-top: 20px; }
+.heroStage { height: min(56svh, 560px); }
+.htitle { margin: 0; font: 700 clamp(30px, 5.500vw, 52px)/1.3 var(--serif); letter-spacing: .06em; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 18px 14px; }
+.tiles a { display: block; text-decoration: none; }
+.tiles img { aspect-ratio: 1; object-fit: cover; border-radius: 14px; background: var(--panel); }
+.tiles b { font: 500 13.5px/1.4 var(--sans); display: inline-block; margin-top: 8px; }
+.tiles i { font: 400 12px/1 var(--sans); color: var(--ink-3); margin-left: 6px; }
+.banner { position: relative; display: block; overflow: hidden; border-radius: 16px; text-decoration: none; }
+.banner img { height: min(46vw, 340px); object-fit: cover; filter: brightness(.8); }
+.banner span { position: absolute; inset: auto 0 0; padding: 60px 20px 18px; background: linear-gradient(transparent, rgba(8,7,6,.9)); }
+.banner b { display: block; font: 700 21px/1.45 var(--serif); }
+.banner i { font: 400 13px/1 var(--sans); color: var(--ink-2); }
+.lucky { margin: 48px 0 0; text-align: center; }
+.lucky button { min-height: 52px; padding: 0 28px; font: 500 14px/1 var(--sans); color: var(--ink); background: #1c1916; border: 0; border-radius: 26px; cursor: pointer; }
+.gomap { margin: 18px 0 0; }
+.gomap a { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 20px 0 16px; border-radius: 14px; background: #1c1916; text-decoration: none; font: 500 14px/1 var(--sans); }
+.gomap svg { width: 21px; height: 21px; fill: none; stroke: var(--gold); stroke-width: 1.7; }
+.plainhead { padding-block: 30px 20px; }
+.plainhead h1, .maphead h1, .listband .heroText h1 { font-size: clamp(26px, 4vw, 40px); }
+.about #about { margin-top: 0; border: 0; }
+.flinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; margin: 0 0 18px; }
+.flinks a { padding: 13px 12px; font-size: 13px; color: var(--ink-2); text-decoration: none; }
+
+/* 横に送る棚。広い画面では2段の格子にして、送らせない */
+@media (min-width: 801px) {
+  .shelf { grid-template-columns: repeat(4, 1fr); gap: 28px 20px; }
+  .shelf .card:nth-child(n+9) { display: none; }
+  .worthy .shelf .card:nth-child(n+9) { display: block; }
+}
+@media (max-width: 800px) {
+  .cards.shelf { display: flex; gap: 14px; margin-inline: -20px; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 20px; scrollbar-width: none; }
+  .cards.shelf::-webkit-scrollbar { display: none; }
+  .shelf .card { flex: 0 0 164px; scroll-snap-align: start; }
+  .shelf .card .ph { aspect-ratio: 1; }
+  .shelf .card .kicker { margin-top: 10px; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shelf .card .nm { font-size: 14.5px; line-height: 1.5; margin-top: 2px; }
+  .shelf .card :is(.hook, .price, .tags, .men, .whytag) { display: none; }
+  .home .tiles { display: flex; margin-inline: -20px; padding: 0 20px 4px; gap: 12px; overflow-x: auto; scrollbar-width: none; }
+  .home .tiles::-webkit-scrollbar { display: none; }
+  .home .tiles li { flex: 0 0 92px; }
+  .home .tiles b { font-size: 12.5px; }
+  .home .tiles i { display: none; }
+  .tiles.wrap { grid-template-columns: repeat(3, 1fr); }
+  .home .heroStage { height: min(40svh, 340px); }
+  .home .hero::after { display: none; }
+  .htitle { font-size: 27px; }
+
+  /* 上の帯は、いまどこに居るか（と戻る）だけ */
+  header.site nav { display: none; }
+  .tabs { grid-template-columns: repeat(4, 1fr); }
+  .tabs a { font-size: 11px; color: var(--ink-2); }
+  section { padding-block: 34px 0; }
+  .search { padding-block: 10px 0; }
+  .searchbar input { padding-block: 12px; }
+  .sbar .searchbar { padding-right: 4px; }
+  .sift { min-height: 50px; padding: 0 14px; }
+  .sift span { display: none; }
+  .sift b { position: absolute; top: -5px; right: -5px; }
+  .sheet { width: 100%; margin: auto 0 0; border-radius: 20px 20px 0 0; }
+  .sheet[open] { animation: up .22s cubic-bezier(.2,.8,.3,1); }
+}
+@keyframes up { from { transform: translateY(40%); opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .sheet[open] { animation: none; } }
+
+/* スマホの一覧は行に。写真は左、文字は右。5軒ほど一度に見渡せる */
+@media (max-width: 700px) {
+  .cards:not(.shelf):not(.big) { gap: 0; }
+  .cards:not(.shelf):not(.big) .card { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .cards:not(.shelf):not(.big) .card:last-child { border-bottom: 0; }
+  .cards:not(.shelf):not(.big) .card > :is(a, span) { grid-template-columns: 108px minmax(0, 1fr); grid-template-rows: repeat(7, auto) 1fr; column-gap: 14px; padding-right: 34px; align-items: start; }
+  .cards:not(.shelf):not(.big) .card > :is(a, span) > * { grid-column: 2; }
+  .cards:not(.shelf):not(.big) .card > :is(a, span) > .ph { grid-column: 1; grid-row: 1 / -1; aspect-ratio: 1; }
+  .cards:not(.shelf):not(.big) .kicker { order: 0; margin: 0; font-size: 12px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cards:not(.shelf):not(.big) .nm { font-size: 16px; line-height: 1.45; margin-top: 1px; }
+  .cards:not(.shelf):not(.big) .hook { font-size: 12.5px; line-height: 1.6; margin-top: 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .cards:not(.shelf):not(.big) .price { font-size: 12px; line-height: 1.5; margin-top: 4px; }
+  .cards:not(.shelf):not(.big) :is(.men, .whytag) { justify-self: start; margin-top: 5px; }
+  .cards:not(.shelf):not(.big) .tags { margin-top: 5px; }
+  .cards:not(.shelf):not(.big) .want { left: auto; right: -12px; top: 8px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .cards:not(.shelf):not(.big) .want svg { stroke: var(--ink-3); }
+  .cards:not(.shelf):not(.big) .want[aria-pressed="true"] svg { stroke: var(--gold); }
+  .cards:not(.shelf):not(.big) .mypick { top: 5px; right: 7px; font-size: 13px; }
+  .listband .heroPhotos { height: 150px; }
+  .listnav { padding-block: 18px 0; }
+  .listnav + section { padding-block: 26px 0; }
+  .worthy { margin-bottom: 0; padding-bottom: 0; border: 0; }
+}
+
+/* 店ページ。写真 → 名前 → 保存・行き方 → 行くのに要ること、の順 */
+.store { padding-top: 0; }
+.quick { margin-top: 8px; }
+.quick th { width: 6em; }
+.quick tr:last-child td { border-bottom: 1px solid var(--line); }
+.store > section { padding-block: 40px 0; }
+.store > .voice, .store > .official { padding: 24px 22px; margin-top: 40px; }
+.deep .facts { margin-top: 0; }
+.store .links:empty { display: none; }
+.store .head { border-bottom: 0; }
+.related h2 { font-size: 19px; }
+@media (max-width: 800px) {
+  .store .cover img { width: 100%; max-height: 52svh; object-fit: cover; border-radius: 0; }
+  .store .head { padding: 22px 0 10px; }
+  .store .head h1 { font-size: 27px; line-height: 1.4; }
+  .store .hook { margin-top: 12px; padding-left: 0; font-size: 15.5px; line-height: 1.8; color: var(--ink-2); }
+  .store .hook::before { display: none; }
+  .store .story { font-size: 15px; line-height: 2; }
+  .acts > * { flex-direction: column; min-height: 66px; gap: 7px; border: 0; background: #1c1916; font-size: 12.5px; }
+  .acts [aria-pressed="true"] { color: var(--gold); }
+}
+
+/* 地図 */
+.mswitch { flex: none; display: flex; padding: 3px; border-radius: 18px; background: #2b2721; font: 500 13px/1 var(--sans); }
+.mswitch > * { display: grid; place-items: center; min-width: 38px; height: 34px; border-radius: 16px; text-decoration: none; color: var(--ink-2); font-weight: 500; }
+.mswitch b { background: var(--gold); color: #17140c; font-weight: 700; }
+.mlist .t i { font-size: 12px; } .mlist .t u { font-size: 12px; }
+@media (max-width: 800px) {
+  .mapapp header.site { display: none; }
+  .mapapp .maphead { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+  .mapapp .maphead .searchbar { padding-right: 6px; }
+  .mapapp .mbtns #mfit { display: none; }
+  .mapapp:not(.aslist) .mbar { left: 12px; right: auto; gap: 0; pointer-events: auto; background: rgba(20,19,18,.94); border-radius: 20px; box-shadow: 0 2px 8px rgba(40,30,10,.3); }
+  .mapapp:not(.aslist) .mbar span, .mapapp:not(.aslist) .mbar button { min-height: 40px; background: none; box-shadow: none; }
+  .mapapp:not(.aslist) .mbar #masl { padding-left: 2px; font-weight: 700; }
+  /* 札の中は、値段と「くわしく」が重なっていた。札そのものが押せるので、丸い矢印だけにする */
+  .mapapp:not(.aslist) .mrow .go { right: 10px; bottom: 10px; width: 36px; min-height: 36px; padding: 0; justify-content: center; font-size: 0; border: 0; background: #2b2721; border-radius: 50%; }
+  .mapapp:not(.aslist) .mrow .go::after { content: ""; width: 8px; height: 8px; margin-left: -3px; border: solid var(--gold); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+  .mapapp:not(.aslist) .mrow u { left: 120px; right: 54px; bottom: 12px; max-width: none; font-size: 11.5px; line-height: 1.45; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .mapapp.aslist .mlist { padding-top: calc(112px + env(safe-area-inset-top, 0px)); }
+}
+@media (max-width: 360px) { .mapapp:not(.aslist) .mrow .ln { display: none; } }
+/* 横に倒したスマホとタブレット。写真と名前を左右に並べる */
+@media (min-width: 801px) and (max-width: 1039px) {
+  .store:has(> .cover) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: center; padding-top: 20px; }
+  .store:has(> .cover) > * { grid-column: 1 / -1; min-width: 0; }
+  .store:has(> .cover) > .cover { grid-column: 2; grid-row: 1; margin: 0; }
+  .store:has(> .cover) > .head { grid-column: 1; grid-row: 1; padding: 0; }
+}
+/* 広い画面の地図。題と説明を畳んで、検索・ボタン・地図だけにする（前は地図が画面の下4割しか無かった） */
+@media (min-width: 801px) {
+  .mapapp .maphead { display: flex; flex-wrap: wrap; gap: 12px; padding-block: 16px 0; align-items: center; }
+  .mapapp .maphead > :is(h1, .sec-lead, .ladies) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mapapp .maphead .searchbar { flex: 1; margin: 0; max-width: 640px; } .mapapp .maphead .searchbar input { padding-block: 11px; }
+  .mapapp .mbtns { margin: 0; } .mapapp .mbtns button { min-height: 48px; }
+  .mapapp .mnote { flex-basis: 100%; margin: 0; } .mapapp .mnote:empty { display: none; }
+  .mapapp #mchips { flex-basis: 100%; margin: 0; } .mapapp .spa-filter { margin: 0; }
+  .mapapp .mapwrap { margin-top: 14px; height: calc(100svh - 206px); min-height: 420px; border-radius: 14px; border: 1px solid var(--line); overflow: hidden; }
+  .mapapp main { padding-bottom: 20px; }
+  .home .tiles { grid-template-columns: repeat(6, 1fr); }
+}
+@media (min-width: 801px) and (max-height: 520px) {
+  header.site .bar { padding-block: 4px; }
+  .mapapp .maphead { padding-top: 8px; } .mapapp #mchips { display: none; }
+  .mapapp .mapwrap { margin-top: 8px; height: calc(100svh - 122px); min-height: 220px; }
+}
+.card .price span, .mlist u span { white-space: nowrap; }
+.searchbar .clear { background: none; font-size: 20px; border-radius: 50%; }
+.how .loose { font-size: 14px; }
+.how .cond.go { display: flex; margin-top: 12px; color: #17140c; background: var(--gold); border: 0; font-weight: 700; }
+.how .cond.alt { border: 0; padding: 0; color: var(--gold); }
+.home .sec-lead { margin: -10px 0 16px; }
+/* 地図の札の中。店名が2行のとき、説明と値段が重なっていたので、上から順に積む */
+@media (max-width: 800px) {
+  .mapapp:not(.aslist) .mrow { height: 150px; }
+  .mapapp:not(.aslist) .mrow .t { display: flex; flex-direction: column; }
+  .mapapp:not(.aslist) .mrow .t > * { flex: none; }
+  .mapapp:not(.aslist) .mrow u { position: static; margin: auto 0 0; padding: 4px 40px 0 0; }
+  .mbar { bottom: 178px; }
 }
