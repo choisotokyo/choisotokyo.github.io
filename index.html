@@ -332,7 +332,7 @@
   <ul class="cards" id="acards"></ul>
 </section>
 
-<script src="data/shops.js?v=6f56d083"></script>
+<script src="data/shops.js?v=b1c50658"></script>
 <script>
 const D = SHOPS;
 const ASK_URL = "";
@@ -601,14 +601,17 @@ const band = (t) => {
 };
 const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
 const clock = (z) => { const d = z ? new Date(new Date().toLocaleString("en-US", { timeZone: z })) : new Date(); return [(d.getDay() + 6) % 7, d.getHours() * 60 + d.getMinutes()]; };
-const atNow = (s) => { const [d, m] = clock(s.z), v = openAt(s, d, m); return v === 1 ? 0 : v === 0 ? -1 : 6; };
-const at = (min, day) => (s) => { const d = day == null ? today() : day, v = openAt(s, d, min); return v === 1 ? 0 : v === 0 ? -1 : 6; };
+const mdOf = () => { const d = new Date(); return (d.getMonth() + 1) * 100 + d.getDate(); };
+const SEASON = mdOf() >= 1229 || mdOf() <= 104;
+const off = (s) => !!s.of && s.of.split(",").includes(String(mdOf()));
+const atNow = (s) => { if (off(s)) return -1; const [d, m] = clock(s.z), v = openAt(s, d, m); return v === 1 ? 0 : v === 0 ? -1 : 6; };
+const at = (min, day) => (s) => { if ((day == null || day === today()) && off(s)) return -1; const d = day == null ? today() : day, v = openAt(s, d, min); return v === 1 ? 0 : v === 0 ? -1 : 6; };
 const yen = (n) => (s) => ([band(s.pl), band(s.pd)].some((b) => b && b[1] <= n) || (s.y && s.y <= n) ? 0 : -1);   // y は湯帳の料金
 const COND = [
   [/^朝ラー(メン)?$/, () => ({ f: (s) => (s.g === "ラーメン" && WEEK.some((_, d) => openAt(s, d, 540) === 1) ? 0 : -1) })],
   [/^(女性|女子|女性も入れる|女性(可|ok|歓迎)|レディース|女湯)$/, () => ({ bath: 1, f: (s) => (s.men === 0 ? 0 : -1) })],
   [/^(今|いま)(すぐ)?(開いてる|開いている|あいてる|やってる|やっている|営業中|行ける|空いてる)?(店|お店)?$|^(営業中|開いてる|やってる|open|opennow)(店|お店)?$/, () => ({ f: atNow, min: nowMin(), day: today() })],
-  [/^(今日|きょう|本日)(開いてる|やってる|営業)?$|^today$/, () => ({ f: (s) => { const v = openOn(s, today()); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: today() })],
+  [/^(今日|きょう|本日)(開いてる|やってる|営業)?$|^today$/, () => ({ f: (s) => { if (off(s)) return -1; const v = openOn(s, today()); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: today() })],
   [/^(明日|あした|あす)(開いてる|やってる|営業)?$/, () => { const d = (today() + 1) % 7; return { f: (s) => { const v = openOn(s, d); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: d }; }],
   [/^([月火水木金土日])(曜日?)(開いてる|やってる|営業)?$/, (m) => { const d = WEEK.indexOf(m[1]); return { f: (s) => { const v = openOn(s, d); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: d }; }],
   [/^(冷たい(水風呂)?|キンキン|水風呂が?冷たい)$/, () => ({ bath: true, f: (s) => (s.u != null && s.mt && s.mt <= 15 ? 0 : -1) })],
@@ -1019,6 +1022,7 @@ function search(keep) {
     || (f.day != null && f.min != null ? openAt(b, f.day, f.min) - openAt(a, f.day, f.min) : 0)
     || (b.w - a.w) || (b.f ? 1 : 0) - (a.f ? 1 : 0) || (b.s - a.s));
   if (f.name && f.name.nearby && !byNear && list.length && !geoMsg) note = `<button type="button" class="cond go" data-k="near">現在地から近い順に並べる</button>`;
+  if (SEASON && !note && list.length && (f.day != null || f.min != null || (f.name && f.name.day != null))) note = "年末年始は時間の変わる店があります。行く前に店のページで確かめてください";
   if (geoMsg) note = esc(geoMsg);
   const p = explainPicked(f), pp = p.filter(([k]) => k !== "q");      // 打った言葉は検索欄に見えているので、札にはしない
   $("#qc").hidden = !$("#q").value.trim();
@@ -1033,7 +1037,7 @@ function search(keep) {
   // 曜日か時間を選んだときだけ、開いているかの札を出す
   if (f.name && f.day == null && f.min == null && f.name.day != null) { f.day = f.name.day; f.min = f.name.min; }      // 「渋谷 今日」と打ったときも
   openMark = (f.day != null || f.min != null)
-    ? (s) => { const st = f.min != null ? openAt(s, f.day != null ? f.day : today(), f.min) : openOn(s, f.day);
+    ? (s) => { if (SEASON && (f.day == null || f.day === today())) return ""; const st = f.min != null ? openAt(s, f.day != null ? f.day : today(), f.min) : openOn(s, f.day);
       return st === 1 ? '<i class="ok">開いている</i>' : st === 0 ? "" : '<i class="unk">営業時間が分からない</i>'; }
     : null;
   // 探しているあいだは、下に続く「今月の10軒」「また行きたい店」をしまう。

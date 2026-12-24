@@ -73,7 +73,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" integrity="sha384-4CB9Vtol9LN6lGgBCvmPLbUEZwilrqIvPieSRurgAXAB7FVJaLS9n8WyAIA5wjQ+" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="../data/spas.js?v=2d2eea74"></script>
+<script src="../data/spas.js?v=8e3ddd03"></script>
 <script>
 const D = SPAS.filter((s) => s.lat);
 for (const s of D) s.t = s.t || s.r;
@@ -172,14 +172,17 @@ const band = (t) => {
 };
 const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
 const clock = (z) => { const d = z ? new Date(new Date().toLocaleString("en-US", { timeZone: z })) : new Date(); return [(d.getDay() + 6) % 7, d.getHours() * 60 + d.getMinutes()]; };
-const atNow = (s) => { const [d, m] = clock(s.z), v = openAt(s, d, m); return v === 1 ? 0 : v === 0 ? -1 : 6; };
-const at = (min, day) => (s) => { const d = day == null ? today() : day, v = openAt(s, d, min); return v === 1 ? 0 : v === 0 ? -1 : 6; };
+const mdOf = () => { const d = new Date(); return (d.getMonth() + 1) * 100 + d.getDate(); };
+const SEASON = mdOf() >= 1229 || mdOf() <= 104;
+const off = (s) => !!s.of && s.of.split(",").includes(String(mdOf()));
+const atNow = (s) => { if (off(s)) return -1; const [d, m] = clock(s.z), v = openAt(s, d, m); return v === 1 ? 0 : v === 0 ? -1 : 6; };
+const at = (min, day) => (s) => { if ((day == null || day === today()) && off(s)) return -1; const d = day == null ? today() : day, v = openAt(s, d, min); return v === 1 ? 0 : v === 0 ? -1 : 6; };
 const yen = (n) => (s) => ([band(s.pl), band(s.pd)].some((b) => b && b[1] <= n) || (s.y && s.y <= n) ? 0 : -1);   // y は湯帳の料金
 const COND = [
   [/^朝ラー(メン)?$/, () => ({ f: (s) => (s.g === "ラーメン" && WEEK.some((_, d) => openAt(s, d, 540) === 1) ? 0 : -1) })],
   [/^(女性|女子|女性も入れる|女性(可|ok|歓迎)|レディース|女湯)$/, () => ({ bath: 1, f: (s) => (s.men === 0 ? 0 : -1) })],
   [/^(今|いま)(すぐ)?(開いてる|開いている|あいてる|やってる|やっている|営業中|行ける|空いてる)?(店|お店)?$|^(営業中|開いてる|やってる|open|opennow)(店|お店)?$/, () => ({ f: atNow, min: nowMin(), day: today() })],
-  [/^(今日|きょう|本日)(開いてる|やってる|営業)?$|^today$/, () => ({ f: (s) => { const v = openOn(s, today()); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: today() })],
+  [/^(今日|きょう|本日)(開いてる|やってる|営業)?$|^today$/, () => ({ f: (s) => { if (off(s)) return -1; const v = openOn(s, today()); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: today() })],
   [/^(明日|あした|あす)(開いてる|やってる|営業)?$/, () => { const d = (today() + 1) % 7; return { f: (s) => { const v = openOn(s, d); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: d }; }],
   [/^([月火水木金土日])(曜日?)(開いてる|やってる|営業)?$/, (m) => { const d = WEEK.indexOf(m[1]); return { f: (s) => { const v = openOn(s, d); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: d }; }],
   [/^(冷たい(水風呂)?|キンキン|水風呂が?冷たい)$/, () => ({ bath: true, f: (s) => (s.u != null && s.mt && s.mt <= 15 ? 0 : -1) })],
