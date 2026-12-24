@@ -5,13 +5,13 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>地図で見る｜チョイソの店帳</title>
-<meta name="description" content="行った1367軒を地図で。現在地から近い店も探せます。">
+<meta name="description" content="行った1368軒を地図で。現在地から近い店も探せます。">
 <meta name="color-scheme" content="dark"><style>html{background:#0b0a09}</style>
 <meta name="theme-color" content="#0b0a09">
 <meta name="google-site-verification" content="BhrrPqvSRhNoyuKxk-FTJM6hCUunJ632l-LYG3Rg2BU">
 <link rel="canonical" href="https://choisotokyo.github.io/map.html">
 <meta property="og:title" content="地図で見る｜チョイソの店帳">
-<meta property="og:description" content="行った1367軒を地図で。現在地から近い店も探せます。">
+<meta property="og:description" content="行った1368軒を地図で。現在地から近い店も探せます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="チョイソの店帳">
 <meta property="og:locale" content="ja_JP">
@@ -32,7 +32,7 @@
 <script>(function(u){var k="choiso:font",h;try{h=localStorage.getItem(k)}catch(e){}window.fontIn=function(l){l.media="all";try{localStorage.setItem(k,1)}catch(e){}};document.write('<link rel="stylesheet" href="'+u+'"'+(h?"":' media="print" onload="fontIn(this)"')+">")})("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap")</script><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
-<link rel="stylesheet" href="style.css?v=748888c3">
+<link rel="stylesheet" href="style.css?v=1a41d7d2">
 
 
 </head>
@@ -46,7 +46,7 @@
 <main>
 <section class="maphead">
   <h1>地図で見る<span class="n" id="mcount"></span></h1>
-  <p class="sec-lead">場所の分かっている1,367軒。地図を動かすと、下の一覧もその範囲の店に変わります。</p>
+  <p class="sec-lead">場所の分かっている1,368軒。地図を動かすと、下の一覧もその範囲の店に変わります。</p>
   <form class="searchbar" id="mqf" role="search">
     <svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
     <input type="search" id="mq" placeholder="街・駅・店名" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="街・駅・店名で地図を動かす">
@@ -59,7 +59,7 @@
     <button type="button" class="chip" data-f="理由" aria-pressed="true">おすすめ</button>
     <button type="button" class="chip" data-f="推し">また行きたい店</button>
     <button type="button" class="chip" data-f="保存" id="mwant" hidden>♡ 保存した店</button>
-    <button type="button" class="chip" data-g="ラーメン" aria-pressed="false">ラーメン</button><button type="button" class="chip" data-g="カフェ" aria-pressed="false">カフェ</button><button type="button" class="chip" data-g="スイーツ" aria-pressed="false">スイーツ</button><button type="button" class="chip" data-g="焼肉" aria-pressed="false">焼肉</button><button type="button" class="chip" data-g="イタリアン" aria-pressed="false">イタリアン</button><button type="button" class="chip" data-g="和食・定食" aria-pressed="false">和食・定食</button><button type="button" class="chip" data-g="肉料理" aria-pressed="false">肉料理</button><button type="button" class="chip" data-g="町中華" aria-pressed="false">町中華</button><button type="button" class="chip" data-g="バー" aria-pressed="false">バー</button><button type="button" class="chip" data-g="海鮮・魚" aria-pressed="false">海鮮・魚</button>
+    <button type="button" class="chip" data-g="ラーメン" aria-pressed="false">ラーメン</button><button type="button" class="chip" data-g="カフェ" aria-pressed="false">カフェ</button><button type="button" class="chip" data-g="スイーツ" aria-pressed="false">スイーツ</button><button type="button" class="chip" data-g="焼肉" aria-pressed="false">焼肉</button><button type="button" class="chip" data-g="イタリアン" aria-pressed="false">イタリアン</button><button type="button" class="chip" data-g="和食・定食" aria-pressed="false">和食・定食</button><button type="button" class="chip" data-g="町中華" aria-pressed="false">町中華</button><button type="button" class="chip" data-g="肉料理" aria-pressed="false">肉料理</button><button type="button" class="chip" data-g="バー" aria-pressed="false">バー</button><button type="button" class="chip" data-g="海鮮・魚" aria-pressed="false">海鮮・魚</button>
   </p>
 </section>
 <div class="mapwrap">
@@ -77,11 +77,12 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" integrity="sha384-4CB9Vtol9LN6lGgBCvmPLbUEZwilrqIvPieSRurgAXAB7FVJaLS9n8WyAIA5wjQ+" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="data/shops.js?v=6829265b"></script>
+<script src="data/shops.js?v=357a5a77"></script>
 <script>
 const D = SHOPS.filter((s) => s.lat);
 for (const s of D) s.t = s.t || s.r;
 const STATIONS = [{"n":"渋谷","lat":35.658,"lon":139.7016},{"n":"恵比寿","lat":35.6467,"lon":139.7101},{"n":"代官山","lat":35.6484,"lon":139.7032},{"n":"中目黒","lat":35.644,"lon":139.699},{"n":"祐天寺","lat":35.6378,"lon":139.691},{"n":"学芸大学","lat":35.6286,"lon":139.6853},{"n":"都立大学","lat":35.6178,"lon":139.6763},{"n":"自由が丘","lat":35.6076,"lon":139.6687},{"n":"田園調布","lat":35.5968,"lon":139.667},{"n":"目黒","lat":35.6339,"lon":139.7157},{"n":"五反田","lat":35.6262,"lon":139.7236},{"n":"大崎","lat":35.6197,"lon":139.7286},{"n":"品川","lat":35.6285,"lon":139.7388},{"n":"田町・三田","lat":35.6457,"lon":139.7476},{"n":"浜松町","lat":35.6555,"lon":139.757},{"n":"新橋","lat":35.6663,"lon":139.7583},{"n":"銀座","lat":35.6717,"lon":139.765},{"n":"有楽町","lat":35.675,"lon":139.763},{"n":"東京・丸の内","lat":35.6812,"lon":139.7671},{"n":"大手町","lat":35.6848,"lon":139.7661},{"n":"日本橋","lat":35.6822,"lon":139.7745},{"n":"神田","lat":35.6918,"lon":139.7709},{"n":"秋葉原","lat":35.6984,"lon":139.7731},{"n":"御茶ノ水","lat":35.6995,"lon":139.765},{"n":"神保町","lat":35.6959,"lon":139.7577},{"n":"水道橋","lat":35.702,"lon":139.7535},{"n":"飯田橋","lat":35.7021,"lon":139.7449},{"n":"神楽坂","lat":35.7039,"lon":139.7348},{"n":"四ツ谷","lat":35.686,"lon":139.73},{"n":"市ヶ谷","lat":35.6917,"lon":139.7357},{"n":"半蔵門","lat":35.6846,"lon":139.7415},{"n":"赤坂","lat":35.6721,"lon":139.7361},{"n":"六本木","lat":35.6628,"lon":139.7314},{"n":"麻布十番","lat":35.6563,"lon":139.7357},{"n":"広尾","lat":35.6518,"lon":139.7222},{"n":"西麻布","lat":35.6594,"lon":139.7243},{"n":"白金高輪","lat":35.6429,"lon":139.734},{"n":"白金台","lat":35.6378,"lon":139.7262},{"n":"表参道・青山","lat":35.6652,"lon":139.7123},{"n":"外苑前","lat":35.6705,"lon":139.7178},{"n":"原宿","lat":35.6702,"lon":139.7027},{"n":"千駄ヶ谷","lat":35.6812,"lon":139.7113},{"n":"代々木","lat":35.683,"lon":139.702},{"n":"新宿","lat":35.6896,"lon":139.7006},{"n":"新宿三丁目","lat":35.6906,"lon":139.705},{"n":"新宿御苑","lat":35.6882,"lon":139.7107},{"n":"西新宿","lat":35.6934,"lon":139.6927},{"n":"新大久保","lat":35.7013,"lon":139.7},{"n":"高田馬場","lat":35.7126,"lon":139.7038},{"n":"早稲田","lat":35.7058,"lon":139.7215},{"n":"目白","lat":35.7209,"lon":139.7065},{"n":"池袋","lat":35.7295,"lon":139.7109},{"n":"大塚","lat":35.7318,"lon":139.7286},{"n":"巣鴨","lat":35.7334,"lon":139.7393},{"n":"駒込","lat":35.7365,"lon":139.747},{"n":"王子","lat":35.7527,"lon":139.7382},{"n":"赤羽","lat":35.7777,"lon":139.7211},{"n":"板橋","lat":35.7456,"lon":139.7196},{"n":"十条","lat":35.7602,"lon":139.7222},{"n":"上野","lat":35.7138,"lon":139.7774},{"n":"御徒町","lat":35.7075,"lon":139.7746},{"n":"湯島","lat":35.7077,"lon":139.7702},{"n":"本郷三丁目","lat":35.7074,"lon":139.7604},{"n":"根津・千駄木","lat":35.718,"lon":139.7658},{"n":"日暮里","lat":35.7278,"lon":139.771},{"n":"西日暮里","lat":35.732,"lon":139.7668},{"n":"浅草","lat":35.7118,"lon":139.7966},{"n":"蔵前","lat":35.7036,"lon":139.7907},{"n":"押上","lat":35.7101,"lon":139.8132},{"n":"錦糸町","lat":35.6969,"lon":139.8141},{"n":"両国","lat":35.6958,"lon":139.7932},{"n":"亀戸","lat":35.6973,"lon":139.8263},{"n":"門前仲町","lat":35.6716,"lon":139.7963},{"n":"月島","lat":35.6649,"lon":139.7842},{"n":"豊洲","lat":35.655,"lon":139.7964},{"n":"清澄白河","lat":35.6819,"lon":139.8012},{"n":"人形町","lat":35.6862,"lon":139.7823},{"n":"築地","lat":35.6653,"lon":139.7707},{"n":"北千住","lat":35.7497,"lon":139.8049},{"n":"一之江","lat":35.6863,"lon":139.883},{"n":"葛西","lat":35.6636,"lon":139.8727},{"n":"西葛西","lat":35.6645,"lon":139.8593},{"n":"大井町","lat":35.6065,"lon":139.7348},{"n":"大森","lat":35.5885,"lon":139.728},{"n":"蒲田","lat":35.5626,"lon":139.716},{"n":"武蔵小山","lat":35.6205,"lon":139.7043},{"n":"戸越銀座","lat":35.616,"lon":139.7145},{"n":"不動前","lat":35.6259,"lon":139.7137},{"n":"池尻大橋","lat":35.6505,"lon":139.6848},{"n":"三軒茶屋","lat":35.6436,"lon":139.67},{"n":"駒沢大学","lat":35.6334,"lon":139.6614},{"n":"桜新町","lat":35.6313,"lon":139.6448},{"n":"用賀","lat":35.6264,"lon":139.6337},{"n":"二子玉川","lat":35.6117,"lon":139.6267},{"n":"上野毛","lat":35.6118,"lon":139.6386},{"n":"下北沢","lat":35.6613,"lon":139.668},{"n":"代々木上原","lat":35.6694,"lon":139.6798},{"n":"代々木八幡","lat":35.6688,"lon":139.686},{"n":"笹塚","lat":35.6737,"lon":139.6674},{"n":"明大前","lat":35.6687,"lon":139.6503},{"n":"千歳烏山","lat":35.6676,"lon":139.6008},{"n":"仙川","lat":35.6622,"lon":139.5847},{"n":"経堂","lat":35.6511,"lon":139.6363},{"n":"成城学園前","lat":35.6399,"lon":139.5993},{"n":"喜多見","lat":35.6367,"lon":139.5874},{"n":"中野","lat":35.7059,"lon":139.6656},{"n":"高円寺","lat":35.7053,"lon":139.6497},{"n":"阿佐ヶ谷","lat":35.705,"lon":139.6359},{"n":"荻窪","lat":35.7045,"lon":139.62},{"n":"西荻窪","lat":35.7033,"lon":139.5994},{"n":"吉祥寺","lat":35.7032,"lon":139.5796},{"n":"三鷹","lat":35.7027,"lon":139.5608},{"n":"武蔵境","lat":35.7022,"lon":139.5436},{"n":"国分寺","lat":35.7003,"lon":139.4801},{"n":"立川","lat":35.698,"lon":139.4137},{"n":"府中","lat":35.6724,"lon":139.48},{"n":"調布","lat":35.6522,"lon":139.5441},{"n":"八王子","lat":35.6557,"lon":139.3389},{"n":"めじろ台","lat":35.6387,"lon":139.3121},{"n":"一橋学園","lat":35.7217,"lon":139.48},{"n":"ひばりヶ丘","lat":35.7502,"lon":139.5451},{"n":"練馬","lat":35.7377,"lon":139.6542},{"n":"豊島園","lat":35.7419,"lon":139.6484},{"n":"西台","lat":35.787,"lon":139.6745},{"n":"成増","lat":35.7775,"lon":139.6313},{"n":"大岡山","lat":35.6076,"lon":139.6858},{"n":"洗足","lat":35.6106,"lon":139.6937},{"n":"旗の台","lat":35.6048,"lon":139.7026},{"n":"武蔵小杉","lat":35.5764,"lon":139.6597},{"n":"元住吉","lat":35.5647,"lon":139.6537},{"n":"日吉","lat":35.5539,"lon":139.6468},{"n":"綱島","lat":35.537,"lon":139.6346},{"n":"溝の口","lat":35.5998,"lon":139.6107},{"n":"鷺沼","lat":35.5794,"lon":139.5733},{"n":"たまプラーザ","lat":35.5776,"lon":139.5588},{"n":"あざみ野","lat":35.5687,"lon":139.553},{"n":"青葉台","lat":35.5431,"lon":139.5176},{"n":"長津田","lat":35.5319,"lon":139.4953},{"n":"センター南","lat":35.5456,"lon":139.5762},{"n":"センター北","lat":35.5534,"lon":139.5776},{"n":"登戸","lat":35.6206,"lon":139.57},{"n":"生田","lat":35.6147,"lon":139.5418},{"n":"新百合ヶ丘","lat":35.6035,"lon":139.5079},{"n":"町田","lat":35.5424,"lon":139.4458},{"n":"相模大野","lat":35.5323,"lon":139.4378},{"n":"中山","lat":35.5147,"lon":139.5396},{"n":"川崎","lat":35.5313,"lon":139.6968},{"n":"横浜","lat":35.4658,"lon":139.6224},{"n":"関内","lat":35.4434,"lon":139.6368},{"n":"みなとみらい","lat":35.4575,"lon":139.6317},{"n":"横浜中華街・元町","lat":35.4424,"lon":139.65},{"n":"新横浜","lat":35.5068,"lon":139.6175},{"n":"藤沢","lat":35.3386,"lon":139.4875},{"n":"湘南台","lat":35.396,"lon":139.4668},{"n":"江ノ島","lat":35.3087,"lon":139.483},{"n":"鵠沼海岸","lat":35.3187,"lon":139.47},{"n":"七里ヶ浜","lat":35.306,"lon":139.51},{"n":"鎌倉","lat":35.319,"lon":139.5505},{"n":"茅ヶ崎","lat":35.3301,"lon":139.4068},{"n":"葉山","lat":35.272,"lon":139.586},{"n":"小田原","lat":35.2564,"lon":139.1553},{"n":"箱根湯本","lat":35.233,"lon":139.1067},{"n":"熱海","lat":35.1038,"lon":139.0776},{"n":"湯河原","lat":35.1464,"lon":139.1082},{"n":"松戸","lat":35.7843,"lon":139.9006},{"n":"船橋","lat":35.7018,"lon":139.9853},{"n":"千葉","lat":35.613,"lon":140.1133},{"n":"舞浜","lat":35.6363,"lon":139.8837},{"n":"大宮","lat":35.9063,"lon":139.624},{"n":"浦和","lat":35.8587,"lon":139.6571},{"n":"川越","lat":35.9076,"lon":139.4829},{"n":"所沢","lat":35.7872,"lon":139.4731},{"n":"札幌","lat":43.0687,"lon":141.3508},{"n":"定山渓","lat":42.968,"lon":141.165},{"n":"ニセコ","lat":42.8048,"lon":140.6874},{"n":"京都","lat":35.0116,"lon":135.7681},{"n":"大阪","lat":34.7025,"lon":135.4959},{"n":"那覇","lat":26.2124,"lon":127.6809},{"n":"伊勢","lat":34.4876,"lon":136.7094},{"n":"ホノルル","lat":21.2793,"lon":-157.8292}];
+const briefName = (n) => { const m = String(n).length > 14 && String(n).match(/^(.{2,}?)\s*[（(]([^（()）]+)[）)]$/); return m && (/旧/.test(m[2]) || !/[店館階号]$|本店|支店|内$/.test(m[2])) ? m[1] : n; };
 const placeOf = (st, area) => {
   const cut = (t) => t.replace(/^(JR|ゆいレール|地下鉄(南北線)?|京急線|江ノ電)\s*/, "").trim().replace(/駅?(北口|南口|東口|西口)$|駅$/, "").trim();
   const l = String(st || "").replace(/[（(][^）)]*[）)]/g, "").replace(/\s*徒歩.*$/, "").replace(/\s+(西口|東口|南口|北口)$/, "").split(/\s*[／/]\s*/).map(cut).filter(Boolean);
@@ -102,6 +103,7 @@ const kana = (s) => {
   for (const [re, to] of YOMI) t = t.replace(re, to);
   return t
     .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+    .replace(/ゔ([ぁぃぇぉ]?)/g, (_, v) => ({ ぁ: "ば", ぃ: "び", ぇ: "べ", ぉ: "ぼ" })[v] || "ぶ")   // ヴィンテージ＝ビンテージ
     .replace(/[㐀-龥豈-龎]/g, (c) => KANJI[c] || c)
     .replace(/[ー゛゜・･]/g, "")
     .replace(/[^0-9a-zà-ÿぁ-ゖ㐀-龥々가-힣]/g, "");
@@ -213,7 +215,7 @@ const SAY = {};
   + "とんこつ 豚骨,豚骨醤油 家系 豚骨,博多ラーメン 豚骨,横浜家系 家系,辛い 辛い 四川,辛いもの 辛い 四川,激辛 辛い 四川,麻辣 辛い 四川,spicy 辛い 四川,飲める 居酒屋 バー 立ち飲み,飲む 居酒屋 バー 立ち飲み,飲みたい 居酒屋 バー 立ち飲み,呑める 居酒屋 バー,せんべろ 立ち飲み もつ焼き,はしご酒 居酒屋 バー 立ち飲み,"
   + "スパゲッティ パスタ,スパゲティ パスタ,パスタ屋 パスタ,洋菓子 ケーキ,スイーツ店 スイーツ,クラフトジン カクテル,カクテル カクテル バー,フォー ベトナム,ガパオ タイ,サムギョプサル 韓国,ヘルシー サラダ アサイー,サラダ サラダ,お寿司屋 寿司,鉄板焼き ステーキ お好み焼き,粉もの お好み焼き,ホルモン焼き ホルモン,もつ ホルモン もつ鍋 もつ焼き,"
   + "라멘 ラーメン,라면 ラーメン,스시 寿司,초밥 寿司,야키니쿠 焼肉,카페 カフェ,우동 うどん,커피 コーヒー,이자카야 居酒屋,烤肉 焼肉,寿喜烧 すき焼き,咖啡 コーヒー カフェ,居酒屋 居酒屋,甜点 スイーツ,"
-  + "麺 ラーメン そば うどん,麺類 ラーメン そば うどん,お茶 カフェ 喫茶店,喫茶 喫茶店,中国料理 中華,韓国料理 韓国,タイ料理 タイ,ベトナム料理 ベトナム,インド料理 インド,メキシコ料理 メキシコ,イタリア料理 イタリアン,フランス料理 フレンチ,和食屋 和食,ご当地バーガー ハンバーガー,アイスクリーム アイス,いえけい 家系,二軒目 バー ワインバー カクテル,2軒目 バー ワインバー カクテル,二次会 バー 居酒屋,クリスマス フレンチ イタリアン ビストロ ステーキ ケーキ,手土産 ケーキ 和菓子 ベーカリー,お土産 ケーキ 和菓子 ベーカリー,おみやげ ケーキ 和菓子 ベーカリー,差し入れ ケーキ 和菓子 ベーカリー")
+  + "麺 ラーメン そば うどん,麺類 ラーメン そば うどん,お茶 カフェ 喫茶店,喫茶 喫茶店,中国料理 中華,韓国料理 韓国,ハワイ料理 ハワイ,タイ料理 タイ,ベトナム料理 ベトナム,インド料理 インド,メキシコ料理 メキシコ,イタリア料理 イタリアン,フランス料理 フレンチ,和食屋 和食,ご当地バーガー ハンバーガー,アイスクリーム アイス,いえけい 家系,二軒目 バー ワインバー カクテル,2軒目 バー ワインバー カクテル,二次会 バー 居酒屋,クリスマス フレンチ イタリアン ビストロ ステーキ ケーキ,手土産 ケーキ 和菓子 ベーカリー,お土産 ケーキ 和菓子 ベーカリー,おみやげ ケーキ 和菓子 ベーカリー,差し入れ ケーキ 和菓子 ベーカリー")
   .split(",").forEach((x) => { const [k, ...v] = x.split(" "); SAY[kana(k)] = v.map(kana); });
 const FEAT = [["元日営業", /^(元日|元旦|お?正月|三が日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["年末年始の案内", /^(年末年始?|年始|大晦日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["個室", /^(個室|接待|会食|顔合わせ|private ?room)$/], ["テラス", /^(テラス|テラス席|terrace|外席)$/], ["夜景", /^(夜景|night ?view)$/], ["老舗", /^(老舗|昔ながら|昭和)$/], ["隠れ家", /^(隠れ家|穴場)$/], ["静か", /^(静か|落ち着いた|落ち着ける|落ち着く|quiet)$/],
   ["電源", /^(電源|コンセント)$/], ["wifi", /^(wi-?fi|ワイファイ)$/], ["作業", /^(作業|勉強|仕事|テレワーク|パソコン|pc|読書)$/], ["子連れ", /^(子連れ|こづれ|子ども連れ|子供連れ|子ども|子供|家族|家族連れ|ファミリー|赤ちゃん|ベビーカー|kids?|kid-?friendly|family)$/],
@@ -261,12 +263,12 @@ function makeFinder(D) {
   const X = D.map((s) => {
     const town = [...new Set([...splitPlace(s.r), ...splitPlace(s.rd), ...splitPlace(s.t)])];
     const cats = [...new Set([s.g, s.b, s.k].filter(Boolean).flatMap((x) => [kana(x), ...String(x).split(/[（()）・／\/、]/).map(kana)]).filter(Boolean))];
-    return { s, town, cats, d: new Set(String(s.d || "").split(" ").filter(Boolean)), wide: String(s.o || "").split(" ").map(kana).filter(Boolean),
+    return { s, town, cats, net: kana(s.ng), d: new Set(String(s.d || "").split(" ").filter(Boolean)), wide: String(s.o || "").split(" ").map(kana).filter(Boolean),
       n: kana(s.n), al: kana(s.al), yo: kana(s.yo), e: kana(s.e) };
   });
   const TOWNS = new Set(X.flatMap((x) => x.town));
   const WIDE = new Set(X.flatMap((x) => x.wide));
-  const CATS = new Set(X.flatMap((x) => x.cats));
+  const CATS = new Set(X.flatMap((x) => (x.net ? [...x.cats, x.net] : x.cats)));
 
   const TIMED = D.some((s) => s.hr);          // 営業時間の記録があるのは店帳だけ
   function word(raw) {
@@ -313,6 +315,7 @@ function makeFinder(D) {
         const is = (c) => x.cats.includes(c) || (c !== typed && c.length > 2 && x.cats.some((k) => k.startsWith(c)));
         const best = kana(x.s.b || x.s.k || x.s.g);
         if (is(typed) || say.some(is)) put(x, [typed, ...say].some((c) => best.includes(c)) || x.cats[0] === typed ? 0 : 1);
+        else if (x.net && [typed, ...say].some((c) => x.net === c || (c.length > 2 && x.net.startsWith(c)))) put(x, 2);
         else if (latin ? latin.test(x.s.n) : (typed.length === 1 || /^[ァ-ヶー]{2}$/.test(plain)) ? String(x.s.n).includes(plain) : x.n.includes(typed) || x.al.includes(typed)) put(x, 2);
       }
       return { kind: "cat", hit };
@@ -658,7 +661,7 @@ function drawList(list) {
     <button type="button">
       ${s.f ? `<img src="${smallOf(s)}" alt="${esc(s.n)}" loading="lazy" width="88" height="88">` : '<span class="noph"></span>'}
       <span class="t">
-        <b>${esc(s.n)}${s.s ? ' <i class="st">★</i>' : ""}</b>
+        <b>${esc(briefName(s.n))}${s.s ? ' <i class="st">★</i>' : ""}</b>
         <i>${esc(s.b || s.g)}${s.t ? " · " + esc(placeOf(s.t, s.r)) : ""}${s.dist ? " · " + s.dist : ""}</i>
         ${badge(s)}
         ${(s.wy || s.h) ? `<span class="ln">${esc(s.wy || s.h)}</span>` : ""}
@@ -671,8 +674,8 @@ function drawList(list) {
   document.querySelectorAll("#mlist .mrow button").forEach((b) => {
     const id = b.parentElement.dataset.i;
     b.onclick = () => {
-      // もう選んである札をもう一度押したら、その店のページへ
-      if (phone() && b.parentElement.classList.contains("on")) { location.href = b.parentElement.querySelector(".go").href; return; }
+      // 縦の一覧を押したとき、または選んである札をもう一度押したときは、その店のページへ
+      if (narrow() && (!phone() || b.parentElement.classList.contains("on"))) { location.href = b.parentElement.querySelector(".go").href; return; }
       pinned = id; select(id, true);
     };
     if (canHover) {

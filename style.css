@@ -1110,7 +1110,7 @@ body.searching #feature, body.searching #star, body.searching #pickup { display:
   .mapapp:not(.aslist) .mrow .go { position: absolute; right: 8px; bottom: 6px; margin: 0; min-height: 34px; padding: 0 12px; color: var(--gold); border-color: var(--gold-soft); border-radius: 17px; }
   /* 縦の一覧 */
   .mapapp.aslist .mlist { position: absolute; z-index: 950; inset: 0; padding: 112px 0 70px; overflow-y: auto; background: var(--ground); }
-  .mapapp.aslist .mbtns { display: none; }
+  .mapapp.aslist .mbtns, .mapapp.aslist .mrow .go { display: none; }   /* 縦の一覧は、行のどこを押しても店のページへ */
   .mapapp.aslist .mbar { z-index: 960; bottom: 14px; left: 0; right: 0; justify-content: center; }
   .mapapp.aslist .mbar span { display: none; }
   .mapapp.aslist .mbar button { background: var(--gold); color: #17140c; min-height: 44px; border-radius: 22px; padding: 0 22px; }
@@ -1278,7 +1278,7 @@ body.searching .home { display: none; }
   .cards:not(.shelf):not(.big) .card > :is(a, span) > .ph { grid-column: 1; grid-row: 1 / -1; aspect-ratio: 1; }
   .cards:not(.shelf):not(.big) .kicker { order: 0; margin: 0; font-size: 12px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cards:not(.shelf):not(.big) .nm { font-size: 16px; line-height: 1.45; margin-top: 1px; }
-  .cards:not(.shelf):not(.big) .hook { font-size: 12.5px; line-height: 1.6; margin-top: 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .cards:not(.shelf):not(.big) .hook { word-break: normal; text-wrap: wrap; font-size: 12.5px; line-height: 1.6; margin-top: 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .cards:not(.shelf):not(.big) .price { font-size: 12px; line-height: 1.5; margin-top: 4px; }
   .cards:not(.shelf):not(.big) :is(.men, .whytag) { justify-self: start; margin-top: 5px; }
   .cards:not(.shelf):not(.big) .tags { margin-top: 5px; }
