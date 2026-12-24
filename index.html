@@ -634,7 +634,7 @@ const COND = [
   [/^(チョイソの)?(おすすめ|オススメ|お勧め)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : 9) })],
   [/^(おいしい|美味しい|旨い|うまい|人気|名店|絶品|best|recommended)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : s.s ? 1 : 9) })],
 ];
-const NOISE = /^(サプライズ|冬|夏|両親|上司|友達|友だち|彼女|彼氏|屋|屋さん|さん|店舗|料理|料理屋|料理店|専門店|系|系統|場所|所|ところ|とこ|辺り|あたり|近く|周辺|付近|近辺|徒歩|駅前|駅チカ|ある|あり|いい|良い|よい|行ける|入れる|使える|食べられる|食べれる|教えて|ください|探してる|休みじゃない|向き|向け|できる|出来る|好き|専門|お願い|東京都内|都内|eats|places?|shops?|dinner spot|店|お店|の|で|が|ある|レストラン|ごはん|ご飯|めし|グルメ|食べ物|食事|食べたい|行きたい|restaurants?|food|in|the|best|near|station)$/i;
+const NOISE = /^(待ち合わせ|食後|締め|〆|仕事帰り|雨の日|インスタ映え|映え|サプライズ|冬|夏|両親|上司|友達|友だち|彼女|彼氏|屋|屋さん|さん|店舗|料理|料理屋|料理店|専門店|系|系統|場所|所|ところ|とこ|辺り|あたり|近く|周辺|付近|近辺|徒歩|駅前|駅チカ|ある|あり|いい|良い|よい|行ける|入れる|使える|食べられる|食べれる|教えて|ください|探してる|休みじゃない|向き|向け|できる|出来る|好き|専門|お願い|東京都内|都内|eats|places?|shops?|dinner spot|店|お店|の|で|が|ある|レストラン|ごはん|ご飯|めし|グルメ|食べ物|食事|食べたい|行きたい|restaurants?|food|in|the|best|near|station)$/i;
 const NEARBY = /^(近く|近所|近場|この辺|このへん|この近く|現在地|周辺|付近|nearme|nearby)(の|で|にある)?/;
 const SAY = {};
 const NOTDISH = /^(カフェ|cafe|bar|バー|パン|ケーキ|お?肉|肉料理|お?魚|そば|中華|和食|洋食|韓国|居酒屋|ハワイ|タイ|インド|辛い|スイーツ|焼肉|定食|ラーメン|ramen|サウナ|温泉|銭湯|スパ|ホテル)$/;
@@ -807,7 +807,7 @@ function makeFinder(D) {
   }
   const both = (hs) => { const o = new Map(); for (const [s, v] of hs[0].hit) { let t = v; if (hs.every((h, i) => !i || (h.hit.has(s) && ((t += h.hit.get(s)), true)))) o.set(s, t); } return o; };
   function find(text, asName) {
-    let words = String(text || "").trim().replace(/[\s　]+(以外|抜き)/g, "$1").replace(/(年末年始|大晦日|元日|元旦|正月)[\s　]+(に|も)?(営業|やってる|開いてる)(店|お店)?/, "$1").replace(/(朝|昼|夜)(?=ラーメン|らーめん|カフェ|焼肉|寿司|ピザ|そば)/g, "$1 ").replace(/near\s+me/i, "nearme").replace(/open\s+now/i, "opennow").replace(/late\s+night/i, "latenight").split(/[\s　、,]+/).filter(Boolean);
+    let words = String(text || "").trim().replace(/[\s　]+(以外|抜き)/g, "$1").replace(/(年末年始|大晦日|元日|元旦|正月)[\s　]+(に|も)?(営業|やってる|開いてる)(店|お店)?/, "$1").replace(/(朝|昼|夜)(?=ラーメン|らーめん|カフェ|焼肉|寿司|ピザ|そば)/g, "$1 ").replace(/(彼女|彼氏|友達|友だち|友人|同僚|後輩|先輩|両親|親|上司|みんな|外国人)[\s　]*(と|で|を|に)[\s　]*(連れて(行く|いく|行ける|行きたい)?|(行く|いく|行ける|行きたい|食べる|入る)(?![ぁ-ん]))?/g, " ").replace(/(締め|〆|シメ|食後|仕事帰り|雨の日)(の|に)/g, " ").replace(/安くて(うまい|旨い|美味い|美味しい|おいしい)/g, "安い ").replace(/near\s+me/i, "nearme").replace(/open\s+now/i, "opennow").replace(/late\s+night/i, "latenight").split(/[\s　、,]+/).filter(Boolean);
     if (!words.length) return null;
     let nearby = false;
     if (!asName) {
