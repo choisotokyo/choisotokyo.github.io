@@ -1372,3 +1372,32 @@ body.searching .home { display: none; }
   .mapapp:not(.aslist) .mrow u { position: static; margin: auto 0 0; padding: 4px 40px 0 0; }
   .mbar { bottom: 178px; }
 }
+/* いろいろな人の使い方で試して足したもの（12/24） */
+.search .count { display: flex; align-items: center; justify-content: space-between; min-height: 40px; }
+.nearb { min-height: 40px; padding: 0 16px; border: 0; border-radius: 20px; font: 500 13px/1 var(--sans); color: var(--ink); background: #1c1916; cursor: pointer; }
+.gomap { display: flex; gap: 10px; }
+.gomap button { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 20px 0 16px; border: 0; border-radius: 14px; background: #1c1916; color: var(--ink); font: 500 14px/1 var(--sans); cursor: pointer; }
+.how .cond.go { width: fit-content; margin-top: 10px; align-items: center; text-decoration: none; }
+.how .loose { display: block; }
+.kicker b { color: var(--gold); font-weight: 700; }
+.now { display: block; font-weight: 500; color: var(--ink-2); }
+.now.on { color: var(--gold); }
+.heroStage { background: transparent; }
+.tabs a { white-space: nowrap; }
+/* 画面表示を150〜200%にしている人（横幅が200〜320px相当になる）。写真を小さくして、文字に幅を渡す */
+@media (max-width: 330px) {
+  main { padding-inline: 14px; }
+  .cards:not(.shelf):not(.big) .card > :is(a, span) { grid-template-columns: 64px minmax(0, 1fr); column-gap: 11px; padding-right: 26px; }
+  .cards:not(.shelf):not(.big) .nm { font-size: 15px; }
+  .shelf .card { flex-basis: 136px; }
+  .tiles.wrap { grid-template-columns: repeat(2, 1fr); }
+  .sheet .picks { grid-template-columns: 1fr; }
+  .sheet .picks label { display: grid; grid-template-columns: 5em 1fr; align-items: center; }
+  .sfoot button, #sreset { padding-inline: 12px; }
+  .store .head h1 { font-size: 22px; }
+  .acts { gap: 6px; } .acts > * { font-size: 11.5px; padding-inline: 2px; }
+  .quick th { width: 4.6em; }
+  .htitle { font-size: 22px; }
+  .gomap > * { padding-inline: 12px 14px; font-size: 13px; }
+  .mapapp:not(.aslist) .mbar span { padding-inline: 10px 4px; }
+}
