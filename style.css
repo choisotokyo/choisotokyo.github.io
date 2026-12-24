@@ -1401,3 +1401,11 @@ body.searching .home { display: none; }
   .gomap > * { padding-inline: 12px 14px; font-size: 13px; }
   .mapapp:not(.aslist) .mbar span { padding-inline: 10px 4px; }
 }
+/* 100人ぶんの使い方で試して直したもの（12/24） */
+.leaflet-container { isolation: isolate; }      /* 街のページで、地図が上の帯の上に重なっていた */
+@media (max-width: 800px) {
+  /* 小さい端末でも、最初の画面に「行きたい・行き方・共有」まで入るように */
+  .store .cover img { max-height: min(52svh, calc(100svh - 370px)); min-height: 170px; }
+  .grades a, .tags a, .whytags a { min-height: 40px; display: inline-flex; align-items: center; }
+}
+@media (min-width: 701px) and (max-width: 1024px) { header.site .logo, .searchbar .clear { min-height: 40px; min-width: 40px; display: inline-flex; align-items: center; } .searchbar .clear[hidden] { display: none; } .chip { min-height: 40px; } }
