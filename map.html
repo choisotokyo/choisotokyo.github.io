@@ -5,13 +5,13 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>地図で見る｜チョイソの店帳</title>
-<meta name="description" content="行った1368軒を地図で。現在地から近い店も探せます。">
+<meta name="description" content="行った1366軒を地図で。現在地から近い店も探せます。">
 <meta name="color-scheme" content="dark"><style>html{background:#0b0a09}</style>
 <meta name="theme-color" content="#0b0a09">
 <meta name="google-site-verification" content="BhrrPqvSRhNoyuKxk-FTJM6hCUunJ632l-LYG3Rg2BU">
 <link rel="canonical" href="https://choisotokyo.github.io/map.html">
 <meta property="og:title" content="地図で見る｜チョイソの店帳">
-<meta property="og:description" content="行った1368軒を地図で。現在地から近い店も探せます。">
+<meta property="og:description" content="行った1366軒を地図で。現在地から近い店も探せます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="チョイソの店帳">
 <meta property="og:locale" content="ja_JP">
@@ -46,7 +46,7 @@
 <main>
 <section class="maphead">
   <h1>地図で見る<span class="n" id="mcount"></span></h1>
-  <p class="sec-lead">場所の分かっている1,368軒。地図を動かすと、下の一覧もその範囲の店に変わります。</p>
+  <p class="sec-lead">場所の分かっている1,366軒。地図を動かすと、下の一覧もその範囲の店に変わります。</p>
   <form class="searchbar" id="mqf" role="search">
     <svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
     <input type="search" id="mq" placeholder="街・駅・店名" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="街・駅・店名で地図を動かす">
@@ -77,7 +77,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" integrity="sha384-4CB9Vtol9LN6lGgBCvmPLbUEZwilrqIvPieSRurgAXAB7FVJaLS9n8WyAIA5wjQ+" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="data/shops.js?v=1726d131"></script>
+<script src="data/shops.js?v=0c4b0971"></script>
 <script>
 const D = SHOPS.filter((s) => s.lat);
 for (const s of D) s.t = s.t || s.r;
@@ -170,7 +170,7 @@ function openOn(s, day) {
 const band = (t) => {
   const n = String(t || "").match(/[\d,]+/g);
   if (!n) return null;
-  const v = n.map((x) => +x.replace(/,/g, ""));
+  const v = n.map((x) => +x.replace(/,/g, "") * (/\$/.test(t) ? 150 : /€/.test(t) ? 170 : 1));   // 海外の店は、絞り込みのためだけに円の見当へ直す
   if (/^～|^〜/.test(String(t).trim())) return [0, v[0]];
   return v.length > 1 ? [v[0], v[1]] : [v[0], v[0] * 2];
 };
