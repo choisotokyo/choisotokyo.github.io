@@ -339,7 +339,7 @@
 </li></ul></section>
 </div>
 
-<script src="../data/spas.js?v=81b87b49"></script>
+<script src="../data/spas.js?v=2d2eea74"></script>
 <script>
 const D = SPAS;
 const briefName = (n) => { const m = String(n).length > 14 && String(n).match(/^(.{2,}?)\s*[（(]([^（()）]+)[）)]$/); return m && (/旧/.test(m[2]) || !/[店館階号]$|本店|支店|内$/.test(m[2])) ? m[1] : n; };
@@ -469,7 +469,7 @@ const COND = [
   [/^(また行きたい|また行きたい店|推し|★)$/, () => ({ f: (s) => (s.s ? 0 : -1) })],
   [/^(安い|安く|安め|やすい|コスパ|プチプラ|cheap)$/, () => ({ f: (s) => yen(s.y ? 1000 : 1999)(s) })],
   [/^(おしゃれ|オシャレ|お洒落|雰囲気の?(いい|良い|がいい|が良い)?|映え|ばえ|stylish)(な|な店)?$/, () => ({ f: (s) => (String(s.sc || "").includes("デートに向かない") ? -1 : /テラス|夜景|隠れ家/.test(s.d || "") ? 0 : /カフェ|コーヒー|イタリアン|フレンチ|ビストロ|ワイン|カクテル|バー$|スペイン|ブランチ/.test((s.g || "") + " " + (s.b || "")) ? 1 : -1) })],
-  [/^(高級|高い|贅沢|ごちそう)$/, () => ({ f: (s) => { const b = band(s.pd || s.pl); return b && b[0] >= 10000 ? 0 : -1; } })],
+  [/^(高級|高い|贅沢|ごちそう)$/, () => ({ f: (s) => { if (s.y) return s.y >= 3000 ? 0 : -1; const b = band(s.pd || s.pl); return b && b[0] >= 10000 ? 0 : -1; } })],
   [/^(チョイソの)?(おすすめ|オススメ|お勧め)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : 9) })],
   [/^(おいしい|美味しい|旨い|うまい|人気|名店|絶品|best|recommended)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : s.s ? 1 : 9) })],
 ];
@@ -490,8 +490,8 @@ const NOTDISH = /^(カフェ|cafe|bar|バー|パン|ケーキ|お?肉|肉料理|
   .split(",").forEach((x) => { const [k, ...v] = x.split(" "); SAY[kana(k)] = v.map(kana); });
 const FEAT = [
   ["水風呂", /^(水風呂|冷水)$/], ["ロウリュ", /^((オート|セルフ)?ロウリュウ?|アウフグース|熱波)$/], ["外気浴", /^(外気浴|ととのい(スペース)?|ととのう|整う|整い)$/], ["露天風呂", /^(露天|露天風呂)$/], ["岩盤浴", /^岩盤浴$/], ["炭酸泉", /^(炭酸泉|炭酸)$/],
-  ["貸切", /^(貸切|貸し切り|個室サウナ|プライベート(サウナ)?)$/], ["泊まれる", /^(泊まれる|宿泊|泊まり|仮眠|カプセル(ホテル)?)$/], ["漫画", /^(漫画|マンガ|まんが|コミック)$/], ["食事", /^(食事|ご飯|ごはん|サ飯|食事処|食事(が)?(できる|出来る|あり)|レストラン)$/], ["サウナ", /^(サウナ|sauna)$/i],
-  ["元日営業", /^(元日|元旦|お?正月|三が日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["年末年始の案内", /^(年末年始?|年始|大晦日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["個室", /^(個室|接待|会食|顔合わせ|private ?room)$/], ["テラス", /^(テラス|テラス席|terrace|外席)$/], ["夜景", /^(夜景|night ?view)$/], ["海が見える", /^(海が見える|海の見える|海|海沿い|海辺|オーシャンビュー|ocean ?view)$/], ["車椅子", /^(車椅子|車いす|バリアフリー|wheelchair)$/], ["大人数", /^(大人数|団体|大勢|グループ|\d{2}人)$/], ["老舗", /^(老舗|昔ながら|昭和|レトロ)$/], ["隠れ家", /^(隠れ家|穴場)$/], ["静か", /^(静か|落ち着いた|落ち着ける|落ち着く|quiet)$/],
+  ["貸切", /^(貸切|貸し切り|個室サウナ|プライベート(サウナ)?)$/], ["泊まれる", /^(泊まれる|宿泊|泊まり|仮眠|カプセル(ホテル)?|終電逃した|始発待ち)$/], ["漫画", /^(漫画|マンガ|まんが|コミック)$/], ["食事", /^(食事|ご飯|ごはん|サ飯|食事処|食事(が)?(できる|出来る|あり)|レストラン)$/], ["サウナ", /^(サウナ|sauna)$/i],
+  ["元日営業", /^(元日|元旦|お?正月|三が日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["年末年始の案内", /^(年末年始?|年始|大晦日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["個室", /^(個室|接待|会食|顔合わせ|private ?room)$/], ["テラス", /^(テラス|テラス席|terrace|外席)$/], ["夜景", /^(夜景|night ?view)$/], ["海が見える", /^(海が見える|海の見える|海|海沿い|海辺|オーシャンビュー|ocean ?view)$/], ["眺め", /^(絶景|眺め|眺望|景色|見晴らし|(眺め|景色|見晴らし)(が|の)(いい|良い|よい)|view)$/], ["車椅子", /^(車椅子|車いす|バリアフリー|wheelchair)$/], ["大人数", /^(大人数|団体|大勢|グループ|\d{2}人)$/], ["老舗", /^(老舗|昔ながら|昭和|レトロ)$/], ["隠れ家", /^(隠れ家|穴場)$/], ["静か", /^(静か|落ち着いた|落ち着ける|落ち着く|quiet)$/],
   ["電源", /^(電源|コンセント)$/], ["wifi", /^(wi-?fi|ワイファイ)$/], ["作業", /^(作業|勉強|仕事|テレワーク|パソコン|pc|読書)$/], ["子連れ", /^(子連れ|こづれ|子ども連れ|子供連れ|子ども|子供|家族|家族連れ|ファミリー|赤ちゃん(連れ)?|子づれ|ベビーカー|kids?|kid-?friendly|family)$/],
   ["記念日", /^(記念日|誕生日|お祝い|(誕生日|結婚|還暦|古希|卒業|就職)祝い|(父|母|敬老)の日|プロポーズ|結婚記念日|birthday|anniversary)$/], ["女子会", /^女子会$/], ["食べ放題", /^(食べ放題|ビュッフェ|バイキング|buffet)$/], ["飲み放題", /^飲み放題$/], ["大盛り", /^(大盛り?|デカ盛り?|がっつり|ガッツリ|ボリューム|満腹|お腹いっぱい)$/],
   ["テイクアウト", /^(テイクアウト|持ち帰り|お持ち帰り|takeout|to ?go)$/], ["禁煙", /^禁煙$/], ["喫煙", /^(喫煙|喫煙可|(タバコ|たばこ|煙草)((が|を)?吸える)?)$/], ["カード", /^(カード|クレジットカード|カード払い)$/], ["ミシュラン", /^(ミシュラン|ビブグルマン|michelin)$/], ["百名店", /^(百名店|食べログ百名店|100名店)$/],
@@ -606,7 +606,7 @@ function makeFinder(D) {
       return { kind: "cat", hit };
     }
     if (typed.length <= 2 && /ー/.test(plain)) {
-      for (const x of X) if ([x.s.n, x.s.al, x.s.e].some((t) => String(t || "").normalize("NFKC").toLowerCase().includes(plain))) put(x, 1);
+      for (const x of X) if ([x.s.n, x.s.al, x.s.yo, x.s.e].some((t) => String(t || "").normalize("NFKC").toLowerCase().includes(plain))) put(x, 1);
       return hit.size ? { kind: "text", hit } : null;
     }
     if (/^(うに|ウニ|雲丹|ふぐ|フグ|河豚|かに|カニ|蟹|いか|イカ|たこ|タコ|えび|エビ|海老|あゆ|鮎|はも|鱧|くじら|鯨|なす|もち|餅|いも|芋)$/.test(plain)) {
@@ -644,6 +644,9 @@ function makeFinder(D) {
       const p = cs.slice(0, i).join(""), rest = cs.slice(i).join("");
       if (NOISE.test(p)) { const r = seg(rest); if (r) return r; continue; }
       const h = look(p);
+      if (h && h.kind === "text" && rest) {      // 「添好運日比谷店」「一蘭渋谷」: 店名のうしろに街を続けて書いたもの
+        const w = look(rest.replace(/(本店|支店|店)$/, "")); if (w && w.kind === "place" && both([h, w]).size) return [{ ...h, raw: p }, { ...w, raw: rest }];
+      }
       if (!h || (h.kind === "text" && (rest || whole))) continue;
       const r = seg(rest); if (r) return [{ ...h, raw: p }, ...r];
     }
@@ -665,7 +668,7 @@ function makeFinder(D) {
     let like = false, hits = [];
     const whole = nearby ? "" : kana(text);
     const asOne = words.length > 1 || asName ? X.filter((x) => whole && (x.n.includes(whole) || x.al.includes(whole))) : [];
-    const parts = words.length > 1 && !asName && words.every((w) => { const h = word(w); return h && h.kind !== "text"; });
+    const parts = words.length > 1 && !asName && ((hs) => hs.every((h) => h && h.kind !== "text") && both(hs).size > 0)(words.map(word));      // 「天ぷら 中山」は、中山という街の天ぷら屋ではなく店の名前
     if (asOne.length && !parts) hits = [{ kind: "text", hit: new Map(asOne.map((x) => [x.s, x.n.startsWith(whole) ? 0 : 1])) }];
     else for (const w of words) {
       const h = look(w) || (/[ぁ-んァ-ヶー一-龥][a-zａ-ｚ]{1,2}$/i.test(w) ? look(w.replace(/[a-zａ-ｚ]+$/i, "")) : null);
@@ -705,7 +708,10 @@ function makeFinder(D) {
     if (!score.size && p && others.length && others.every((h) => h.hit.size)) {
       const mid = (k) => { const v = [...p.hit].filter(([s, n]) => n === 0 && s.lat).map(([s]) => +s[k]).sort((a, b) => a - b); return v[v.length >> 1]; };
       const c = [mid("lat"), mid("lon")], pool = both(others), km = new Map();
-      if (c[0]) for (const s of pool.keys()) if (s.lat) { const d = kmTo(c, s); if (d <= 2.5) km.set(s, d); }
+      if (c[0]) {
+        const all = [...pool.keys()].filter((s) => s.lat).map((s) => [s, kmTo(c, s)]).sort((a, b) => a[1] - b[1]);
+        const n = all.filter(([, d]) => d <= 2.5); for (const [s, d] of n.length ? n : all.filter(([, d]) => d <= 8).slice(0, 5)) km.set(s, d);
+      }
       if (km.size) { close = { say: p.say, km }; for (const [s, d] of km) score.set(s, d); }
     }
     const sp = hits.find((h) => h.km);
