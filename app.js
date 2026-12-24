@@ -112,8 +112,9 @@
   if (box) savedPage();
   function savedPage() {
     let near = null;
+    const picUrl = (f) => ROOT + f.split("/").map(encodeURIComponent).join("/").replace(/'/g, "%27") + (/\.\w+$/.test(f) ? "" : ".jpg");
     const row = (x, kind) => `<li class="srow" data-u="${esc(x.u)}"><a href="${esc(pathOf(x.u))}">`
-      + (x.f ? `<img src="${esc(ROOT + x.f.split("/").map(encodeURIComponent).join("/") + (/\.\w+$/.test(x.f) ? "" : ".jpg"))}" alt="" loading="lazy" width="88" height="88">` : '<span class="noph"></span>')
+      + (x.f ? `<img src="${esc(picUrl(x.f).replace(/(^|\/)img\/([^/]+)\.\w+$/, "$1t/$2.webp"))}" onerror="this.onerror=null;this.src='${esc(picUrl(x.f))}'" alt="" loading="lazy" width="88" height="88">` : '<span class="noph"></span>')
       + `<span class="t"><b>${esc(x.n)}</b><i>${esc(x.k)}${x.d !== undefined ? `　${esc(x.d < 1 ? Math.max(10, Math.round(x.d * 100) * 10) + "m" : x.d.toFixed(1) + "km")}` : ""}</i></span></a>`
       + (kind === "want" ? '<span class="sbtn"><button type="button" data-act="done">行った</button><button type="button" data-act="del" aria-label="外す">×</button></span>'
         : kind === "done" ? '<span class="sbtn"><button type="button" data-act="undo">戻す</button><button type="button" data-act="del" aria-label="消す">×</button></span>'
