@@ -73,7 +73,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" integrity="sha384-4CB9Vtol9LN6lGgBCvmPLbUEZwilrqIvPieSRurgAXAB7FVJaLS9n8WyAIA5wjQ+" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="../data/spas.js?v=eb11a9ad"></script>
+<script src="../data/spas.js?v=26f3bd57"></script>
 <script>
 const D = SPAS.filter((s) => s.lat);
 for (const s of D) s.t = s.t || s.r;
@@ -174,13 +174,14 @@ const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMin
 const clock = (z) => { const d = z ? new Date(new Date().toLocaleString("en-US", { timeZone: z })) : new Date(); return [(d.getDay() + 6) % 7, d.getHours() * 60 + d.getMinutes()]; };
 const atNow = (s) => { const [d, m] = clock(s.z), v = openAt(s, d, m); return v === 1 ? 0 : v === 0 ? -1 : 6; };
 const at = (min, day) => (s) => { const d = day == null ? today() : day, v = openAt(s, d, min); return v === 1 ? 0 : v === 0 ? -1 : 6; };
-const yen = (n) => (s) => ([band(s.pl), band(s.pd)].some((b) => b && b[1] <= n) ? 0 : -1);
+const yen = (n) => (s) => ([band(s.pl), band(s.pd)].some((b) => b && b[1] <= n) || (s.y && s.y <= n) ? 0 : -1);   // y は湯帳の料金
 const COND = [
+  [/^(女性|女子|女性も入れる|女性(可|ok|歓迎)|レディース|女湯)$/, () => ({ bath: 1, f: (s) => (s.men === 0 ? 0 : -1) })],
   [/^(今|いま)(すぐ)?(開いてる|開いている|あいてる|やってる|やっている|営業中|行ける|空いてる)?(店|お店)?$|^(営業中|開いてる|やってる|open|opennow)(店|お店)?$/, () => ({ f: atNow, min: nowMin(), day: today() })],
   [/^(今日|きょう|本日)(開いてる|やってる|営業)?$|^today$/, () => ({ f: (s) => { const v = openOn(s, today()); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: today() })],
   [/^(明日|あした|あす)(開いてる|やってる|営業)?$/, () => { const d = (today() + 1) % 7; return { f: (s) => { const v = openOn(s, d); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: d }; }],
   [/^([月火水木金土日])(曜日?)(開いてる|やってる|営業)?$/, (m) => { const d = WEEK.indexOf(m[1]); return { f: (s) => { const v = openOn(s, d); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: d }; }],
-  [/^(朝|朝食|朝ごはん|朝ご飯|モーニング|breakfast|morning)$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 540) === 1) ? 0 : -1) })],
+  [/^(朝|朝食|朝ごはん|朝ご飯|モーニング|朝風呂|朝湯|早朝|breakfast|morning)$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 540) === 1) ? 0 : -1) })],
   [/^(昼|お昼|昼食|昼ごはん|昼ご飯|昼飯|ランチ|lunch)$/, () => ({ f: (s) => (s.pl ? 0 : WEEK.some((_, d) => openAt(s, d, 750) === 1) ? 2 : -1) })],
   [/^(夜|夕食|夕飯|晩ごはん|晩ご飯|夜ごはん|夜ご飯|ディナー|今夜|今晩|dinner|tonight)$/, (m) => (/今|tonight/.test(m[0]) ? { f: at(1170), min: 1170, day: today() } : { f: (s) => (s.pd ? 0 : WEEK.some((_, d) => openAt(s, d, 1170) === 1) ? 2 : -1) })],
   [/^(昼飲み|昼呑み|昼から飲める)$/, () => ({ f: (s) => (/居酒屋|(^|[^ン])バー|ビール|ワイン|立ち飲み|もつ焼き/.test((s.g || "") + (s.b || "")) && WEEK.some((_, d) => openAt(s, d, 870) === 1) ? 0 : -1) })],
@@ -194,7 +195,7 @@ const COND = [
   [/^(平日|weekday)$/, () => ({ f: (s) => ([0, 1, 2, 3, 4].some((d) => openOn(s, d) === 1) ? 0 : -1) })],
   [/^(定休日なし|年中無休|無休|休みなし)$/, () => ({ f: (s) => (WEEK.every((_, d) => openOn(s, d) === 1) ? 0 : -1) })],
   [/^(また行きたい|また行きたい店|推し|★)$/, () => ({ f: (s) => (s.s ? 0 : -1) })],
-  [/^(安い|安く|安め|やすい|コスパ|プチプラ|cheap)$/, () => ({ f: yen(1999) })],
+  [/^(安い|安く|安め|やすい|コスパ|プチプラ|cheap)$/, () => ({ f: (s) => yen(s.y ? 1000 : 1999)(s) })],
   [/^(おしゃれ|オシャレ|お洒落|雰囲気の?(いい|良い|がいい|が良い)?|映え|ばえ|stylish)(な|な店)?$/, () => ({ f: (s) => (String(s.sc || "").includes("デートに向かない") ? -1 : /テラス|夜景|隠れ家/.test(s.d || "") ? 0 : /カフェ|コーヒー|イタリアン|フレンチ|ビストロ|ワイン|カクテル|バー$|スペイン|ブランチ/.test((s.g || "") + " " + (s.b || "")) ? 1 : -1) })],
   [/^(高級|高い|贅沢|ごちそう)$/, () => ({ f: (s) => { const b = band(s.pd || s.pl); return b && b[0] >= 10000 ? 0 : -1; } })],
   [/^(チョイソの)?(おすすめ|オススメ|お勧め)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : 9) })],
@@ -213,7 +214,10 @@ const SAY = {};
   + "라멘 ラーメン,라면 ラーメン,스시 寿司,초밥 寿司,야키니쿠 焼肉,카페 カフェ,우동 うどん,커피 コーヒー,이자카야 居酒屋,烤肉 焼肉,寿喜烧 すき焼き,咖啡 コーヒー カフェ,居酒屋 居酒屋,甜点 スイーツ,"
   + "麺 ラーメン そば うどん,麺類 ラーメン そば うどん,お茶 カフェ 喫茶店,喫茶 喫茶店,中国料理 中華,韓国料理 韓国,ハワイ料理 ハワイ,タイ料理 タイ,ベトナム料理 ベトナム,インド料理 インド,メキシコ料理 メキシコ,イタリア料理 イタリアン,フランス料理 フレンチ,和食屋 和食,ご当地バーガー ハンバーガー,アイスクリーム アイス,いえけい 家系,二軒目 バー ワインバー カクテル,2軒目 バー ワインバー カクテル,二次会 バー 居酒屋,クリスマス フレンチ イタリアン ビストロ ステーキ ケーキ,手土産 ケーキ 和菓子 ベーカリー,お土産 ケーキ 和菓子 ベーカリー,おみやげ ケーキ 和菓子 ベーカリー,差し入れ ケーキ 和菓子 ベーカリー")
   .split(",").forEach((x) => { const [k, ...v] = x.split(" "); SAY[kana(k)] = v.map(kana); });
-const FEAT = [["元日営業", /^(元日|元旦|お?正月|三が日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["年末年始の案内", /^(年末年始?|年始|大晦日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["個室", /^(個室|接待|会食|顔合わせ|private ?room)$/], ["テラス", /^(テラス|テラス席|terrace|外席)$/], ["夜景", /^(夜景|night ?view)$/], ["老舗", /^(老舗|昔ながら|昭和)$/], ["隠れ家", /^(隠れ家|穴場)$/], ["静か", /^(静か|落ち着いた|落ち着ける|落ち着く|quiet)$/],
+const FEAT = [
+  ["水風呂", /^(水風呂|冷水)$/], ["ロウリュ", /^((オート|セルフ)?ロウリュウ?|アウフグース|熱波)$/], ["外気浴", /^(外気浴|ととのい(スペース)?|ととのう|整う|整い)$/], ["露天風呂", /^(露天|露天風呂)$/], ["岩盤浴", /^岩盤浴$/], ["炭酸泉", /^(炭酸泉|炭酸)$/],
+  ["貸切", /^(貸切|貸し切り|個室サウナ|プライベート(サウナ)?|カップル)$/], ["泊まれる", /^(泊まれる|宿泊|泊まり|仮眠|カプセル(ホテル)?)$/], ["漫画", /^(漫画|マンガ|まんが|コミック)$/], ["食事", /^(食事|ご飯|ごはん|サ飯|食事処)$/], ["サウナ", /^(サウナ|sauna)$/i],
+  ["元日営業", /^(元日|元旦|お?正月|三が日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["年末年始の案内", /^(年末年始?|年始|大晦日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["個室", /^(個室|接待|会食|顔合わせ|private ?room)$/], ["テラス", /^(テラス|テラス席|terrace|外席)$/], ["夜景", /^(夜景|night ?view)$/], ["老舗", /^(老舗|昔ながら|昭和)$/], ["隠れ家", /^(隠れ家|穴場)$/], ["静か", /^(静か|落ち着いた|落ち着ける|落ち着く|quiet)$/],
   ["電源", /^(電源|コンセント)$/], ["wifi", /^(wi-?fi|ワイファイ)$/], ["作業", /^(作業|勉強|仕事|テレワーク|パソコン|pc|読書)$/], ["子連れ", /^(子連れ|こづれ|子ども連れ|子供連れ|子ども|子供|家族|家族連れ|ファミリー|赤ちゃん|ベビーカー|kids?|kid-?friendly|family)$/],
   ["記念日", /^(記念日|誕生日|お祝い|birthday|anniversary)$/], ["女子会", /^女子会$/], ["食べ放題", /^(食べ放題|ビュッフェ|バイキング|buffet)$/], ["飲み放題", /^飲み放題$/], ["大盛り", /^(大盛り?|デカ盛り?|がっつり|ガッツリ|ボリューム|満腹|お腹いっぱい)$/],
   ["テイクアウト", /^(テイクアウト|持ち帰り|お持ち帰り|takeout|to ?go)$/], ["禁煙", /^禁煙$/], ["喫煙", /^(喫煙|喫煙可|タバコ|たばこ)$/], ["カード", /^(カード|クレジットカード|カード払い)$/], ["ミシュラン", /^(ミシュラン|ビブグルマン|michelin)$/], ["百名店", /^(百名店|食べログ百名店|100名店)$/],
@@ -281,6 +285,7 @@ function makeFinder(D) {
       const m = plain.match(re); if (!m) continue;
       const c = make(m);
       for (const x of X) { const v = c.f(x.s); if (v >= 0) put(x, v); }
+      if (c.bath && !hit.size) break;
       return { kind: "cond", hit, day: c.day, min: c.min };
     }
     if (q.length > 1 && (isTown || (isWide && !station))) {
