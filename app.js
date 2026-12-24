@@ -209,13 +209,14 @@
   document.querySelectorAll(".notice[data-until]").forEach((n) => { n.hidden = Date.now() > Date.parse(n.dataset.until + "T23:59:59+09:00"); });
   const hr = $("[data-hr]");
   if (hr) {
-    const now = new Date(), d = now.getDay(), t = now.getHours() * 60 + now.getMinutes(), by = {};
+    const tz = hr.dataset.tz, now = tz ? new Date(new Date().toLocaleString("en-US", { timeZone: tz })) : new Date(), d = now.getDay(), t = now.getHours() * 60 + now.getMinutes(), by = {};
     for (const x of hr.dataset.hr.split(" / ")) { const m = x.match(/^([日月火水木金土])\s+(.+)$/); if (m) by["日月火水木金土".indexOf(m[1])] = m[2]; }
     const spans = (k) => (by[k] || "").split(",").map((x) => x.match(/(\d+):(\d+)-(\d+):(\d+)/)).filter(Boolean).map((m) => { const a = +m[1] * 60 + +m[2], b = +m[3] * 60 + +m[4]; return [a, b <= a ? b + 1440 : b]; });
     let cur = spans(d).find(([a, b]) => t >= a && t < b) || spans((d + 6) % 7).map(([a, b]) => [a - 1440, b - 1440]).find(([a, b]) => t >= a && t < b);
     const next = spans(d).find(([a]) => a > t), hm = (v) => `${Math.floor(v / 60) % 24}:${String(v % 60).padStart(2, "0")}`;
     let say = cur ? `いま営業時間内（${hm(cur[1])}まで）` : by[d] === "休" ? "今日は定休日" : next ? `今日は${hm(next[0])}から` : by[d] ? "今日の営業は終わりました" : "";
     const md = (now.getMonth() + 1) * 100 + now.getDate(); if (md >= 1229 || md <= 104) { say = "年末年始は時間が変わることがあります"; cur = null; }
+    if (say && tz) say = `現地は${hm(t)}。${say}`;
     if (say) { const b = document.createElement("b"); b.className = "now" + (cur ? " on" : ""); b.textContent = say; hr.prepend(b); }
   }
   const ins = $("#install");

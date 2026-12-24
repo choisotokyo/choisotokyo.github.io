@@ -5,13 +5,13 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>地図で見る｜チョイソの店帳</title>
-<meta name="description" content="行った1336軒を地図で。現在地から近い店も探せます。">
+<meta name="description" content="行った1367軒を地図で。現在地から近い店も探せます。">
 <meta name="color-scheme" content="dark"><style>html{background:#0b0a09}</style>
 <meta name="theme-color" content="#0b0a09">
 <meta name="google-site-verification" content="BhrrPqvSRhNoyuKxk-FTJM6hCUunJ632l-LYG3Rg2BU">
 <link rel="canonical" href="https://choisotokyo.github.io/map.html">
 <meta property="og:title" content="地図で見る｜チョイソの店帳">
-<meta property="og:description" content="行った1336軒を地図で。現在地から近い店も探せます。">
+<meta property="og:description" content="行った1367軒を地図で。現在地から近い店も探せます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="チョイソの店帳">
 <meta property="og:locale" content="ja_JP">
@@ -26,7 +26,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="店帳">
-<script src="app.js?v=3c4da8d1" defer></script>
+<script src="app.js?v=4c954818" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(u){var k="choiso:font",h;try{h=localStorage.getItem(k)}catch(e){}window.fontIn=function(l){l.media="all";try{localStorage.setItem(k,1)}catch(e){}};document.write('<link rel="stylesheet" href="'+u+'"'+(h?"":' media="print" onload="fontIn(this)"')+">")})("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap")</script><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"></noscript>
@@ -46,7 +46,7 @@
 <main>
 <section class="maphead">
   <h1>地図で見る<span class="n" id="mcount"></span></h1>
-  <p class="sec-lead">場所の分かっている1,336軒。地図を動かすと、下の一覧もその範囲の店に変わります。</p>
+  <p class="sec-lead">場所の分かっている1,367軒。地図を動かすと、下の一覧もその範囲の店に変わります。</p>
   <form class="searchbar" id="mqf" role="search">
     <svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
     <input type="search" id="mq" placeholder="街・駅・店名" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="街・駅・店名で地図を動かす">
@@ -59,7 +59,7 @@
     <button type="button" class="chip" data-f="理由" aria-pressed="true">おすすめ</button>
     <button type="button" class="chip" data-f="推し">また行きたい店</button>
     <button type="button" class="chip" data-f="保存" id="mwant" hidden>♡ 保存した店</button>
-    <button type="button" class="chip" data-g="ラーメン" aria-pressed="false">ラーメン</button><button type="button" class="chip" data-g="カフェ" aria-pressed="false">カフェ</button><button type="button" class="chip" data-g="スイーツ" aria-pressed="false">スイーツ</button><button type="button" class="chip" data-g="焼肉" aria-pressed="false">焼肉</button><button type="button" class="chip" data-g="イタリアン" aria-pressed="false">イタリアン</button><button type="button" class="chip" data-g="和食・定食" aria-pressed="false">和食・定食</button><button type="button" class="chip" data-g="肉料理" aria-pressed="false">肉料理</button><button type="button" class="chip" data-g="海鮮・魚" aria-pressed="false">海鮮・魚</button><button type="button" class="chip" data-g="町中華" aria-pressed="false">町中華</button><button type="button" class="chip" data-g="バー" aria-pressed="false">バー</button>
+    <button type="button" class="chip" data-g="ラーメン" aria-pressed="false">ラーメン</button><button type="button" class="chip" data-g="カフェ" aria-pressed="false">カフェ</button><button type="button" class="chip" data-g="スイーツ" aria-pressed="false">スイーツ</button><button type="button" class="chip" data-g="焼肉" aria-pressed="false">焼肉</button><button type="button" class="chip" data-g="イタリアン" aria-pressed="false">イタリアン</button><button type="button" class="chip" data-g="和食・定食" aria-pressed="false">和食・定食</button><button type="button" class="chip" data-g="肉料理" aria-pressed="false">肉料理</button><button type="button" class="chip" data-g="町中華" aria-pressed="false">町中華</button><button type="button" class="chip" data-g="バー" aria-pressed="false">バー</button><button type="button" class="chip" data-g="海鮮・魚" aria-pressed="false">海鮮・魚</button>
   </p>
 </section>
 <div class="mapwrap">
@@ -77,7 +77,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" integrity="sha384-4CB9Vtol9LN6lGgBCvmPLbUEZwilrqIvPieSRurgAXAB7FVJaLS9n8WyAIA5wjQ+" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="data/shops.js?v=ba208c5f"></script>
+<script src="data/shops.js?v=6829265b"></script>
 <script>
 const D = SHOPS.filter((s) => s.lat);
 for (const s of D) s.t = s.t || s.r;
@@ -128,6 +128,7 @@ const ROMA = { きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",
 const roma = (t) => { let o = ""; for (let i = 0; i < t.length;) { const two = ROMA[t.slice(i, i + 2)]; if (t[i] === "っ") { o += (ROMA[t.slice(i + 1, i + 3)] || ROMA[t[i + 1]] || "")[0] || ""; i++; } else if (two && t.length > i + 1) { o += two; i += 2; } else { o += ROMA[t[i]] || ""; i++; } } return o; };
 for (const [y, t] of Object.entries(TOWN_YOMI)) if (/^[ぁ-ん]{3,}$/.test(y)) { const r = roma(y); if (r.length > 3) { TOWN_YOMI[r] = t; TOWN_YOMI[r.replace(/ou|oo/g, "o").replace(/uu/g, "u")] = t; } }
 const SCENE = [[/^(ひとり|1人|一人|おひとりさま|お一人様|ひとり飯|ぼっち|ソロ|solo)(で|でも)?(行ける|入れる|入りやすい)?$/, "ひとり"], [/^(デート|初デート|はじめてのデート|romantic|date)(向き|に使える|で使える|におすすめ)?$/, "!デートに向かない"]];
+const COUNTRIES = new Set(["アメリカ", "フランス", "スペイン", "イタリア", "イギリス", "韓国", "台湾", "中国", "タイ", "ギリシャ", "インド"].map((x) => kana(x)));
 const WEEK = ["月", "火", "水", "木", "金", "土", "日"];
 const hoursCache = new Map();
 function hoursOf(str) {
@@ -172,10 +173,12 @@ const band = (t) => {
   return v.length > 1 ? [v[0], v[1]] : [v[0], v[0] * 2];
 };
 const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const clock = (z) => { const d = z ? new Date(new Date().toLocaleString("en-US", { timeZone: z })) : new Date(); return [(d.getDay() + 6) % 7, d.getHours() * 60 + d.getMinutes()]; };
+const atNow = (s) => { const [d, m] = clock(s.z), v = openAt(s, d, m); return v === 1 ? 0 : v === 0 ? -1 : 6; };
 const at = (min, day) => (s) => { const d = day == null ? today() : day, v = openAt(s, d, min); return v === 1 ? 0 : v === 0 ? -1 : 6; };
 const yen = (n) => (s) => ([band(s.pl), band(s.pd)].some((b) => b && b[1] <= n) ? 0 : -1);
 const COND = [
-  [/^(今|いま)(すぐ)?(開いてる|開いている|あいてる|やってる|やっている|営業中|行ける|空いてる)?(店|お店)?$|^(営業中|開いてる|やってる|open|opennow)(店|お店)?$/, () => ({ f: at(nowMin()), min: nowMin(), day: today() })],
+  [/^(今|いま)(すぐ)?(開いてる|開いている|あいてる|やってる|やっている|営業中|行ける|空いてる)?(店|お店)?$|^(営業中|開いてる|やってる|open|opennow)(店|お店)?$/, () => ({ f: atNow, min: nowMin(), day: today() })],
   [/^(今日|きょう|本日)(開いてる|やってる|営業)?$|^today$/, () => ({ f: (s) => { const v = openOn(s, today()); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: today() })],
   [/^(明日|あした|あす)(開いてる|やってる|営業)?$/, () => { const d = (today() + 1) % 7; return { f: (s) => { const v = openOn(s, d); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: d }; }],
   [/^([月火水木金土日])(曜日?)(開いてる|やってる|営業)?$/, (m) => { const d = WEEK.indexOf(m[1]); return { f: (s) => { const v = openOn(s, d); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: d }; }],
@@ -194,6 +197,7 @@ const COND = [
   [/^(定休日なし|年中無休|無休|休みなし)$/, () => ({ f: (s) => (WEEK.every((_, d) => openOn(s, d) === 1) ? 0 : -1) })],
   [/^(また行きたい|また行きたい店|推し|★)$/, () => ({ f: (s) => (s.s ? 0 : -1) })],
   [/^(安い|安く|安め|やすい|コスパ|プチプラ|cheap)$/, () => ({ f: yen(1999) })],
+  [/^(おしゃれ|オシャレ|お洒落|雰囲気の?(いい|良い|がいい|が良い)?|映え|ばえ|stylish)(な|な店)?$/, () => ({ f: (s) => (String(s.sc || "").includes("デートに向かない") ? -1 : /テラス|夜景|隠れ家/.test(s.d || "") ? 0 : /カフェ|コーヒー|イタリアン|フレンチ|ビストロ|ワイン|カクテル|バー$|スペイン|ブランチ/.test((s.g || "") + " " + (s.b || "")) ? 1 : -1) })],
   [/^(高級|高い|贅沢|ごちそう)$/, () => ({ f: (s) => { const b = band(s.pd || s.pl); return b && b[0] >= 10000 ? 0 : -1; } })],
   [/^(チョイソの)?(おすすめ|オススメ|お勧め)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : 9) })],
   [/^(おいしい|美味しい|旨い|うまい|人気|名店|絶品|best|recommended)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : s.s ? 1 : 9) })],
@@ -214,8 +218,8 @@ const SAY = {};
 const FEAT = [["元日営業", /^(元日|元旦|お?正月|三が日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["年末年始の案内", /^(年末年始?|年始|大晦日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["個室", /^(個室|接待|会食|顔合わせ|private ?room)$/], ["テラス", /^(テラス|テラス席|terrace|外席)$/], ["夜景", /^(夜景|night ?view)$/], ["老舗", /^(老舗|昔ながら|昭和)$/], ["隠れ家", /^(隠れ家|穴場)$/], ["静か", /^(静か|落ち着いた|落ち着ける|落ち着く|quiet)$/],
   ["電源", /^(電源|コンセント)$/], ["wifi", /^(wi-?fi|ワイファイ)$/], ["作業", /^(作業|勉強|仕事|テレワーク|パソコン|pc|読書)$/], ["子連れ", /^(子連れ|こづれ|子ども連れ|子供連れ|子ども|子供|家族|家族連れ|ファミリー|赤ちゃん|ベビーカー|kids?|kid-?friendly|family)$/],
   ["記念日", /^(記念日|誕生日|お祝い|birthday|anniversary)$/], ["女子会", /^女子会$/], ["食べ放題", /^(食べ放題|ビュッフェ|バイキング|buffet)$/], ["飲み放題", /^飲み放題$/], ["大盛り", /^(大盛り?|デカ盛り?|がっつり|ガッツリ|ボリューム|満腹|お腹いっぱい)$/],
-  ["テイクアウト", /^(テイクアウト|持ち帰り|お持ち帰り|takeout|to ?go)$/], ["禁煙", /^禁煙$/], ["喫煙", /^(喫煙|喫煙可|タバコ|たばこ)$/], ["カード", /^(カード|クレジットカード|カード払い)$/], ["ミシュラン", /^(ミシュラン|ビブグルマン|michelin)$/], ["百名店", /^(百名店|食べログ百名店)$/],
-  ["駅近", /^(駅近|駅直結|駅から近い)$/], ["ベジタリアン", /^(ベジタリアン|ヴィーガン|ビーガン|vegan|vegetarian)$/], ["ハラル", /^(ハラル|ハラール|halal)$/], ["ペット", /^(ペット|犬|犬連れ|ペット可)$/], ["カウンター", /^カウンター$/], ["立ち食い", /^立ち食い$/],
+  ["テイクアウト", /^(テイクアウト|持ち帰り|お持ち帰り|takeout|to ?go)$/], ["禁煙", /^禁煙$/], ["喫煙", /^(喫煙|喫煙可|タバコ|たばこ)$/], ["カード", /^(カード|クレジットカード|カード払い)$/], ["ミシュラン", /^(ミシュラン|ビブグルマン|michelin)$/], ["百名店", /^(百名店|食べログ百名店|100名店)$/],
+  ["駐車場", /^(駐車場|駐車場(あり|有り?|付き)|パーキング|車で行ける|車|parking)$/], ["駅近", /^(駅近|駅直結|駅から近い)$/], ["ベジタリアン", /^(ベジタリアン|ヴィーガン|ビーガン|vegan|vegetarian)$/], ["ハラル", /^(ハラル|ハラール|halal)$/], ["ペット", /^(ペット|犬|犬連れ|ペット可)$/], ["カウンター", /^カウンター$/], ["立ち食い", /^立ち食い$/],
   ["濃厚", /^(濃厚|こってり)$/], ["あっさり", /^(あっさり|さっぱり)$/], ["行列", /^(行列|人気店|行列店|有名店|有名)$/], ["テレビ", /^(テレビ|孤独のグルメ|マツコ)$/], ["予約可", /^(予約|予約可|予約できる|予約可能|要予約)$/], ["予約不可", /^(予約なし|予約不要|予約不可|並べば入れる|ふらっと)$/]];
 const NICK = {};
 [["スタバ", "スターバックス"], ["ごんぱち", "権八"], ["マック", "マクドナルド"], ["よしむらや", "吉村家"], ["とみ田", "富田"], ["とみた", "富田"], ["じろう", "二郎"], ["jiro", "二郎"], ["ichiran", "一蘭"], ["starbucks", "スターバックス"]].forEach(([a, b]) => { NICK[kana(a)] = kana(b); });
@@ -284,9 +288,10 @@ function makeFinder(D) {
     if (q.length > 1 && (isTown || (isWide && !station))) {
       for (const x of X) {
         if (x.town.includes(q)) put(x, 0);
-        else if (x.town.some((t) => t.startsWith(q))) put(x, 1);          // 新宿 → 新宿三丁目
+        else if ((isTown || !COUNTRIES.has(q)) && x.town.some((t) => t.startsWith(q))) put(x, 1);          // 新宿 → 新宿三丁目
         else if (!station && isWide && x.wide.includes(q) && !(isTown && x.wide.includes(q + "区"))) put(x, 2);
       }
+      if (/^(スペイン|インド)$/.test(plain)) for (const x of X) if (x.cats.some((c) => c.startsWith(q))) put(x, 1);
       return { kind: "place", hit, town: isTown, say: raw.trim() };
     }
     if (TIMED) {
@@ -308,7 +313,7 @@ function makeFinder(D) {
         const is = (c) => x.cats.includes(c) || (c !== typed && c.length > 2 && x.cats.some((k) => k.startsWith(c)));
         const best = kana(x.s.b || x.s.k || x.s.g);
         if (is(typed) || say.some(is)) put(x, [typed, ...say].some((c) => best.includes(c)) || x.cats[0] === typed ? 0 : 1);
-        else if (latin ? latin.test(x.s.n) : typed.length === 1 ? String(x.s.n).includes(plain) : x.n.includes(typed) || x.al.includes(typed)) put(x, 2);
+        else if (latin ? latin.test(x.s.n) : (typed.length === 1 || /^[ァ-ヶー]{2}$/.test(plain)) ? String(x.s.n).includes(plain) : x.n.includes(typed) || x.al.includes(typed)) put(x, 2);
       }
       return { kind: "cat", hit };
     }
