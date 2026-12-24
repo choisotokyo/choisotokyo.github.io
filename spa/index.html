@@ -455,7 +455,6 @@ const COND = [
   [/^(昼飲み|昼呑み|昼から飲める)$/, () => ({ f: (s) => (/居酒屋|(^|[^ン])バー|ビール|ワイン|立ち飲み|もつ焼き/.test((s.g || "") + (s.b || "")) && WEEK.some((_, d) => openAt(s, d, 870) === 1) ? 0 : -1) })],
   [/^(深夜|夜中|終電後|夜遅く|夜遅い|深夜営業|latenight)$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 1410) === 1) ? 0 : -1) })],
   [/^(朝まで|始発まで|オール|オールナイト)(営業|やってる|飲める)?$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 240) === 1) ? 0 : -1) })],
-  [/^(朝まで|始発まで|オール|オールナイト)(営業|やってる|飲める)?$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 240) === 1) ? 0 : -1) })],
   [/^(24時間|24h|２４時間)(営業)?$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 240) === 1 && openAt(s, d, 720) === 1 && openAt(s, d, 1430) === 1) ? 0 : -1) })],
   [/^(\d{3,6})円?(以下|以内|まで|くらい|ぐらい|前後)?$/, (m) => ({ f: yen(+m[1]) })],
   [/^千円(以下|以内|まで|くらい|ぐらい|台)?$/, () => ({ f: yen(1000) })],
@@ -593,7 +592,6 @@ function makeFinder(D) {
     if (CATS.has(typed) || (SAY[typed] && SAY[typed].some((c) => [...CATS].some((k) => k.startsWith(c))))) {
       const say = SAY[typed] || [], latin = /^[a-z]+$/.test(typed) && new RegExp("\\b" + typed + "\\b", "i");
       for (const x of X) {
-        if (/^(うなぎ|てんぷら|天ぷら)$/.test(typed) && x.s.g === "うなぎ・天ぷら" && x.s.b && !kana(x.s.b).includes(typed)) continue;
         if (/^(うなぎ|てんぷら|天ぷら)$/.test(typed) && x.s.g === "うなぎ・天ぷら" && x.s.b && !kana(x.s.b).includes(typed)) continue;
         const is = (c) => x.cats.includes(c) || (c !== typed && c.length > 2 && x.cats.some((k) => k.startsWith(c)));
         const best = kana(x.s.b || x.s.k || x.s.g);
