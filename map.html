@@ -77,7 +77,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" integrity="sha384-4CB9Vtol9LN6lGgBCvmPLbUEZwilrqIvPieSRurgAXAB7FVJaLS9n8WyAIA5wjQ+" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="data/shops.js?v=01d72340"></script>
+<script src="data/shops.js?v=966201ce"></script>
 <script>
 const D = SHOPS.filter((s) => s.lat);
 for (const s of D) s.t = s.t || s.r;
@@ -268,6 +268,9 @@ function near(n, q) {
 }
 const splitPlace = (s) => String(s || "").replace(/徒歩[^、・／\/）)]*/g, "")
   .split(/[（()）・／\/、,，｜]|\s+/).map((x) => kana(x.replace(/駅.*$/, ""))).filter((x) => x.length > 1);
+const SPOT = {};
+"みなとみらい 35.4576 139.6325,桜木町 35.4509 139.6310,中華街 35.4430 139.6480,横浜中華街 35.4430 139.6480,元町 35.4420 139.6500,石川町 35.4386 139.6431,新横浜 35.5068 139.6170,日吉 35.5533 139.6470,綱島 35.5366 139.6347,菊名 35.5098 139.6304,向ヶ丘遊園 35.6173 139.5646,あざみ野 35.5686 139.5534,青葉台 35.5427 139.5173,センター北 35.5528 139.5785,押上 35.7101 139.8130,スカイツリー 35.7101 139.8107,錦糸町 35.6967 139.8144,門前仲町 35.6719 139.7958,清澄白河 35.6823 139.7989,豊洲 35.6550 139.7963,勝どき 35.6590 139.7770,茅場町 35.6799 139.7800,八丁堀 35.6747 139.7772,大塚 35.7318 139.7288,駒込 35.7365 139.7470,赤羽 35.7780 139.7209,王子 35.7528 139.7380,練馬 35.7378 139.6543,中野坂上 35.6970 139.6827,西新宿 35.6945 139.6925,代々木 35.6830 139.7020,千駄ヶ谷 35.6813 139.7114,信濃町 35.6800 139.7203,市ヶ谷 35.6912 139.7357,九段下 35.6955 139.7511,後楽園 35.7075 139.7519,東京ドーム 35.7056 139.7519,根津 35.7174 139.7657,千駄木 35.7257 139.7632,谷中 35.7270 139.7665,谷根千 35.7230 139.7650,大森 35.5885 139.7280,大崎 35.6197 139.7284,天王洲 35.6205 139.7510,天王洲アイル 35.6205 139.7510,学芸大学 35.6289 139.6852,学大 35.6289 139.6852,都立大学 35.6178 139.6764,田園調布 35.5968 139.6673,駒沢大学 35.6335 139.6617,駒沢 35.6335 139.6617,成城学園前 35.6401 139.5991,成城 35.6401 139.5991,明大前 35.6688 139.6504,笹塚 35.6740 139.6671,初台 35.6810 139.6863,幡ヶ谷 35.6770 139.6763,阿佐ヶ谷 35.7049 139.6357,西荻窪 35.7038 139.5997,国分寺 35.7003 139.4804,調布 35.6520 139.5443,府中 35.6723 139.4800,八王子 35.6557 139.3389,川口 35.8019 139.7175,大宮 35.9062 139.6240,浦和 35.8590 139.6573,船橋 35.7017 139.9853,新宿三丁目 35.6909 139.7048,新宿御苑 35.6886 139.7106,歌舞伎町 35.6950 139.7030,竹下通り 35.6710 139.7050,明治神宮 35.6764 139.6993,代々木公園 35.6717 139.6949,東京タワー 35.6586 139.7454,歌舞伎座 35.6694 139.7677,羽田空港 35.5494 139.7798,羽田 35.5494 139.7798,ディズニー 35.6329 139.8804,ディズニーランド 35.6329 139.8804,聖マリアンナ 35.5990 139.5480,聖マリ 35.5990 139.5480,聖マリアンナ医科大学 35.5990 139.5480"
+  .split(",").forEach((x) => { const [n, a, b] = x.split(" "); SPOT[kana(n)] = [+a, +b]; });
 function makeFinder(D) {
   const X = D.map((s) => {
     const town = [...new Set([...splitPlace(s.r), ...splitPlace(s.rd), ...splitPlace(s.t)])];
@@ -305,6 +308,10 @@ function makeFinder(D) {
       }
       if (/^(スペイン|インド)$/.test(plain)) for (const x of X) if (x.cats.some((c) => c.startsWith(q))) put(x, 1);
       return { kind: "place", hit, town: isTown, say: raw.trim() };
+    }
+    if (SPOT[base]) {
+      const km = new Map(); for (const x of X) if (x.s.lat) { const d = kmTo(SPOT[base], x.s); if (d <= 2.5) { put(x, 0); km.set(x.s, d); } }
+      if (hit.size) return { kind: "place", hit, say: raw.trim(), km };
     }
     if (TIMED) {
       const ft = FEAT.find(([, re]) => re.test(plain));
@@ -425,6 +432,8 @@ function makeFinder(D) {
       if (c[0]) for (const s of pool.keys()) if (s.lat) { const d = kmTo(c, s); if (d <= 2.5) km.set(s, d); }
       if (km.size) { close = { say: p.say, km }; for (const [s, d] of km) score.set(s, d); }
     }
+    const sp = hits.find((h) => h.km);
+    if (sp && score.size) { close = { say: sp.say, km: sp.km }; for (const s of score.keys()) score.set(s, sp.km.get(s) ?? 9); }
     const less = !score.size && hits.length > 1 ? hits.map((_, i) => hits.filter((__, j) => j !== i))
       .map((hs) => ({ q: hs.map((h) => h.raw).join(" "), n: both(hs).size })).filter((x) => x.n).sort((a, b) => a.n - b.n).slice(0, 3) : [];
     const c = hits.filter((h) => h.kind === "cond" && h.day != null).pop();
