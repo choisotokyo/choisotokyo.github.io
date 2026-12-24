@@ -25,12 +25,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="店帳">
-<script src="../app.js?v=2d270549" defer></script>
+<script src="../app.js?v=3c4da8d1" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(u){var k="choiso:font",h;try{h=localStorage.getItem(k)}catch(e){}window.fontIn=function(l){l.media="all";try{localStorage.setItem(k,1)}catch(e){}};document.write('<link rel="stylesheet" href="'+u+'"'+(h?"":' media="print" onload="fontIn(this)"')+">")})("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap")</script><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"></noscript>
 
-<link rel="stylesheet" href="../style.css?v=cf86340e">
+<link rel="stylesheet" href="../style.css?v=748888c3">
 
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"チョイソの湯帳","description":"行った温泉とサウナの記録","url":"https://choisotokyo.github.io/spa/","inLanguage":"ja"}]</script>
 </head>
@@ -387,7 +387,7 @@ const ROMA = { きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",
   .forEach(([c, row]) => [...row].forEach((k, i) => { if (k !== " " && !ROMA[k]) ROMA[k] = c + "aiueo"[i]; }));
 const roma = (t) => { let o = ""; for (let i = 0; i < t.length;) { const two = ROMA[t.slice(i, i + 2)]; if (t[i] === "っ") { o += (ROMA[t.slice(i + 1, i + 3)] || ROMA[t[i + 1]] || "")[0] || ""; i++; } else if (two && t.length > i + 1) { o += two; i += 2; } else { o += ROMA[t[i]] || ""; i++; } } return o; };
 for (const [y, t] of Object.entries(TOWN_YOMI)) if (/^[ぁ-ん]{3,}$/.test(y)) { const r = roma(y); if (r.length > 3) { TOWN_YOMI[r] = t; TOWN_YOMI[r.replace(/ou|oo/g, "o").replace(/uu/g, "u")] = t; } }
-const SCENE = [[/^(ひとり|1人|一人|おひとりさま|お一人様|ひとり飯|ぼっち|ソロ|solo)(で|でも)?(行ける|入れる|入りやすい)?$/, "ひとり"], [/^(デート|romantic|date)(向き|に使える|で使える|におすすめ)?$/, "!デートに向かない"]];
+const SCENE = [[/^(ひとり|1人|一人|おひとりさま|お一人様|ひとり飯|ぼっち|ソロ|solo)(で|でも)?(行ける|入れる|入りやすい)?$/, "ひとり"], [/^(デート|初デート|はじめてのデート|romantic|date)(向き|に使える|で使える|におすすめ)?$/, "!デートに向かない"]];
 const WEEK = ["月", "火", "水", "木", "金", "土", "日"];
 const hoursCache = new Map();
 function hoursOf(str) {
@@ -442,8 +442,10 @@ const COND = [
   [/^(朝|朝食|朝ごはん|朝ご飯|モーニング|breakfast|morning)$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 540) === 1) ? 0 : -1) })],
   [/^(昼|お昼|昼食|昼ごはん|昼ご飯|昼飯|ランチ|lunch)$/, () => ({ f: (s) => (s.pl ? 0 : WEEK.some((_, d) => openAt(s, d, 750) === 1) ? 2 : -1) })],
   [/^(夜|夕食|夕飯|晩ごはん|晩ご飯|夜ごはん|夜ご飯|ディナー|今夜|今晩|dinner|tonight)$/, (m) => (/今|tonight/.test(m[0]) ? { f: at(1170), min: 1170, day: today() } : { f: (s) => (s.pd ? 0 : WEEK.some((_, d) => openAt(s, d, 1170) === 1) ? 2 : -1) })],
+  [/^(昼飲み|昼呑み|昼から飲める)$/, () => ({ f: (s) => (/居酒屋|(^|[^ン])バー|ビール|ワイン|立ち飲み|もつ焼き/.test((s.g || "") + (s.b || "")) && WEEK.some((_, d) => openAt(s, d, 870) === 1) ? 0 : -1) })],
   [/^(深夜|夜中|終電後|夜遅く|夜遅い|深夜営業|latenight)$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 1410) === 1) ? 0 : -1) })],
   [/^(\d{3,6})円?(以下|以内|まで|くらい|ぐらい|前後)?$/, (m) => ({ f: yen(+m[1]) })],
+  [/^千円(以下|以内|まで|くらい|ぐらい|台)?$/, () => ({ f: yen(1000) })],
   [/^([一二三四五1-9])(千円|000円)(以下|以内|まで|くらい|ぐらい)?$/, (m) => ({ f: yen(1000 * (+m[1] || "一二三四五".indexOf(m[1]) + 1)) })],
   [/^(\d{1,2})時(半)?(以降|から|まで|ごろ|頃|過ぎ|すぎ)?(やってる|開いてる|営業)?$/, (m) => { const t = (+m[1] < 5 ? +m[1] + 24 : +m[1]) * 60 + (m[2] ? 30 : 0) + (/以降|過ぎ|すぎ/.test(m[3] || "") ? 30 : 0); return { f: t < 1440 ? at(t) : at(t - 1440, (today() + 1) % 7), day: today() }; }],
   [/^(\d{1,2}|[一二三四五])万円?(以下|以内|まで|くらい|ぐらい)?$/, (m) => ({ f: yen(10000 * (+m[1] || "一二三四五".indexOf(m[1]) + 1)) })],
@@ -456,7 +458,7 @@ const COND = [
   [/^(チョイソの)?(おすすめ|オススメ|お勧め)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : 9) })],
   [/^(おいしい|美味しい|旨い|うまい|人気|名店|絶品|best|recommended)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : s.s ? 1 : 9) })],
 ];
-const NOISE = /^(屋|屋さん|さん|店舗|料理|料理屋|料理店|専門店|系|系統|場所|所|ところ|とこ|辺り|あたり|近く|周辺|付近|近辺|徒歩|駅前|駅チカ|ある|あり|いい|良い|よい|行ける|入れる|使える|食べられる|食べれる|教えて|ください|探してる|休みじゃない|向き|向け|できる|出来る|好き|専門|お願い|東京都内|都内|eats|places?|shops?|dinner spot|店|お店|の|で|が|ある|レストラン|ごはん|ご飯|めし|グルメ|食べ物|食事|食べたい|行きたい|restaurants?|food|in|the|best|near|station)$/i;
+const NOISE = /^(サプライズ|冬|夏|両親|上司|友達|友だち|彼女|彼氏|屋|屋さん|さん|店舗|料理|料理屋|料理店|専門店|系|系統|場所|所|ところ|とこ|辺り|あたり|近く|周辺|付近|近辺|徒歩|駅前|駅チカ|ある|あり|いい|良い|よい|行ける|入れる|使える|食べられる|食べれる|教えて|ください|探してる|休みじゃない|向き|向け|できる|出来る|好き|専門|お願い|東京都内|都内|eats|places?|shops?|dinner spot|店|お店|の|で|が|ある|レストラン|ごはん|ご飯|めし|グルメ|食べ物|食事|食べたい|行きたい|restaurants?|food|in|the|best|near|station)$/i;
 const NEARBY = /^(近く|近所|近場|この辺|このへん|この近く|現在地|周辺|付近|nearme|nearby)(の|で|にある)?/;
 const SAY = {};
 ("sushi 寿司,ramen ラーメン,tsukemen つけ麺,yakiniku 焼肉,koreanbbq 焼肉,izakaya 居酒屋,udon うどん,soba そば,tempura 天ぷら,curry カレー,gyoza 餃子,dumpling 餃子,dumplings 餃子,cafe カフェ コーヒー,coffee コーヒー カフェ,bar バー,bars バー,"
@@ -467,9 +469,9 @@ const SAY = {};
   + "とんこつ 豚骨,豚骨醤油 家系 豚骨,博多ラーメン 豚骨,横浜家系 家系,辛い 辛い 四川,辛いもの 辛い 四川,激辛 辛い 四川,麻辣 辛い 四川,spicy 辛い 四川,飲める 居酒屋 バー 立ち飲み,飲む 居酒屋 バー 立ち飲み,飲みたい 居酒屋 バー 立ち飲み,呑める 居酒屋 バー,せんべろ 立ち飲み もつ焼き,はしご酒 居酒屋 バー 立ち飲み,"
   + "スパゲッティ パスタ,スパゲティ パスタ,パスタ屋 パスタ,洋菓子 ケーキ,スイーツ店 スイーツ,クラフトジン カクテル,カクテル カクテル バー,フォー ベトナム,ガパオ タイ,サムギョプサル 韓国,ヘルシー サラダ アサイー,サラダ サラダ,お寿司屋 寿司,鉄板焼き ステーキ お好み焼き,粉もの お好み焼き,ホルモン焼き ホルモン,もつ ホルモン もつ鍋 もつ焼き,"
   + "라멘 ラーメン,라면 ラーメン,스시 寿司,초밥 寿司,야키니쿠 焼肉,카페 カフェ,우동 うどん,커피 コーヒー,이자카야 居酒屋,烤肉 焼肉,寿喜烧 すき焼き,咖啡 コーヒー カフェ,居酒屋 居酒屋,甜点 スイーツ,"
-  + "麺 ラーメン そば うどん,麺類 ラーメン そば うどん,お茶 カフェ 喫茶店,喫茶 喫茶店,中国料理 中華,韓国料理 韓国,タイ料理 タイ,ベトナム料理 ベトナム,インド料理 インド,メキシコ料理 メキシコ,イタリア料理 イタリアン,フランス料理 フレンチ,和食屋 和食,ご当地バーガー ハンバーガー,アイスクリーム アイス")
+  + "麺 ラーメン そば うどん,麺類 ラーメン そば うどん,お茶 カフェ 喫茶店,喫茶 喫茶店,中国料理 中華,韓国料理 韓国,タイ料理 タイ,ベトナム料理 ベトナム,インド料理 インド,メキシコ料理 メキシコ,イタリア料理 イタリアン,フランス料理 フレンチ,和食屋 和食,ご当地バーガー ハンバーガー,アイスクリーム アイス,いえけい 家系,二軒目 バー ワインバー カクテル,2軒目 バー ワインバー カクテル,二次会 バー 居酒屋,クリスマス フレンチ イタリアン ビストロ ステーキ ケーキ,手土産 ケーキ 和菓子 ベーカリー,お土産 ケーキ 和菓子 ベーカリー,おみやげ ケーキ 和菓子 ベーカリー,差し入れ ケーキ 和菓子 ベーカリー")
   .split(",").forEach((x) => { const [k, ...v] = x.split(" "); SAY[kana(k)] = v.map(kana); });
-const FEAT = [["個室", /^(個室|private ?room)$/], ["テラス", /^(テラス|テラス席|terrace|外席)$/], ["夜景", /^(夜景|night ?view)$/], ["老舗", /^(老舗|昔ながら|昭和)$/], ["隠れ家", /^(隠れ家|穴場)$/], ["静か", /^(静か|落ち着いた|落ち着ける|落ち着く|quiet)$/],
+const FEAT = [["元日営業", /^(元日|元旦|お?正月|三が日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["年末年始の案内", /^(年末年始?|年始|大晦日)(に|も)?(営業|やってる|開いてる)?(店|お店)?$/], ["個室", /^(個室|接待|会食|顔合わせ|private ?room)$/], ["テラス", /^(テラス|テラス席|terrace|外席)$/], ["夜景", /^(夜景|night ?view)$/], ["老舗", /^(老舗|昔ながら|昭和)$/], ["隠れ家", /^(隠れ家|穴場)$/], ["静か", /^(静か|落ち着いた|落ち着ける|落ち着く|quiet)$/],
   ["電源", /^(電源|コンセント)$/], ["wifi", /^(wi-?fi|ワイファイ)$/], ["作業", /^(作業|勉強|仕事|テレワーク|パソコン|pc|読書)$/], ["子連れ", /^(子連れ|こづれ|子ども連れ|子供連れ|子ども|子供|家族|家族連れ|ファミリー|赤ちゃん|ベビーカー|kids?|kid-?friendly|family)$/],
   ["記念日", /^(記念日|誕生日|お祝い|birthday|anniversary)$/], ["女子会", /^女子会$/], ["食べ放題", /^(食べ放題|ビュッフェ|バイキング|buffet)$/], ["飲み放題", /^飲み放題$/], ["大盛り", /^(大盛り?|デカ盛り?|がっつり|ガッツリ|ボリューム|満腹|お腹いっぱい)$/],
   ["テイクアウト", /^(テイクアウト|持ち帰り|お持ち帰り|takeout|to ?go)$/], ["禁煙", /^禁煙$/], ["喫煙", /^(喫煙|喫煙可|タバコ|たばこ)$/], ["カード", /^(カード|クレジットカード|カード払い)$/], ["ミシュラン", /^(ミシュラン|ビブグルマン|michelin)$/], ["百名店", /^(百名店|食べログ百名店)$/],
@@ -607,7 +609,7 @@ function makeFinder(D) {
   }
   const both = (hs) => { const o = new Map(); for (const [s, v] of hs[0].hit) { let t = v; if (hs.every((h, i) => !i || (h.hit.has(s) && ((t += h.hit.get(s)), true)))) o.set(s, t); } return o; };
   function find(text, asName) {
-    let words = String(text || "").trim().replace(/[\s　]+(以外|抜き)/g, "$1").replace(/(朝|昼|夜)(?=ラーメン|らーめん|カフェ|焼肉|寿司|ピザ|そば)/g, "$1 ").replace(/near\s+me/i, "nearme").replace(/open\s+now/i, "opennow").replace(/late\s+night/i, "latenight").split(/[\s　、,]+/).filter(Boolean);
+    let words = String(text || "").trim().replace(/[\s　]+(以外|抜き)/g, "$1").replace(/(年末年始|大晦日|元日|元旦|正月)[\s　]+(に|も)?(営業|やってる|開いてる)(店|お店)?/, "$1").replace(/(朝|昼|夜)(?=ラーメン|らーめん|カフェ|焼肉|寿司|ピザ|そば)/g, "$1 ").replace(/near\s+me/i, "nearme").replace(/open\s+now/i, "opennow").replace(/late\s+night/i, "latenight").split(/[\s　、,]+/).filter(Boolean);
     if (!words.length) return null;
     let nearby = false;
     if (!asName) {

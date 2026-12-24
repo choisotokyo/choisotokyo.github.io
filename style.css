@@ -1324,7 +1324,7 @@ body.searching .home { display: none; }
   .mapapp .maphead { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
   .mapapp .maphead .searchbar { padding-right: 6px; }
   .mapapp .mbtns #mfit { display: none; }
-  .mapapp:not(.aslist) .mbar { left: 12px; right: auto; gap: 0; pointer-events: auto; background: rgba(20,19,18,.94); border-radius: 20px; box-shadow: 0 2px 8px rgba(40,30,10,.3); }
+  .mapapp:not(.aslist) .mbar { left: 12px; right: auto; gap: 0; pointer-events: auto; background: #141312; border-radius: 20px; box-shadow: 0 2px 8px rgba(40,30,10,.3); }
   .mapapp:not(.aslist) .mbar span, .mapapp:not(.aslist) .mbar button { min-height: 40px; background: none; box-shadow: none; }
   .mapapp:not(.aslist) .mbar #masl { padding-left: 2px; font-weight: 700; }
   /* 札の中は、値段と「くわしく」が重なっていた。札そのものが押せるので、丸い矢印だけにする */
