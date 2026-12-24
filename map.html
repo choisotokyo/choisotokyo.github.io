@@ -77,7 +77,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" integrity="sha384-4CB9Vtol9LN6lGgBCvmPLbUEZwilrqIvPieSRurgAXAB7FVJaLS9n8WyAIA5wjQ+" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="data/shops.js?v=e9d5b210"></script>
+<script src="data/shops.js?v=d1911d96"></script>
 <script>
 const D = SHOPS.filter((s) => s.lat);
 for (const s of D) s.t = s.t || s.r;
@@ -180,6 +180,7 @@ const atNow = (s) => { const [d, m] = clock(s.z), v = openAt(s, d, m); return v 
 const at = (min, day) => (s) => { const d = day == null ? today() : day, v = openAt(s, d, min); return v === 1 ? 0 : v === 0 ? -1 : 6; };
 const yen = (n) => (s) => ([band(s.pl), band(s.pd)].some((b) => b && b[1] <= n) || (s.y && s.y <= n) ? 0 : -1);   // y は湯帳の料金
 const COND = [
+  [/^朝ラー(メン)?$/, () => ({ f: (s) => (s.g === "ラーメン" && WEEK.some((_, d) => openAt(s, d, 540) === 1) ? 0 : -1) })],
   [/^(女性|女子|女性も入れる|女性(可|ok|歓迎)|レディース|女湯)$/, () => ({ bath: 1, f: (s) => (s.men === 0 ? 0 : -1) })],
   [/^(今|いま)(すぐ)?(開いてる|開いている|あいてる|やってる|やっている|営業中|行ける|空いてる)?(店|お店)?$|^(営業中|開いてる|やってる|open|opennow)(店|お店)?$/, () => ({ f: atNow, min: nowMin(), day: today() })],
   [/^(今日|きょう|本日)(開いてる|やってる|営業)?$|^today$/, () => ({ f: (s) => { const v = openOn(s, today()); return v === 1 ? 0 : v === 0 ? -1 : 6; }, day: today() })],
@@ -208,7 +209,9 @@ const COND = [
 const NOISE = /^(サプライズ|冬|夏|両親|上司|友達|友だち|彼女|彼氏|屋|屋さん|さん|店舗|料理|料理屋|料理店|専門店|系|系統|場所|所|ところ|とこ|辺り|あたり|近く|周辺|付近|近辺|徒歩|駅前|駅チカ|ある|あり|いい|良い|よい|行ける|入れる|使える|食べられる|食べれる|教えて|ください|探してる|休みじゃない|向き|向け|できる|出来る|好き|専門|お願い|東京都内|都内|eats|places?|shops?|dinner spot|店|お店|の|で|が|ある|レストラン|ごはん|ご飯|めし|グルメ|食べ物|食事|食べたい|行きたい|restaurants?|food|in|the|best|near|station)$/i;
 const NEARBY = /^(近く|近所|近場|この辺|このへん|この近く|現在地|周辺|付近|nearme|nearby)(の|で|にある)?/;
 const SAY = {};
-("sushi 寿司,ramen ラーメン,tsukemen つけ麺,yakiniku 焼肉,koreanbbq 焼肉,izakaya 居酒屋,udon うどん,soba そば,tempura 天ぷら,curry カレー,gyoza 餃子,dumpling 餃子,dumplings 餃子,cafe カフェ コーヒー,coffee コーヒー カフェ,bar バー,bars バー,"
+const NOTDISH = /^(カフェ|cafe|bar|バー|パン|ケーキ|お?肉|肉料理|お?魚|そば|中華|和食|洋食|韓国|居酒屋|ハワイ|タイ|インド|辛い|スイーツ|焼肉|定食|ラーメン|ramen|サウナ|温泉|銭湯|スパ|ホテル)$/;
+("忘年会 居酒屋 鍋 もつ鍋,新年会 居酒屋 鍋 もつ鍋,宴会 居酒屋 鍋,歓迎会 居酒屋,送別会 居酒屋,打ち上げ 居酒屋,寒い日 鍋 もつ鍋 ラーメン すき焼き,あったかいもの 鍋 もつ鍋 ラーメン すき焼き,温かいもの 鍋 もつ鍋 ラーメン すき焼き,温まる 鍋 もつ鍋 ラーメン すき焼き,ビリヤニ インド,"
+  + "sushi 寿司,ramen ラーメン,tsukemen つけ麺,yakiniku 焼肉,koreanbbq 焼肉,izakaya 居酒屋,udon うどん,soba そば,tempura 天ぷら,curry カレー,gyoza 餃子,dumpling 餃子,dumplings 餃子,cafe カフェ コーヒー,coffee コーヒー カフェ,bar バー,bars バー,"
   + "burger ハンバーガー,burgers ハンバーガー,hamburger ハンバーガー,pizza ピザ,pasta パスタ,steak ステーキ,yakitori 焼き鳥,unagi うなぎ,eel うなぎ,tonkatsu とんかつ,okonomiyaki お好み焼き,bakery パン,bread パン,sweets スイーツ,dessert スイーツ,desserts スイーツ,"
   + "icecream アイス,gelato ジェラート,cake ケーキ,pancake パンケーキ,pancakes パンケーキ,wagyu 焼肉 ステーキ すき焼き,beef 焼肉 ステーキ,meat 肉料理 焼肉,seafood 海鮮,fish 海鮮,noodles ラーメン そば うどん,noodle ラーメン そば うどん,french フレンチ,italian イタリアン,chinese 中華 町中華,korean 韓国,thai タイ,vietnamese ベトナム,indian インド,"
   + "mexican メキシコ,spanish スペイン,shabushabu しゃぶしゃぶ,sukiyaki すき焼き,oyster 牡蠣,oysters 牡蠣,beer クラフトビール ビール,wine ワインバー,drinks 居酒屋 バー,onsen 日帰り温泉 温泉,sento 銭湯,sauna サウナ専門,"
@@ -226,9 +229,9 @@ const FEAT = [
   ["記念日", /^(記念日|誕生日|お祝い|birthday|anniversary)$/], ["女子会", /^女子会$/], ["食べ放題", /^(食べ放題|ビュッフェ|バイキング|buffet)$/], ["飲み放題", /^飲み放題$/], ["大盛り", /^(大盛り?|デカ盛り?|がっつり|ガッツリ|ボリューム|満腹|お腹いっぱい)$/],
   ["テイクアウト", /^(テイクアウト|持ち帰り|お持ち帰り|takeout|to ?go)$/], ["禁煙", /^禁煙$/], ["喫煙", /^(喫煙|喫煙可|タバコ|たばこ)$/], ["カード", /^(カード|クレジットカード|カード払い)$/], ["ミシュラン", /^(ミシュラン|ビブグルマン|michelin)$/], ["百名店", /^(百名店|食べログ百名店|100名店)$/],
   ["駐車場", /^(駐車場|駐車場(あり|有り?|付き)|パーキング|車で行ける|車|parking)$/], ["駅近", /^(駅近|駅直結|駅から近い)$/], ["ベジタリアン", /^(ベジタリアン|ヴィーガン|ビーガン|vegan|vegetarian)$/], ["ハラル", /^(ハラル|ハラール|halal)$/], ["ペット", /^(ペット|犬|犬連れ|ペット可)$/], ["カウンター", /^カウンター$/], ["立ち食い", /^立ち食い$/],
-  ["濃厚", /^(濃厚|こってり)$/], ["あっさり", /^(あっさり|さっぱり)$/], ["行列", /^(行列|人気店|行列店|有名店|有名)$/], ["テレビ", /^(テレビ|孤独のグルメ|マツコ)$/], ["予約可", /^(予約|予約可|予約できる|予約可能|要予約)$/], ["予約不可", /^(予約なし|予約不要|予約不可|並べば入れる|ふらっと)$/]];
+  ["濃厚", /^(濃厚|こってり)$/], ["あっさり", /^(あっさり|さっぱり)$/], ["行列", /^(行列|人気店|行列店|有名店|有名)$/], ["日本酒", /^(日本酒|地酒|お?酒がうまい|sake)$/], ["テレビ", /^(テレビ|孤独のグルメ|マツコ)$/], ["予約可", /^(予約|予約可|予約できる|予約可能|要予約)$/], ["予約不可", /^(予約なし|予約不要|予約不可|並べば入れる|ふらっと)$/]];
 const NICK = {};
-[["スタバ", "スターバックス"], ["ごんぱち", "権八"], ["マック", "マクドナルド"], ["よしむらや", "吉村家"], ["とみ田", "富田"], ["とみた", "富田"], ["じろう", "二郎"], ["jiro", "二郎"], ["ichiran", "一蘭"], ["starbucks", "スターバックス"]].forEach(([a, b]) => { NICK[kana(a)] = kana(b); });
+[["スタバ", "スターバックス"], ["締めパフェ", "夜パフェ"], ["シメパフェ", "夜パフェ"], ["ごんぱち", "権八"], ["マック", "マクドナルド"], ["よしむらや", "吉村家"], ["とみ田", "富田"], ["とみた", "富田"], ["じろう", "二郎"], ["jiro", "二郎"], ["ichiran", "一蘭"], ["starbucks", "スターバックス"]].forEach(([a, b]) => { NICK[kana(a)] = kana(b); });
 const kmText = (d) => (d < 1 ? Math.max(10, Math.round(d * 100) * 10) + "m" : d.toFixed(1) + "km");
 const kmTo = (p, s) => { const r = Math.PI / 180, x = (s.lon - p[1]) * r * Math.cos((+s.lat + p[0]) / 2 * r), y = (s.lat - p[0]) * r; return Math.sqrt(x * x + y * y) * 6371; };
 const whereAmI = (ok, ng) => (navigator.geolocation ? navigator.geolocation.getCurrentPosition((p) => ok([p.coords.latitude, p.coords.longitude]),
@@ -322,6 +325,7 @@ function makeFinder(D) {
         if (is(typed) || say.some(is)) put(x, [typed, ...say].some((c) => best.includes(c)) || x.cats[0] === typed ? 0 : 1);
         else if (x.net && [typed, ...say].some((c) => x.net === c || (c.length > 2 && x.net.startsWith(c)))) put(x, 2);
         else if (latin ? latin.test(x.s.n) : (typed.length === 1 || /^[ァ-ヶー]{2}$/.test(plain)) ? String(x.s.n).includes(plain) : x.n.includes(typed) || x.al.includes(typed)) put(x, 2);
+        else if (plain.length > 1 && !NOTDISH.test(plain) && String(x.s.e || "").normalize("NFKC").toLowerCase().includes(plain)) put(x, 3);
       }
       return { kind: "cat", hit };
     }
