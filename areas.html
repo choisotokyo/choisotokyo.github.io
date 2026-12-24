@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=ea7f7226">
+<link rel="stylesheet" href="style.css?v=87114390">
 
 
 </head>
@@ -87,7 +87,22 @@ const regionMarkers = REGIONS.map((r) => ({
   t: { name: r.name, lat: r.lat, lon: r.lon }, ab: r.ab,
   // 地域を押すと、その地域に寄る。寄れば街の札に変わる
   m: L.marker([r.lat, r.lon], { icon: pill(r.name, r.n, true), riseOnHover: true })
-    .on("click", () => map.flyToBounds(L.latLngBounds(r.b), { padding: [60, 60], maxZoom: 14, duration: 0.6 })),
+    .on("click", () => {
+      // 画面が狭いと、地域がまるごと入る縮尺では街の札に変わらない（押しても地域のまま、になる）。
+      // 街の出る縮尺までは必ず寄る。そのときは、その地域でいちばん店の多い街を真ん中にする
+      // （平均の位置だと、離島のある沖縄では海の真ん中になる）
+      // 街のページが1つも無い地域（京都・大阪など）は、寄っても押せる札が出ない。店の地図へ送る
+      const b = L.latLngBounds(r.b), short = r.name.replace(/県$/, "");
+      const mine = TOWNS.filter((t) => t.name.endsWith("（" + short + "）"));
+      if (!mine.length && !/^東京/.test(r.name)) { location.href = "map.html?q=" + encodeURIComponent(short); return; }
+      const pad = Math.min(60, map.getSize().x * .06);
+      const z = Math.min(14, map.getBoundsZoom(b, false, L.point(pad * 2, pad * 2)));
+      if (z >= ZOOM_TOWN) map.flyTo(b.getCenter(), z, { duration: 0.6 });
+      else {
+        const top = (mine.length ? mine : TOWNS.filter((t) => !/）$/.test(t.name) && b.contains([t.lat, t.lon]))).sort((a, c) => c.n - a.n)[0] || r;
+        map.flyTo([top.lat, top.lon], ZOOM_TOWN, { duration: 0.6 });
+      }
+    }),
 }));
 for (const { m } of regionMarkers) m.addTo(layerRegion);
 

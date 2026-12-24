@@ -631,7 +631,8 @@ header.site .logo:hover { letter-spacing: .18em; }
   /* 押せる物は高さ44pxを下回らせない */
   .chip, .ex, .mbtns button, .more, .tags a, .links a, .pn a, .searchbar .clear, .how .cond {
     min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-  .pn a { justify-content: flex-start; }
+  .pn a { flex-direction: column; align-items: flex-start; }
+  .pn a.n { align-items: flex-end; }
   .searchbar .clear { width: 44px; border-radius: 4px; }
 
   /* 本文の中の繋がりは、行を押し広げずに触れる面だけ広げる */
@@ -769,7 +770,7 @@ html, body { overflow-x: clip; }
    札そのものは消さない（押せる物を隠すと、あることに気づけない） */
 @media (max-width: 700px) {
   .listnav .tags { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 0 20px 2px;
-    scrollbar-width: none; scroll-snap-type: x proximity; }
+    scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: 20px; }
   .listnav .tags::-webkit-scrollbar { display: none; }
   .listnav .tags li { flex: none; scroll-snap-align: start; }
   .listnav .tags a { white-space: nowrap; }
@@ -915,4 +916,44 @@ footer.site { padding-left: max(20px, env(safe-area-inset-left, 0px));
   header.site .bar { max-width: 1140px; }
   section { padding-block: 72px 0; }
   .cards { gap: 42px 28px; }
+}
+
+/* -- 触ると画面がずれるのを止める ----------------------------
+   iPhone の Safari は、文字が16px未満の入力欄に触ると画面を勝手に拡大する。
+   拡大したまま戻らないので、選んだあとに結果の端だけが見えたり、別の所が映ったりしていた。
+   指で触る画面では16pxにする（見た目の大きさより、画面が動かないことを取る） */
+@media (max-width: 800px), (pointer: coarse) {
+  .searchbar input, .picks select, .askrow textarea { font-size: 16px; }
+  .picks select { padding-left: 12px; padding-right: 28px; background-position: right 11px center; }
+}
+/* 結果や節の頭へ送ったとき、上に貼り付いている帯の裏に隠れないようにする */
+.search, #qf, .search .count, main section[id], #results { scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px)); }
+
+/* -- 探しているあいだ ----------------------------------------
+   結果のすぐ下に「今月の10軒」「また行きたい店」が続くと、調べた街と関係のない店まで
+   結果に見える。条件が1つでもあるあいだはしまっておく（全部外せば戻る） */
+body.searching #feature, body.searching #star, body.searching #pickup { display: none; }
+.search .count { line-height: 1.5; margin-bottom: 16px; }
+.how .loose { flex-basis: 100%; font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+.how .cond.alt { color: var(--ink-2); border-style: dashed; line-height: 1.5; text-align: left; }
+
+/* -- 地図のページ --------------------------------------------
+   検索欄と、いま映っている範囲の数。一覧は地図に映っている店だけになる（map_follow.js） */
+.maphead h1 { margin-bottom: 12px; }
+.maphead .searchbar { margin-top: 14px; }
+.mlist .mhere { position: sticky; top: 0; z-index: 1; padding: 13px 14px; font-size: 12.5px; color: var(--ink-2);
+  background: var(--ground); border-bottom: 1px solid var(--line); }
+.mlist .mhere b { color: var(--gold); font-weight: 700; }
+.mlist .mhere.none { display: grid; gap: 14px; justify-items: start; padding-block: 26px; }
+.mlist .mhere button { font: 500 13px/1 var(--sans); color: var(--ink); background: transparent; min-height: 44px;
+  border: 1px solid var(--gold-soft); border-radius: 2px; padding: 0 16px; cursor: pointer; }
+@media (max-width: 800px) {
+  .maphead h1 { margin-bottom: 8px; }
+  .maphead .searchbar { margin-top: 10px; }
+  .maphead .searchbar input { padding-block: 11px; }
+  .mnote:empty { display: none; }
+  .search .filters .hint { flex-basis: 100%; margin: 0; }
+  .mlist .mhere { position: static; }
+  /* 「くわしく」は店のページへの唯一の入口なのに、高さ24pxで押しにくかった */
+  .mlist .go { font-size: 12px; padding: 0 16px; min-height: 40px; display: flex; align-items: center; color: var(--ink-2); }
 }

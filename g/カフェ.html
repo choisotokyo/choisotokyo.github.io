@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 
-<link rel="stylesheet" href="../style.css?v=ea7f7226">
+<link rel="stylesheet" href="../style.css?v=87114390">
 
 
 </head>
@@ -42,6 +42,7 @@
   <h1>カフェ<span class="n">131店</span></h1></div>
 </section>
 <nav class="listnav"><ul class="tags flat"><li><a href="#%E3%82%AB%E3%83%95%E3%82%A7">カフェ<span>51</span></a></li><li><a href="#%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC">コーヒー<span>41</span></a></li><li><a href="#%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81">ブランチ<span>14</span></a></li><li><a href="#%E5%96%AB%E8%8C%B6%E5%BA%97">喫茶店<span>11</span></a></li><li><a href="#%E3%83%89%E3%83%AA%E3%83%B3%E3%82%AF">ドリンク<span>7</span></a></li><li><a href="#%E3%82%B5%E3%83%A9%E3%83%80">サラダ<span>7</span></a></li></ul></nav>
+
 <section class="worthy">
   <p class="eyebrow">WHY GO</p>
   <h2>殿堂<span class="n">6軒</span></h2>
@@ -1287,6 +1288,30 @@
   <p class="ftag">6年かけて歩いた店の記録</p>
   <p class="note">写真はすべて自分で撮ったものです。予算・定休日・営業状況は調べた時点のもので変わることがあるので、行く前にお店の公式情報で確かめてください。誤りがあれば直します。</p>
 </footer>
-
+<script>
+(() => {
+  const lists = [...document.querySelectorAll("main ul.cards")];
+  const many = lists.length > 1, first = many ? 6 : 24, KEY = "more:" + location.pathname;
+  let open = [];
+  try {
+    const nav = performance.getEntriesByType("navigation")[0];
+    if (nav && nav.type !== "navigate") open = JSON.parse(sessionStorage.getItem(KEY) || "[]");
+  } catch (e) { /* 使えなければ、たたんだ形から */ }
+  lists.forEach((ul, i) => {
+    const rest = [...ul.children].slice(first);
+    if (rest.length < 3 || open.includes(i)) return;
+    rest.forEach((li) => { li.hidden = true; });
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "more"; b.textContent = "残り" + rest.length + "を見る";
+    b.onclick = () => {
+      rest.forEach((li) => { li.hidden = false; });
+      b.remove(); open.push(i);
+      rest[0].querySelector("a").focus({ preventScroll: true });
+      try { sessionStorage.setItem(KEY, JSON.stringify(open)); } catch (e) { /* 同上 */ }
+    };
+    ul.after(b);
+  });
+})();
+</script>
 </body>
 </html>
