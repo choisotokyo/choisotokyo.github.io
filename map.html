@@ -59,7 +59,7 @@
     <button type="button" class="chip" data-f="理由" aria-pressed="true">おすすめ</button>
     <button type="button" class="chip" data-f="推し">また行きたい店</button>
     <button type="button" class="chip" data-f="保存" id="mwant" hidden>♡ 保存した店</button>
-    <button type="button" class="chip" data-g="ラーメン" aria-pressed="false">ラーメン</button><button type="button" class="chip" data-g="カフェ" aria-pressed="false">カフェ</button><button type="button" class="chip" data-g="スイーツ" aria-pressed="false">スイーツ</button><button type="button" class="chip" data-g="焼肉" aria-pressed="false">焼肉</button><button type="button" class="chip" data-g="イタリアン" aria-pressed="false">イタリアン</button><button type="button" class="chip" data-g="和食・定食" aria-pressed="false">和食・定食</button><button type="button" class="chip" data-g="町中華" aria-pressed="false">町中華</button><button type="button" class="chip" data-g="肉料理" aria-pressed="false">肉料理</button><button type="button" class="chip" data-g="バー" aria-pressed="false">バー</button><button type="button" class="chip" data-g="海鮮・魚" aria-pressed="false">海鮮・魚</button>
+    <button type="button" class="chip" data-g="ラーメン" aria-pressed="false">ラーメン</button><button type="button" class="chip" data-g="カフェ" aria-pressed="false">カフェ</button><button type="button" class="chip" data-g="スイーツ" aria-pressed="false">スイーツ</button><button type="button" class="chip" data-g="焼肉" aria-pressed="false">焼肉</button><button type="button" class="chip" data-g="イタリアン" aria-pressed="false">イタリアン</button><button type="button" class="chip" data-g="和食・定食" aria-pressed="false">和食・定食</button><button type="button" class="chip" data-g="町中華" aria-pressed="false">町中華</button><button type="button" class="chip" data-g="肉料理" aria-pressed="false">肉料理</button><button type="button" class="chip" data-g="バー" aria-pressed="false">バー</button><button type="button" class="chip" data-g="居酒屋" aria-pressed="false">居酒屋</button>
   </p>
 </section>
 <div class="mapwrap">
@@ -77,7 +77,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" integrity="sha384-4CB9Vtol9LN6lGgBCvmPLbUEZwilrqIvPieSRurgAXAB7FVJaLS9n8WyAIA5wjQ+" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="data/shops.js?v=b067ef7b"></script>
+<script src="data/shops.js?v=01d72340"></script>
 <script>
 const D = SHOPS.filter((s) => s.lat);
 for (const s of D) s.t = s.t || s.r;
@@ -191,6 +191,7 @@ const COND = [
   [/^(夜|夕食|夕飯|晩ごはん|晩ご飯|夜ごはん|夜ご飯|ディナー|今夜|今晩|dinner|tonight)$/, (m) => (/今|tonight/.test(m[0]) ? { f: at(1170), min: 1170, day: today() } : { f: (s) => (s.pd ? 0 : WEEK.some((_, d) => openAt(s, d, 1170) === 1) ? 2 : -1) })],
   [/^(昼飲み|昼呑み|昼から飲める)$/, () => ({ f: (s) => (/居酒屋|(^|[^ン])バー|ビール|ワイン|立ち飲み|もつ焼き/.test((s.g || "") + (s.b || "")) && WEEK.some((_, d) => openAt(s, d, 870) === 1) ? 0 : -1) })],
   [/^(深夜|夜中|終電後|夜遅く|夜遅い|深夜営業|latenight)$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 1410) === 1) ? 0 : -1) })],
+  [/^(朝まで|始発まで|オール|オールナイト)(営業|やってる|飲める)?$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 240) === 1) ? 0 : -1) })],
   [/^(24時間|24h|２４時間)(営業)?$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 240) === 1 && openAt(s, d, 720) === 1 && openAt(s, d, 1430) === 1) ? 0 : -1) })],
   [/^(\d{3,6})円?(以下|以内|まで|くらい|ぐらい|前後)?$/, (m) => ({ f: yen(+m[1]) })],
   [/^千円(以下|以内|まで|くらい|ぐらい|台)?$/, () => ({ f: yen(1000) })],
@@ -321,6 +322,7 @@ function makeFinder(D) {
     if (CATS.has(typed) || (SAY[typed] && SAY[typed].some((c) => [...CATS].some((k) => k.startsWith(c))))) {
       const say = SAY[typed] || [], latin = /^[a-z]+$/.test(typed) && new RegExp("\\b" + typed + "\\b", "i");
       for (const x of X) {
+        if (/^(うなぎ|てんぷら|天ぷら)$/.test(typed) && x.s.g === "うなぎ・天ぷら" && x.s.b && !kana(x.s.b).includes(typed)) continue;
         const is = (c) => x.cats.includes(c) || (c !== typed && c.length > 2 && x.cats.some((k) => k.startsWith(c)));
         const best = kana(x.s.b || x.s.k || x.s.g);
         if (is(typed) || say.some(is)) put(x, [typed, ...say].some((c) => best.includes(c)) || x.cats[0] === typed ? 0 : 1);
