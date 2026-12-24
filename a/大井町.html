@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(u){var k="choiso:font",h;try{h=localStorage.getItem(k)}catch(e){}window.fontIn=function(l){l.media="all";try{localStorage.setItem(k,1)}catch(e){}};document.write('<link rel="stylesheet" href="'+u+'"'+(h?"":' media="print" onload="fontIn(this)"')+">")})("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap")</script><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"></noscript>
 
-<link rel="stylesheet" href="../style.css?v=948f78c1">
+<link rel="stylesheet" href="../style.css?v=dfd91aad">
 
 
 </head>
@@ -175,7 +175,7 @@
     if (rest.length < 3 || open.includes(i)) return;
     rest.forEach((li) => { li.hidden = true; });
     const b = document.createElement("button");
-    b.type = "button"; b.className = "more"; b.textContent = "残り" + rest.length + "を見る";
+    b.type = "button"; b.className = "more"; b.textContent = "残り" + rest.length + (location.pathname.includes("/spa/") ? "か所" : "軒") + "を見る";
     b.onclick = () => {
       rest.forEach((li) => { li.hidden = false; });
       b.remove(); open.push(i);

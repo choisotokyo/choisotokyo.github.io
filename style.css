@@ -279,7 +279,7 @@ section h2 .n { font: 400 12px/1 var(--sans); letter-spacing: .1em; color: var(-
 /* ピン（map_base.js）。ジャンルの一文字と色。殿堂は金の輪 */
 .pin b { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(40,30,10,.45);
   font: 700 13px/1 var(--sans); color: #fff; background: var(--k, #6b655b); }
-.pin.k-a { --k: #c4571c; } .pin.k-b { --k: #8b5e3c; } .pin.k-c { --k: #a8322f; } .pin.k-d { --k: #2c6a92; } .pin.k-e { --k: #3f7d4d; } .pin.k-f { --k: #a97a08; } .pin.k-g { --k: #6b4a93; }
+.pin.k-a { --k: #b84e16; } .pin.k-b { --k: #8b5e3c; } .pin.k-c { --k: #a8322f; } .pin.k-d { --k: #2c6a92; } .pin.k-e { --k: #3f7d4d; } .pin.k-f { --k: #8f6600; } .pin.k-g { --k: #6b4a93; }
 .pin.worth b { border-color: #e3b83f; border-width: 3px; }
 .pin.on b { width: 44px; height: 44px; font-size: 19px; border-width: 3px; box-shadow: 0 4px 12px rgba(40,30,10,.5); }
 .pin.on::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-top: 9px solid #fff; border-bottom: 0; }
