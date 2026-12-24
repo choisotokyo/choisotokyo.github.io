@@ -1418,6 +1418,7 @@ body.searching .home { display: none; }
 .shead b:focus { outline: none; }
 /* 端に一番近いのが金のボタンだと、iPhone の下の帯まで金色に塗られる。地の色の余白を挟む */
 @media (max-width: 800px) { .sheet .sfoot { padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); } }
+h1 .yomi { display: inline-block; }   /* 名前の後ろの（読み）は、途中で折らない */
 .store .notice { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; font: 400 14px/1.7 var(--sans); color: var(--ink); background: #2a2114; }
 .tiles b { display: inline; } .tiles img { margin-bottom: 8px; } .tiles i { white-space: nowrap; }
 @media (max-width: 800px) { .mapapp .maphead .searchbar, .mapapp #mchips .chip:not([aria-pressed="true"]), .mapapp .maphead .spa-filter, .mbar span, .mbar button { background: #141312; } }

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>地図で見る｜チョイソの湯帳</title>
-<meta name="description" content="行った温泉・サウナ92か所を地図で。現在地から近い施設も探せます。">
+<meta name="description" content="行った温泉・サウナ91か所を地図で。現在地から近い施設も探せます。">
 <meta name="color-scheme" content="dark"><style>html{background:#0b0a09}</style>
 <meta name="theme-color" content="#0b0a09">
 <link rel="canonical" href="https://choisotokyo.github.io/spa/map.html">
 <meta property="og:title" content="地図で見る｜チョイソの湯帳">
-<meta property="og:description" content="行った温泉・サウナ92か所を地図で。現在地から近い施設も探せます。">
+<meta property="og:description" content="行った温泉・サウナ91か所を地図で。現在地から近い施設も探せます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="チョイソの湯帳">
 <meta property="og:locale" content="ja_JP">
@@ -31,7 +31,7 @@
 <script>(function(u){var k="choiso:font",h;try{h=localStorage.getItem(k)}catch(e){}window.fontIn=function(l){l.media="all";try{localStorage.setItem(k,1)}catch(e){}};document.write('<link rel="stylesheet" href="'+u+'"'+(h?"":' media="print" onload="fontIn(this)"')+">")})("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap")</script><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
-<link rel="stylesheet" href="../style.css?v=1a41d7d2">
+<link rel="stylesheet" href="../style.css?v=332d3c20">
 
 
 </head>
@@ -45,7 +45,7 @@
 <main>
 <section class="maphead">
   <h1>地図で見る<span class="n" id="mcount"></span></h1>
-  <p class="sec-lead">場所の分かっている92か所。地図を動かすと、下の一覧もその範囲の施設に変わります。</p>
+  <p class="sec-lead">場所の分かっている91か所。地図を動かすと、下の一覧もその範囲の施設に変わります。</p>
   <form class="searchbar" id="mqf" role="search">
     <svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
     <input type="search" id="mq" placeholder="街・駅・施設名" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="街・駅・施設名で地図を動かす">
@@ -54,7 +54,7 @@
   </form>
   <p class="mbtns"><button id="mlocate" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>現在地の近く</span></button><button id="mfit" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>日本全体</span></button></p>
   <p class="mnote" id="mnote" aria-live="polite"></p>
-  <p class="filters" id="mchips"><button type="button" class="chip" data-g="銭湯" aria-pressed="false">銭湯</button><button type="button" class="chip" data-g="日帰り温泉" aria-pressed="false">日帰り温泉</button><button type="button" class="chip" data-g="サウナ専門" aria-pressed="false">サウナ専門</button><button type="button" class="chip" data-g="スーパー銭湯" aria-pressed="false">スーパー銭湯</button><button type="button" class="chip" data-g="スパ" aria-pressed="false">スパ</button><button type="button" class="chip" data-g="温泉旅館" aria-pressed="false">温泉旅館</button><button type="button" class="chip" data-g="ホテル" aria-pressed="false">ホテル</button><button type="button" class="chip" data-g="健康ランド" aria-pressed="false">健康ランド</button></p>
+  <p class="filters" id="mchips"><button type="button" class="chip" data-g="銭湯" aria-pressed="false">銭湯</button><button type="button" class="chip" data-g="日帰り温泉" aria-pressed="false">日帰り温泉</button><button type="button" class="chip" data-g="サウナ専門" aria-pressed="false">サウナ専門</button><button type="button" class="chip" data-g="スーパー銭湯" aria-pressed="false">スーパー銭湯</button><button type="button" class="chip" data-g="スパ" aria-pressed="false">スパ</button><button type="button" class="chip" data-g="温泉旅館" aria-pressed="false">温泉旅館</button><button type="button" class="chip" data-g="ホテル" aria-pressed="false">ホテル</button></p>
   <label class="spa-filter"><input type="checkbox" id="mwomen"> 女性も入れる施設だけ</label>
   <p class="ladies">男性専用の施設でも、女性が入れる日（レディースデー）を不定期に設けているところがあります。日程は施設のSNSで確かめてください。</p>
 </section>
@@ -73,7 +73,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" integrity="sha384-4CB9Vtol9LN6lGgBCvmPLbUEZwilrqIvPieSRurgAXAB7FVJaLS9n8WyAIA5wjQ+" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="../data/spas.js?v=5abc8553"></script>
+<script src="../data/spas.js?v=eb11a9ad"></script>
 <script>
 const D = SPAS.filter((s) => s.lat);
 for (const s of D) s.t = s.t || s.r;
