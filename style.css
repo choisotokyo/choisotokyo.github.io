@@ -1409,3 +1409,38 @@ body.searching .home { display: none; }
   .grades a, .tags a, .whytags a { min-height: 40px; display: inline-flex; align-items: center; }
 }
 @media (min-width: 701px) and (max-width: 1024px) { header.site .logo, .searchbar .clear { min-height: 40px; min-width: 40px; display: inline-flex; align-items: center; } .searchbar .clear[hidden] { display: none; } .chip { min-height: 40px; } }
+/* iPhone の Safari は上下の帯が浮いた形で、その裏は「画面の端に貼った物の地の色」で塗られる。
+   貼った物が半透明だったり、画面いっぱいの薄い層（ざらつき）が一番上にあると塗ってもらえず、本文がはみ出して見えていた */
+@media (max-width: 800px) {
+  body::after { display: none; }
+  header.site, .tabs { background: #0f0e0d; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.shead b:focus { outline: none; }
+/* 端に一番近いのが金のボタンだと、iPhone の下の帯まで金色に塗られる。地の色の余白を挟む */
+@media (max-width: 800px) { .sheet .sfoot { padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); } }
+.store .notice { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; font: 400 14px/1.7 var(--sans); color: var(--ink); background: #2a2114; }
+.tiles b { display: inline; } .tiles img { margin-bottom: 8px; } .tiles i { white-space: nowrap; }
+@media (max-width: 800px) { .mapapp .maphead .searchbar, .mapapp #mchips .chip:not([aria-pressed="true"]), .mapapp .maphead .spa-filter, .mbar span, .mbar button { background: #141312; } }
+/* 横向きのスマホ。店名と写真を並べ、地図は残りの高さいっぱいに */
+@media (min-width: 801px) and (max-height: 520px), (orientation: landscape) and (max-height: 520px) {
+  .store .head h1 { font-size: 30px; line-height: 1.3; }
+  .mapapp .maphead { display: flex; gap: 10px; align-items: center; padding-block: 8px 0; }
+  .mapapp .maphead .searchbar { flex: 1 1 200px; min-width: 0; margin: 0; } .mapapp .maphead .searchbar input { min-width: 0; width: 100%; }
+  .mapapp .maphead .mbtns { margin: 0; }
+  .mapapp .mapwrap { margin-top: 8px; height: calc(100svh - 118px); min-height: 220px; }
+}
+/* 地図の骨組み。部品の配信元の CSS が1つ読めなかっただけで、地図が枠の外へあふれて崩れた（iPhone で実際に起きた）。
+   位置を決める最低限だけ、こちらにも持っておく。:where なので、配信元が読めたときはそちらが勝つ */
+:where(.leaflet-container) { position: relative; overflow: hidden; touch-action: none; }
+:where(.leaflet-pane, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile, .leaflet-tile-container, .leaflet-layer, .leaflet-zoom-box) { position: absolute; left: 0; top: 0; }
+:where(.leaflet-marker-icon) { display: block; cursor: pointer; } :where(.leaflet-tile, .leaflet-marker-icon) { user-select: none; -webkit-user-select: none; }
+:where(.leaflet-zoom-animated) { transform-origin: 0 0; }
+:where(.leaflet-pane) { z-index: 400; } :where(.leaflet-tile-pane) { z-index: 200; } :where(.leaflet-overlay-pane) { z-index: 400; } :where(.leaflet-marker-pane) { z-index: 600; } :where(.leaflet-tooltip-pane) { z-index: 650; } :where(.leaflet-popup-pane) { z-index: 700; }
+:where(.leaflet-top, .leaflet-bottom) { position: absolute; z-index: 1000; pointer-events: none; }
+:where(.leaflet-top) { top: 0; } :where(.leaflet-bottom) { bottom: 0; } :where(.leaflet-left) { left: 0; } :where(.leaflet-right) { right: 0; }
+:where(.leaflet-control) { position: relative; z-index: 800; pointer-events: auto; }
+:where(.leaflet-control-zoom a) { display: block; width: 44px; height: 44px; line-height: 44px; text-align: center; background: #fff; color: #222; text-decoration: none; }
+:where(.maplibregl-map) { position: relative; overflow: hidden; } :where(.maplibregl-canvas) { position: absolute; left: 0; top: 0; }
+.mapng { margin: 0; padding: 190px 24px 0; text-align: center; font: 500 15px/2 var(--sans); color: #2a251c; }
+.mapng button { margin-top: 10px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 24px; font: 500 15px/1 var(--sans); color: #f4efe4; background: #141312; }
+.mbar:has(#mrange:empty) { display: none; }

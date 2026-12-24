@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>チョイソの湯帳｜行った温泉・サウナ107か所</title>
 <meta name="description" content="行った温泉とサウナ107か所の記録。サウナの温度・水風呂の温度・料金で探せます。">
+<meta name="color-scheme" content="dark"><style>html{background:#0b0a09}</style>
 <meta name="theme-color" content="#0b0a09">
 <link rel="canonical" href="https://choisotokyo.github.io/spa/index.html">
 <meta property="og:title" content="チョイソの湯帳｜行った温泉・サウナ107か所">
@@ -24,12 +25,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="店帳">
-<script src="../app.js?v=6ff38295" defer></script>
+<script src="../app.js?v=2d270549" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(u){var k="choiso:font",h;try{h=localStorage.getItem(k)}catch(e){}window.fontIn=function(l){l.media="all";try{localStorage.setItem(k,1)}catch(e){}};document.write('<link rel="stylesheet" href="'+u+'"'+(h?"":' media="print" onload="fontIn(this)"')+">")})("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap")</script><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"></noscript>
 
-<link rel="stylesheet" href="../style.css?v=0488b4df">
+<link rel="stylesheet" href="../style.css?v=cf86340e">
 
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"チョイソの湯帳","description":"行った温泉とサウナの記録","url":"https://choisotokyo.github.io/spa/","inLanguage":"ja"}]</script>
 </head>
@@ -51,7 +52,7 @@
   <p class="how" id="how" aria-live="polite"></p>
   <p class="count" id="count" aria-live="polite"></p>
 </section>
-<dialog id="sheet" class="sheet" aria-label="絞り込み"><form method="dialog"><p class="shead"><b>絞り込み</b><button type="submit" class="sx" aria-label="閉じる">×</button></p>
+<dialog id="sheet" class="sheet" aria-label="絞り込み"><form method="dialog"><p class="shead"><b tabindex="-1" autofocus>絞り込み</b><button type="submit" class="sx" aria-label="閉じる">×</button></p>
   <div class="picks" id="picks">
     <label><span>街</span><select id="pArea"></select></label>
     <label><span>種類</span><select id="pKind"></select></label>
@@ -59,7 +60,7 @@
     <label><span>水風呂の温度</span><select id="pMizu"></select></label>
     <label><span>料金</span><select id="pYen"></select></label>
   </div>
-  <label class="spa-filter"><input type="checkbox" id="hallOnly"> 殿堂だけ</label>
+  <label class="spa-filter"><input type="checkbox" id="hallOnly"> おすすめだけ</label>
   <label class="spa-filter"><input type="checkbox" id="womenOnly"> 女性も入れる施設だけ</label>
   <p class="ladies">男性専用の施設でも、女性が入れる日（レディースデー）を不定期に設けているところがあります。日程は施設のSNSで確かめてください。</p>
 <p class="sfoot"><button type="button" id="sreset">ぜんぶ外す</button><button type="submit" id="sgo"></button></p></form></dialog>
@@ -449,11 +450,11 @@ const COND = [
   [/^(土日|週末|土日祝|weekend)(休みじゃない|営業|やってる)?$/, () => ({ f: (s) => { const v = Math.min(openOn(s, 5), openOn(s, 6)); return v === 1 ? 0 : v === 0 ? -1 : 6; } })],
   [/^(平日|weekday)$/, () => ({ f: (s) => ([0, 1, 2, 3, 4].some((d) => openOn(s, d) === 1) ? 0 : -1) })],
   [/^(定休日なし|年中無休|無休|休みなし)$/, () => ({ f: (s) => (WEEK.every((_, d) => openOn(s, d) === 1) ? 0 : -1) })],
-  [/^(殿堂|殿堂入り)$/, () => ({ f: (s) => (s.w ? 0 : -1) })],
   [/^(また行きたい|また行きたい店|推し|★)$/, () => ({ f: (s) => (s.s ? 0 : -1) })],
   [/^(安い|安く|安め|やすい|コスパ|プチプラ|cheap)$/, () => ({ f: yen(1999) })],
   [/^(高級|高い|贅沢|ごちそう)$/, () => ({ f: (s) => { const b = band(s.pd || s.pl); return b && b[0] >= 10000 ? 0 : -1; } })],
-  [/^(おすすめ|オススメ|お勧め|おいしい|美味しい|旨い|うまい|人気|名店|絶品|best|recommended)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : s.s ? 1 : 9) })],
+  [/^(チョイソの)?(おすすめ|オススメ|お勧め)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : 9) })],
+  [/^(おいしい|美味しい|旨い|うまい|人気|名店|絶品|best|recommended)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : s.s ? 1 : 9) })],
 ];
 const NOISE = /^(屋|屋さん|さん|店舗|料理|料理屋|料理店|専門店|系|系統|場所|所|ところ|とこ|辺り|あたり|近く|周辺|付近|近辺|徒歩|駅前|駅チカ|ある|あり|いい|良い|よい|行ける|入れる|使える|食べられる|食べれる|教えて|ください|探してる|休みじゃない|向き|向け|できる|出来る|好き|専門|お願い|東京都内|都内|eats|places?|shops?|dinner spot|店|お店|の|で|が|ある|レストラン|ごはん|ご飯|めし|グルメ|食べ物|食事|食べたい|行きたい|restaurants?|food|in|the|best|near|station)$/i;
 const NEARBY = /^(近く|近所|近場|この辺|このへん|この近く|現在地|周辺|付近|nearme|nearby)(の|で|にある)?/;
@@ -720,7 +721,7 @@ function explainPicked(f) {
   if (f.saunaMin) p.push(["s", esc($("#pSauna").selectedOptions[0].textContent)]);
   if (f.mizuMax) p.push(["m", esc($("#pMizu").selectedOptions[0].textContent)]);
   if (f.yenMax) p.push(["y", esc($("#pYen").selectedOptions[0].textContent)]);
-  if (f.hall) p.push(["h", "殿堂"]);
+  if (f.hall) p.push(["h", "おすすめ"]);
   if (f.women) p.push(["w", "女性も入れる"]);
   if (nearOn && here) p.push(["n", "現在地から近い順"]);
   if (f.name) p.push(["q", "「" + esc($("#q").value.trim()) + "」"]);
@@ -771,7 +772,7 @@ function render() {
     + '<span class="ph">' + (s.f ? '<img ' + photoOf(s) + ' alt="' + esc(s.n) + '" loading="lazy" width="640" height="480">' : '<span class="noph">写真なし</span>') + "</span>"
     + '<span class="kicker">' + (nearOn && here && s.dist ? "<b>" + s.dist + "</b>　" : km && km.has(s) ? "<b>" + kmText(km.get(s)) + "</b>　" : "") + esc(s.k) + (s.t ? "　" + esc(placeOf(s.t, s.r)) : "") + "</span>"
     + '<span class="nm">' + esc(s.n) + "</span>"
-    + (s.w ? '<span class="whytag">殿堂</span>' : "")
+    + (s.w ? '<span class="whytag">おすすめ</span>' : "")
     + (s.men ? '<span class="men">' + esc(s.u) + "</span>" : "")
     + (s.h ? '<span class="hook">' + esc(s.h) + "</span>" : "")
     + ((s.tp || s.mt) ? '<span class="price">' + [s.tp ? "サウナ " + s.tp + "℃" : "", s.mt ? "水風呂 " + s.mt + "℃" : ""].filter(Boolean).join("　") + "</span>" : "")

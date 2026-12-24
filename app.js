@@ -51,7 +51,8 @@
     const b = e.target.closest("[data-want]");
     if (b) {
       const li = b.closest(".card"), item = li ? itemOf(li) : here();
-      toast(toggle("want", item) ? "「行きたい」に保存しました" : "「行きたい」から外しました");
+      const on = toggle("want", item);
+      if (!b.closest(".acts")) toast(on ? "「行きたい」に保存しました" : "「行きたい」から外しました");
       return;
     }
     const s = e.target.closest("[data-share]");
@@ -98,6 +99,19 @@
       }
       el.classList.add("ph-ok");
     });
+  }
+  addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('.tabs a, header.site nav a'), m = a && a.getAttribute("href").match(/(^|\/)(index|map)\.html(\?.*)?$/);
+    if (!m || /(^|\/)(spa|feature)\//.test(a.getAttribute("href")) || /\/spa\//.test(location.pathname)) return;
+    const box = $("#q") || $("#mq"); if (!box || !!$("#q") === (m[2] === "index")) return;
+    const v = (id) => { const x = $(id); return x && x.value ? x.value : ""; };
+    const t = [box.value.trim(), v("#pArea"), v("#pGenre")].filter(Boolean).join(" ");
+    a.href = a.getAttribute("href").replace(/\?.*$/, "") + (t ? "?q=" + encodeURIComponent(t) : "");
+  }, true);
+  const mapBox = $("#map");
+  if (mapBox && !window.L) {
+    mapBox.innerHTML = '<p class="mapng">地図を読み込めませんでした。<br><button type="button">もう一度読む</button></p>';
+    $("button", mapBox).onclick = () => location.reload();
   }
   const back = $("#back");
   if (back) back.onclick = (e) => {

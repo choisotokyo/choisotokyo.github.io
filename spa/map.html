@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>地図で見る｜チョイソの湯帳</title>
 <meta name="description" content="行った温泉・サウナ92か所を地図で。現在地から近い施設も探せます。">
+<meta name="color-scheme" content="dark"><style>html{background:#0b0a09}</style>
 <meta name="theme-color" content="#0b0a09">
 <link rel="canonical" href="https://choisotokyo.github.io/spa/map.html">
 <meta property="og:title" content="地図で見る｜チョイソの湯帳">
@@ -24,13 +25,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="店帳">
-<script src="../app.js?v=6ff38295" defer></script>
+<script src="../app.js?v=2d270549" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(u){var k="choiso:font",h;try{h=localStorage.getItem(k)}catch(e){}window.fontIn=function(l){l.media="all";try{localStorage.setItem(k,1)}catch(e){}};document.write('<link rel="stylesheet" href="'+u+'"'+(h?"":' media="print" onload="fontIn(this)"')+">")})("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap")</script><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
-<link rel="stylesheet" href="../style.css?v=0488b4df">
+<link rel="stylesheet" href="../style.css?v=cf86340e">
 
 
 </head>
@@ -185,11 +186,11 @@ const COND = [
   [/^(土日|週末|土日祝|weekend)(休みじゃない|営業|やってる)?$/, () => ({ f: (s) => { const v = Math.min(openOn(s, 5), openOn(s, 6)); return v === 1 ? 0 : v === 0 ? -1 : 6; } })],
   [/^(平日|weekday)$/, () => ({ f: (s) => ([0, 1, 2, 3, 4].some((d) => openOn(s, d) === 1) ? 0 : -1) })],
   [/^(定休日なし|年中無休|無休|休みなし)$/, () => ({ f: (s) => (WEEK.every((_, d) => openOn(s, d) === 1) ? 0 : -1) })],
-  [/^(殿堂|殿堂入り)$/, () => ({ f: (s) => (s.w ? 0 : -1) })],
   [/^(また行きたい|また行きたい店|推し|★)$/, () => ({ f: (s) => (s.s ? 0 : -1) })],
   [/^(安い|安く|安め|やすい|コスパ|プチプラ|cheap)$/, () => ({ f: yen(1999) })],
   [/^(高級|高い|贅沢|ごちそう)$/, () => ({ f: (s) => { const b = band(s.pd || s.pl); return b && b[0] >= 10000 ? 0 : -1; } })],
-  [/^(おすすめ|オススメ|お勧め|おいしい|美味しい|旨い|うまい|人気|名店|絶品|best|recommended)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : s.s ? 1 : 9) })],
+  [/^(チョイソの)?(おすすめ|オススメ|お勧め)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : 9) })],
+  [/^(おいしい|美味しい|旨い|うまい|人気|名店|絶品|best|recommended)(店|お店|の)?$/, () => ({ f: (s) => (s.w ? 0 : s.s ? 1 : 9) })],
 ];
 const NOISE = /^(屋|屋さん|さん|店舗|料理|料理屋|料理店|専門店|系|系統|場所|所|ところ|とこ|辺り|あたり|近く|周辺|付近|近辺|徒歩|駅前|駅チカ|ある|あり|いい|良い|よい|行ける|入れる|使える|食べられる|食べれる|教えて|ください|探してる|休みじゃない|向き|向け|できる|出来る|好き|専門|お願い|東京都内|都内|eats|places?|shops?|dinner spot|店|お店|の|で|が|ある|レストラン|ごはん|ご飯|めし|グルメ|食べ物|食事|食べたい|行きたい|restaurants?|food|in|the|best|near|station)$/i;
 const NEARBY = /^(近く|近所|近場|この辺|このへん|この近く|現在地|周辺|付近|nearme|nearby)(の|で|にある)?/;
@@ -500,6 +501,11 @@ function names() {
   if (!map.hasLayer(group)) return;
   const z = map.getZoom(), size = map.getSize(), show = [], taken = [];
   pen.font = "700 12px sans-serif";
+  const at = map.getContainer().getBoundingClientRect();
+  document.querySelectorAll(".maphead .searchbar, #mchips, .maphead .spa-filter, .mbtns button, .mbar span, .mapapp .mapwrap .mlist .mrow, .leaflet-control-zoom").forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width > 2 && r.height > 2) taken.push([r.left - at.left - 4, r.top - at.top - 4, r.right - at.left + 4, r.bottom - at.top + 4]);
+  });
   group._featureGroup.eachLayer((m) => {
     const p = map.latLngToContainerPoint(m.getLatLng());
     if (p.x < -30 || p.y < -30 || p.x > size.x + 30 || p.y > size.y + 30) return;
