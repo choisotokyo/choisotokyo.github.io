@@ -662,7 +662,7 @@ function badge(s) {
   if (mode === "理由") {
     return s.y ? s.y.split("・").map((x) => '<em class="wt">' + esc(x) + "</em>").join("") : "";
   }
-  return s.w ? '<em class="wt">わざわざ行く価値がある</em>' : "";
+  return s.w ? '<em class="wt">おすすめ</em>' : "";
 }
 
 function drawList(list) {

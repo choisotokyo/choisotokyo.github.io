@@ -1,7 +1,7 @@
 // 電波が無くても開けるようにする係（site/sw.js）。site_app.js が __印__ を埋めて書き出す。
 //   ページ … まず新しいものを取りに行き、だめなら（4秒待っても来なければ）前に見たものを出す
 //   写真・地図・書体 … 一度見たものはしまっておいて、次はそこから出す。増えすぎたら古い順に捨てる
-const SHELL = "shell-ca8304b8", PAGES = "pages-1", IMGS = "imgs-1", MAPS = "maps-1", FONTS = "fonts-1";
+const SHELL = "shell-56e61e3e", PAGES = "pages-1", IMGS = "imgs-1", MAPS = "maps-1", FONTS = "fonts-1";
 const CORE = ["app.js?v=4c954818","areas.html","data/shops.js?v=5e1a9674","data/spas.js?v=26f3bd57","feature/index.html","https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js","https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css","https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js","https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css","https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js","icons/icon-192.png","index.html","map.html","offline.html","saved.html","spa/index.html","spa/map.html","style.css?v=dfd91aad","worth.html"];
 const CAP = { [PAGES]: 150, [IMGS]: 400, [MAPS]: 600, [FONTS]: 200 };
 
