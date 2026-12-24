@@ -302,7 +302,7 @@ function search(keep) {
   const f = picked();
   list = D.filter((s) => matchPicked(s, f));
   const note = list.length ? (f.name && f.name.like ? "ぴったりの施設は無かったので、名前の似た所を出しています" : "")
-    : f.name && !f.name.score.size ? "見つかりませんでした。行ったことのない街か、施設名が少し違うのかもしれません"
+    : f.name && !f.name.score.size ? (f.name.kinds.length > 1 ? "この組み合わせの施設はありませんでした。言葉を1つ減らすと見つかるかもしれません" : "見つかりませんでした。行ったことのない街か、施設名が少し違うのかもしれません")
       : "この条件では見つかりませんでした。上の条件の × を押して、どれか外してみてください";
   const sc = (s) => (f.name ? f.name.score.get(s) : 0);
   // 名前で探していないときは、水風呂が冷たい順 → サウナが熱い順。サウナを探す人が見たい順に
