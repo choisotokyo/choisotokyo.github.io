@@ -637,6 +637,7 @@ header.site .logo:hover { letter-spacing: .18em; }
 
   /* 本文の中の繋がりは、行を押し広げずに触れる面だけ広げる */
   .eyebrow a, .more-link a { display: inline-block; padding: 16px 6px; margin: -16px -6px; }
+  .more-link a { border-bottom: 0; background-origin: content-box; }   /* 線は、広げた面の端ではなく文字のすぐ下に */
 
   /* 写真が画面のほとんどを占めて、店名が下端ギリギリ（812pxの画面で737px）だった。
      開いて最初に見えるものに名前が無いのは扉として弱い。写真を抑えて名前まで見せる */
@@ -1394,7 +1395,7 @@ body.searching .home { display: none; }
 .leaflet-container { isolation: isolate; }      /* 街のページで、地図が上の帯の上に重なっていた */
 @media (max-width: 800px) {
   /* 小さい端末でも、最初の画面に「行きたい・行き方・共有」まで入るように */
-  .store .cover img { max-height: min(52svh, calc(100svh - 370px)); min-height: 170px; }
+  .store .cover img { max-height: min(48svh, calc(100svh - 430px)); min-height: 170px; }
   .grades a, .tags a, .whytags a { min-height: 40px; display: inline-flex; align-items: center; }
 }
 @media (min-width: 701px) and (max-width: 1024px) { header.site .logo, .searchbar .clear { min-height: 40px; min-width: 40px; display: inline-flex; align-items: center; } .searchbar .clear[hidden] { display: none; } .chip { min-height: 40px; } }
@@ -1530,6 +1531,8 @@ h2:has(> .sarr) .all { margin-left: auto; }
   .about > section > h2 { grid-column: 1; grid-row: 1 / span 12; position: sticky; top: calc(var(--bar, 56px) + 28px); margin: 0; }
 }
 
+@media (max-height: 520px) { .whysec h2, .issue h2 { position: static; } }
+
 /* 奥の写真 */
 .slowpic { scale: 1.22; will-change: translate; }
 .listband .heroPhotos.slowpic { scale: 1 1.22; }
@@ -1546,6 +1549,7 @@ h2:has(> .sarr) .all { margin-left: auto; }
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; cursor: pointer; list-style: none; font: 700 16px/1.6 var(--serif); }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding-bottom: 2px; border: 1px solid var(--gold-soft); border-radius: 50%; color: var(--gold); font: 300 19px/1 var(--sans); transition: rotate .3s var(--ease); }
+.faq .nb { white-space: nowrap; }
 .faq details.on summary::after { rotate: 45deg; }
 .fa { overflow: hidden; } .fa p { margin: 0; padding: 0 44px 20px 0; font-size: 14.5px; line-height: 1.95; color: var(--ink-2); }
 

@@ -384,14 +384,14 @@
     requestAnimationFrame(tick);
   }
   const deep = $$("[data-deep] img, .banner img, .listband .heroPhotos").map((el) => ({ el, box: el.closest("[data-deep], .banner, .listband") }));
-  const stage = $(".heroStage canvas");
+  const stage = $(".heroStage .heroText");      // 地図の写真を動かすと、枠の下で切れて見えた。題字の方を遅らせる
   if (deep.length || stage) {
     deep.forEach((d) => d.el.classList.add("slowpic"));
     let q = false;
     const move = () => {
       q = false; const H = innerHeight;
       for (const { el, box } of deep) { const r = box.getBoundingClientRect(); if (r.bottom < -50 || r.top > H + 50) continue; const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - H / 2) / (H / 2 + r.height / 2))); el.style.translate = `0 ${(-p * 9).toFixed(2)}%`; }
-      if (stage && scrollY < H * 1.5) stage.style.translate = `0 ${(scrollY * .22).toFixed(1)}px`;
+      if (stage && scrollY < H * 1.5) stage.style.translate = `0 ${(Math.max(0, scrollY) * .16).toFixed(1)}px`;
     };
     const ask = () => { if (!q) { q = true; requestAnimationFrame(move); } };
     addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); move();
