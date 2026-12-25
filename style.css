@@ -487,19 +487,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
    節は見出しだけを動かし、中の札はそれぞれが自分で入ってくる。
    それでも、途中の節へ飛んだときに見出しが消えたままのことがあったので、
    指で触る画面では動かさない（出ないかもしれない動きより、必ず見えることを取る） */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 801px) and (hover: hover) {
-    main > section > :is(.eyebrow, h2), main > .issue > :is(.eyebrow, h2),
-    .store > :not(.related), .cards > li, .issues > li, .pn {
-      animation: rise .01s linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 46%;
-    }
-    /* 扉は最初から完成していてほしいので動かさない */
-    .hero, .hero * { animation: none; }
-    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  }
-}
+/* いまは app_motion.js が、画面に入った瞬間に再生する（隠しておく CSS は持たない） */
 
 /* -- 見出しを帳面の罫に乗せる --------------------------------
    「帳」なので、節の頭は帳面の罫に見出しが乗っている形にする。
@@ -1455,3 +1443,127 @@ h1 .yomi { display: inline-block; }   /* 名前の後ろの（読み）は、途
   .cards:not(.shelf):not(.big) .card .ph { width: 72px; height: 72px; }
   .card .price span { white-space: normal; display: inline-block; }
 }
+
+/* ---- 動き（app_motion.js と対） ---- */
+.menub { width: 44px; height: 44px; margin: -10px -10px -10px 0; align-self: center; display: grid; align-content: center; justify-items: center; gap: 7px; background: none; border: 0; border-radius: 50%; cursor: pointer; flex: none; }
+.menub i { width: 20px; height: 1.5px; background: var(--ink); transition: width .3s var(--ease); }
+.menub:hover i:last-child { width: 12px; }
+header.site nav { margin-left: auto; }
+.menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); overflow: hidden; }
+.menu::backdrop, #photo::backdrop { background: rgba(6,5,4,.66); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); animation: dim .3s ease; }
+.menu.bye::backdrop, #photo.bye::backdrop { opacity: 0; transition: opacity .22s; }
+@keyframes dim { from { opacity: 0; } }
+.mpanel { position: absolute; top: 0; right: 0; bottom: 0; width: min(330px, 82vw); overflow-y: auto; background: #16130f; border-left: 1px solid var(--line); padding: calc(68px + env(safe-area-inset-top, 0px)) 28px calc(40px + env(safe-area-inset-bottom, 0px)); }
+html:has(dialog:modal) { overflow: hidden; }      /* 開いているあいだ、後ろのページは動かさない */
+#photo { touch-action: pinch-zoom; } .mpanel { overscroll-behavior: contain; }
+.mpanel:focus, #photo img:focus { outline: none; }
+.mpanel ol { list-style: none; margin: 0; padding: 0; counter-reset: m; }
+.mpanel a { display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font: 700 17px/1.5 var(--serif); letter-spacing: .06em; transition: color .3s, padding .3s var(--ease); }
+.mpanel a::before { counter-increment: m; content: counter(m, decimal-leading-zero); font: 500 11px/1 var(--sans); color: var(--gold); letter-spacing: .08em; }
+@media (hover: hover) { .mpanel a:hover { color: var(--gold); padding-left: 8px; } }
+.mx { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; width: 48px; height: 48px; border: 0; background: none; color: var(--ink); font: 300 28px/1 var(--sans); cursor: pointer; }
+
+#curtain { position: fixed; inset: 0; z-index: 9000; display: grid; place-content: center; justify-items: center; gap: 20px; background: #ece4d6; color: #221c14; pointer-events: none; animation: lift .8s cubic-bezier(.76,0,.2,1) 1.15s forwards; }
+#curtain b { font: 700 clamp(24px, 6vw, 40px)/1.3 var(--serif); letter-spacing: .2em; margin-right: -.2em; animation: cin .7s ease both; }
+#curtain i { width: 150px; height: 1px; background: #8a6d2f; transform-origin: left; animation: cline 1s cubic-bezier(.6,0,.2,1) both; }
+@keyframes cin { from { opacity: 0; letter-spacing: .36em; } }
+@keyframes cline { from { transform: scaleX(0); } }
+@keyframes lift { to { transform: translateY(-101%); visibility: hidden; } }
+
+.htype { margin: 12px 0 0; font: 500 clamp(13.5px, 2vw, 18px)/1.7 var(--serif); letter-spacing: .1em; color: #f4eee3; text-shadow: 0 0 4px #0b0a09, 0 0 10px #0b0a09, 0 0 18px #0b0a09 !important; }
+.htype .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cur { display: inline-block; width: 1.5px; height: 1.1em; margin: 0 -3px 0 1.500px; vertical-align: -.18em; background: var(--gold); animation: blink 1s steps(2, jump-none) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.stats { list-style: none; margin: 14px auto 0; padding: 0; max-width: 520px; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 16px; background: #171411; }
+.stats li { padding: 14px 6px 13px; text-align: center; white-space: nowrap; }
+.stats li + li { border-left: 1px solid var(--line); }
+.stats b { font: 700 clamp(23px, 4vw, 32px)/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+.stats i { font: 400 12px/1 var(--sans); color: var(--gold); margin-left: 4px; }
+.stats span { display: block; margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--ink-2); }
+
+.marq { margin: 26px calc(50% - 50vw) 0; overflow: hidden; display: grid; gap: 4px; }
+.marq p { display: flex; width: max-content; margin: 0; animation: flow 60s linear infinite; }
+.marq p + p { animation-direction: reverse; animation-duration: 80s; }
+.marq span { display: flex; flex: none; }
+.marq b { font: 700 clamp(19px, 2.600vw, 30px)/1.6 var(--serif); letter-spacing: .1em; color: var(--gold); white-space: nowrap; }
+.marq b::after { content: "・"; margin: 0 .5em; }
+.marq p + p b { color: transparent; -webkit-text-stroke: .7px #6f6656; }
+.marq:hover p, .marq:active p { animation-play-state: paused; }
+@keyframes flow { to { transform: translateX(-50%); } }
+
+/* 札が浮く・写真が寄る（マウスのときだけ） */
+.tp { display: block; overflow: hidden; border-radius: 14px; margin-bottom: 8px; }
+.tiles .tp img { margin-bottom: 0; transition: transform 1.2s var(--ease); }
+.banner img { transition: scale 1.4s var(--ease); }
+.issues .ph { display: block; overflow: hidden; border-radius: 2px; } .issues .ph img { transition: transform 1.2s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .card, .tiles li, .issues li { transition: translate .45s var(--ease); }
+  .card:hover, .tiles li:hover, .issues li:hover { translate: 0 -8px; }
+  .card .ph, .tp, .issues .ph { transition: box-shadow .45s var(--ease); }
+  .card:hover .ph, .tiles li:hover .tp, .issues li:hover .ph { box-shadow: 0 0 0 1px rgba(194,161,92,.45), 0 20px 44px -10px rgba(194,161,92,.34); }
+  .card a:hover .ph img, .tiles a:hover .tp img, .issues a:hover .ph img { transform: scale(1.12); }
+  .card .ph img { transition: transform 1.2s var(--ease), filter .9s var(--ease); }
+  .banner:hover img { scale: 1.3; }
+  .luckbox button, .gomap > *, .acts > *, .sift, .menub, .more, .sarr button, .mbtns > * { transition: translate .5s cubic-bezier(.2,1.3,.4,1), background .3s, box-shadow .3s; }
+  .pull { transition-duration: .12s, .3s, .3s !important; }
+  .luckbox button.pull { box-shadow: 0 0 0 7px rgba(194,161,92,.2), 0 0 0 15px rgba(194,161,92,.09); }
+}
+
+/* 横に送る棚。広い画面でも横に */
+@media (min-width: 801px) {
+  .cards.shelf { display: flex; gap: 20px; margin: -14px -20px 0; padding: 14px 20px 30px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 20px; scrollbar-width: none; }
+  .cards.shelf::-webkit-scrollbar { display: none; }
+  .shelf .card { flex: 0 0 250px; scroll-snap-align: start; }
+  .shelf .card:nth-child(n+9) { display: block; }
+  .shelf.drag { scroll-snap-type: none; cursor: grabbing; user-select: none; } .shelf.drag a { pointer-events: none; }
+}
+.sarr { display: inline-flex; gap: 6px; margin-left: 16px; vertical-align: middle; }
+h2:has(> .sarr) .all { margin-left: auto; }
+.sarr button { width: 36px; height: 36px; padding: 0 0 3px; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--ink); font: 400 19px/1 var(--sans); cursor: pointer; }
+.sarr button:disabled { opacity: .3; cursor: default; }
+
+/* 見出しが残る */
+.whysec h2, .issue h2 { position: sticky; top: var(--bar, 56px); z-index: 3; background: var(--ground); padding-top: 12px; }
+@media (min-width: 900px) {
+  .about > section { display: grid; grid-template-columns: 280px minmax(0, 1fr); column-gap: 56px; align-items: start; }
+  .about > section > * { grid-column: 2; }
+  .about > section > h2 { grid-column: 1; grid-row: 1 / span 12; position: sticky; top: calc(var(--bar, 56px) + 28px); margin: 0; }
+}
+
+/* 奥の写真 */
+.deep { scale: 1.22; will-change: translate; }
+.listband .heroPhotos.deep { scale: 1 1.22; }
+.listband { overflow: hidden; }
+.luckbox { position: relative; overflow: hidden; display: grid; place-content: center; justify-items: center; gap: 22px; min-height: 340px; margin: 56px calc(50% - 50vw) 0; padding: 40px 20px; border: 0; isolation: isolate; }
+.luckbox img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.luckbox img { filter: brightness(.5); }
+.luckbox h2 { margin: 0; font-size: clamp(23px, 3.600vw, 36px); text-shadow: 0 2px 16px rgba(0,0,0,.8); }
+.luckbox button { min-height: 54px; padding: 0 36px; border: 0; border-radius: 27px; background: var(--gold); color: #17140c; font: 700 15px/1 var(--sans); letter-spacing: .08em; cursor: pointer; }
+
+/* 質問 */
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; cursor: pointer; list-style: none; font: 700 16px/1.6 var(--serif); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding-bottom: 2px; border: 1px solid var(--gold-soft); border-radius: 50%; color: var(--gold); font: 300 19px/1 var(--sans); transition: rotate .3s var(--ease); }
+.faq details.on summary::after { rotate: 45deg; }
+.fa { overflow: hidden; } .fa p { margin: 0; padding: 0 44px 20px 0; font-size: 14.5px; line-height: 1.95; color: var(--ink-2); }
+
+/* 写真を大きく */
+.store .cover img, .store .gallery img { cursor: zoom-in; }
+#photo { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; }
+#photo[open] { display: grid; place-items: center; }
+#photo img { width: auto; height: auto; max-width: 94vw; max-height: 88vh; max-height: 88svh; border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,.6); cursor: zoom-out; }
+#photo button { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0 0 3px; border: 0; border-radius: 50%; background: rgba(20,17,13,.8); color: #fff; font: 300 27px/1 var(--sans); cursor: pointer; }
+.px { top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; }
+.pa { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: calc(50% - 58px); } .pa + .pa { left: calc(50% + 10px); }
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9500; pointer-events: none; }
+@media (max-width: 800px) {
+  .menub { margin: 0 -10px 0 auto; }
+  .luckbox { min-height: 280px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #curtain { display: none; } .marq p { animation: none; } .cur { display: none; }
+  .menu::backdrop, #photo::backdrop { animation: none; }
+}
+@media print { #curtain, .marq, .menub { display: none; } }

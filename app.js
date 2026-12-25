@@ -239,3 +239,176 @@
   addEventListener("pageshow", (e) => { if (e.persisted) { paint(); if (box) location.reload(); } });
   addEventListener("storage", paint);
 })();
+(() => {
+  const $ = (s, el) => (el || document).querySelector(s), $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate;
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const EASE = "cubic-bezier(.2,.75,.2,1)";
+  const t00 = performance.now(), veil = $("#curtain") && !still ? 1500 : 0, wait = () => Math.max(0, veil - (performance.now() - t00));
+
+  const cur0 = $("#curtain"); if (cur0) cur0.addEventListener("animationend", (e) => { if (e.target === cur0) cur0.remove(); });
+  const bar = $("header.site"), setBar = () => { if (bar) document.documentElement.style.setProperty("--bar", bar.offsetHeight + "px"); };
+  setBar(); addEventListener("resize", setBar);
+  const menu = $("#menu"), open = $("#mopen");
+  if (menu && open && menu.showModal) {
+    const slide = (back) => still ? null : $(".mpanel", menu).animate([{ transform: "translateX(100%)" }, { transform: "none" }], { duration: back ? 240 : 380, easing: EASE, direction: back ? "reverse" : "normal" });
+    const close = () => { if (!menu.open) return; const a = slide(true); menu.classList.add("bye"); const end = () => { menu.classList.remove("bye"); menu.close(); }; if (a) { a.onfinish = end; a.oncancel = end; } else end(); };
+    open.onclick = () => {
+      menu.showModal(); open.setAttribute("aria-expanded", "true"); slide();
+      if (!still) $$("li", menu).forEach((li, i) => li.animate([{ opacity: 0, transform: "translateX(28px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 90 + i * 35, easing: EASE, fill: "backwards" }));
+    };
+    menu.addEventListener("click", (e) => { if (e.target === menu || e.target.closest(".mx")) close(); });
+    menu.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+    menu.addEventListener("close", () => open.setAttribute("aria-expanded", "false"));
+    addEventListener("pageshow", (e) => { if (e.persisted && menu.open) menu.close(); });
+  }
+  const pics = $$(".store .cover img, .store .gallery img");
+  if (pics.length && window.HTMLDialogElement) {
+    const box = document.createElement("dialog");
+    box.id = "photo"; box.setAttribute("aria-label", "写真");
+    box.innerHTML = '<img alt="" tabindex="-1" autofocus><button type="button" class="px" aria-label="閉じる">×</button>'
+      + (pics.length > 1 ? '<button type="button" class="pa" data-d="-1" aria-label="前の写真">‹</button><button type="button" class="pa" data-d="1" aria-label="次の写真">›</button>' : "");
+    document.body.append(box);
+    const big = $("img", box); let at = 0;
+    const show = (i) => { at = (i + pics.length) % pics.length; big.src = pics[at].currentSrc || pics[at].src; big.alt = pics[at].alt; };
+    const fly = (back) => {
+      if (still) return null;
+      const a = pics[at].getBoundingClientRect(), b = big.getBoundingClientRect();
+      if (!b.width || !a.width) return null;
+      const s = a.width / b.width, x = a.left + a.width / 2 - b.left - b.width / 2, y = a.top + a.height / 2 - b.top - b.height / 2;
+      return big.animate([{ transform: `translate(${x}px,${y}px) scale(${s})`, opacity: .3 }, { transform: "none", opacity: 1 }], { duration: back ? 240 : 420, easing: EASE, direction: back ? "reverse" : "normal" });
+    };
+    const close = () => { const a = fly(true); box.classList.add("bye"); const end = () => { box.classList.remove("bye"); box.close(); }; if (a) { a.onfinish = end; a.oncancel = end; } else end(); };
+    pics.forEach((p, i) => {
+      p.tabIndex = 0; p.setAttribute("role", "button"); p.setAttribute("aria-haspopup", "dialog");
+      const go = () => { show(i); box.showModal(); (big.decode ? big.decode() : Promise.resolve()).catch(() => {}).then(() => fly()); };
+      p.addEventListener("click", go);
+      p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+    box.addEventListener("click", (e) => { const d = e.target.closest(".pa"); if (d) show(at + +d.dataset.d); else close(); });
+    box.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+    box.addEventListener("keydown", (e) => { if (pics.length > 1 && /^Arrow(Left|Right)$/.test(e.key)) show(at + (e.key === "ArrowLeft" ? -1 : 1)); });
+  }
+  const qa = $$(".faq details");
+  const fold = (d, on) => {
+    const p = $(".fa", d), h0 = d.open ? p.offsetHeight : 0;
+    if (on === d.open && !d.anim) return;
+    d.classList.toggle("on", on);
+    if (still) { d.open = on; return; }
+    if (d.anim) d.anim.cancel();
+    if (on) d.open = true;
+    d.anim = p.animate([{ height: h0 + "px", opacity: on ? 0 : 1 }, { height: (on ? p.scrollHeight : 0) + "px", opacity: on ? 1 : 0 }], { duration: 280, easing: EASE });
+    d.anim.onfinish = () => { d.anim = null; d.open = on; };
+  };
+  qa.forEach((d) => { d.removeAttribute("name"); $("summary", d).addEventListener("click", (e) => { e.preventDefault(); const on = !d.classList.contains("on"); qa.forEach((x) => fold(x, x === d && on)); }); });
+  if (mouse) $$(".shelf").forEach((s) => {
+    if (s.scrollWidth <= s.clientWidth + 4) return;
+    const h = s.parentElement && $("h2", s.parentElement);
+    if (h) {
+      const w = document.createElement("span"); w.className = "sarr";
+      w.innerHTML = '<button type="button" aria-label="前へ">‹</button><button type="button" aria-label="次へ">›</button>';
+      const [a, b] = w.children, mark = () => { a.disabled = s.scrollLeft < 4; b.disabled = s.scrollLeft > s.scrollWidth - s.clientWidth - 4; };
+      a.onclick = () => s.scrollBy({ left: -s.clientWidth * .8, behavior: still ? "auto" : "smooth" });
+      b.onclick = () => s.scrollBy({ left: s.clientWidth * .8, behavior: still ? "auto" : "smooth" });
+      s.addEventListener("scroll", mark, { passive: true }); mark(); h.append(w);
+    }
+    let x0 = null, l0 = 0, moved = false;
+    s.addEventListener("dragstart", (e) => e.preventDefault());
+    s.addEventListener("pointerdown", (e) => { if (e.button || e.pointerType !== "mouse") return; x0 = e.clientX; l0 = s.scrollLeft; moved = false; });
+    addEventListener("pointermove", (e) => { if (x0 === null) return; const d = e.clientX - x0; if (Math.abs(d) > 5) { moved = true; s.classList.add("drag"); } if (moved) s.scrollLeft = l0 - d; });
+    addEventListener("pointerup", () => { x0 = null; s.classList.remove("drag"); });
+    s.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  });
+
+  if (still) return;
+  let cv, bits = [], run = 0;
+  function confetti(x, y, n) {
+    if (!cv) { cv = document.createElement("canvas"); cv.id = "confetti"; cv.setAttribute("aria-hidden", "true"); }
+    document.body.append(cv);
+    const W = cv.width = innerWidth, H = cv.height = innerHeight, c = cv.getContext("2d"), COL = ["#c2a15c", "#e6cf9a", "#f0ece5", "#b5563a", "#8a7340"];
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = 6 + Math.random() * 9;
+      bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6, vr: (Math.random() - .5) * .3, w: 5 + Math.random() * 5, h: 3 + Math.random() * 3, c: COL[i % COL.length], t: 0 });
+    }
+    cancelAnimationFrame(run); let last = performance.now();
+    const step = (now) => {
+      const k = Math.min(3, (now - last) / 16.7); last = now;
+      c.clearRect(0, 0, W, H);
+      bits = bits.filter((b) => b.y < H + 20 && b.t < 200);
+      for (const b of bits) {
+        b.t += k; b.vy += .24 * k; b.vx *= .985; b.vy = Math.min(b.vy, 5); b.x += b.vx * k; b.y += b.vy * k; b.r += b.vr * k;
+        c.save(); c.globalAlpha = Math.min(1, (200 - b.t) / 50); c.translate(b.x, b.y); c.rotate(b.r); c.scale(1, Math.cos(b.t * .12)); c.fillStyle = b.c; c.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); c.restore();
+      }
+      if (bits.length) run = requestAnimationFrame(step); else cv.remove();
+    };
+    run = requestAnimationFrame(step);
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest('[data-want], [data-act="done"], [data-act="want"], #gall'); if (!b) return;
+    const r = b.getBoundingClientRect(), save = b.matches("[data-want]"), before = b.getAttribute("aria-pressed");
+    setTimeout(() => {
+      if ((save || b.dataset.act === "want") && before === "true") return;
+      if (save && b.getAttribute("aria-pressed") !== "true") return;
+      confetti(r.left + r.width / 2, r.top + r.height / 2, save ? 46 : 110);
+    });
+  }, true);
+  const seen = (els, play, margin) => {
+    if (!window.IntersectionObserver || !els.length) return;
+    const io = new IntersectionObserver((es) => { let i = 0; for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); play(e.target, i++); } }, { rootMargin: margin || "0px" });
+    els.forEach((e) => io.observe(e));
+  };
+  const mapapp = document.body.classList.contains("mapapp");
+  const mask = (el, i) => el.animate([{ clipPath: "inset(0 0 110% 0)", transform: "translateY(110%)" }, { clipPath: "inset(0 0 -10% 0)", transform: "translateY(0)" }], { duration: 850, delay: wait() + Math.min(i || 0, 3) * 90, easing: EASE, fill: "backwards" });
+  if (!mapapp) seen($$("main h1:not(.sr), main h2").filter((h) => !h.closest("dialog, .ask")), mask);
+  if (!mapapp) {
+    const small = $$(".cards > li, .tiles > li, .issues > li, .tags:not(.card .tags) > li, .stats > li, .nums > li, .faq > details, .pn, .banner, .luckbox > button, .store > :is(.quick, .story, .links, .scenes, .ate), .store > section:not(.related)")
+      .filter((el) => !el.closest("#results, .ask, #acards"));
+    seen(small, (el, i) => el.animate([{ opacity: 0, transform: "translateY(26px)", filter: mouse ? "blur(6px)" : "none" }, { opacity: 1, transform: "none", filter: mouse ? "blur(0)" : "none" }],
+      { duration: 700, delay: wait() + Math.min(i, 6) * 55, easing: EASE, fill: "backwards" }));
+  }
+  seen($$("[data-count], .nums b, .bars b"), (el) => {
+    const org = el.textContent, to = +org.replace(/[^\d]/g, ""); if (!to) return;
+    const t0 = performance.now() + wait(), D = 1300;
+    const tick = (now) => { const p = Math.max(0, Math.min(1, (now - t0) / D)); if (p >= 1) { el.textContent = org; return; } el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))).toLocaleString("en-US"); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  seen($$(".bars i"), (el) => el.animate([{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 1100, easing: EASE }));
+  const type = $("[data-type]");
+  if (type) {
+    const text = type.textContent; type.innerHTML = `<span class="sr">${text}</span>`;
+    const step = 95, start = wait() + 350;
+    [...text].forEach((c, i) => { const s = document.createElement("span"); s.textContent = c; s.setAttribute("aria-hidden", "true"); type.append(s); s.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, delay: start + i * step, fill: "backwards" }); });
+    const cur = document.createElement("i"); cur.className = "cur"; cur.setAttribute("aria-hidden", "true"); type.append(cur);
+    const kids = $$("span:not(.sr)", type), t0 = performance.now() + start;
+    const tick = (now) => { const n = Math.max(0, Math.min(kids.length, Math.floor((now - t0) / step) + 1)); if (n) kids[n - 1].after(cur); else type.prepend(cur); if (n < kids.length) requestAnimationFrame(tick); else setTimeout(() => cur.remove(), 2600); };
+    requestAnimationFrame(tick);
+  }
+  const deep = $$("[data-deep] img, .banner img, .listband .heroPhotos").map((el) => ({ el, box: el.closest("[data-deep], .banner, .listband") }));
+  const stage = $(".heroStage canvas");
+  if (deep.length || stage) {
+    deep.forEach((d) => d.el.classList.add("deep"));
+    let q = false;
+    const move = () => {
+      q = false; const H = innerHeight;
+      for (const { el, box } of deep) { const r = box.getBoundingClientRect(); if (r.bottom < -50 || r.top > H + 50) continue; const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - H / 2) / (H / 2 + r.height / 2))); el.style.translate = `0 ${(-p * 9).toFixed(2)}%`; }
+      if (stage && scrollY < H * 1.5) stage.style.translate = `0 ${(scrollY * .22).toFixed(1)}px`;
+    };
+    const ask = () => { if (!q) { q = true; requestAnimationFrame(move); } };
+    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); move();
+  }
+  if (mouse) {
+    const SEL = ".luckbox button, .gomap > *, .acts > *, .sift, .menub, .more, .sarr button, .ask button#ab, .mbtns > *";
+    let held = null;
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      let hit = null;
+      for (const b of $$(SEL)) {
+        const r = b.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
+        const [ox, oy] = b === held ? b.pull : [0, 0], x = e.clientX - (r.left - ox + r.width / 2), y = e.clientY - (r.top - oy + r.height / 2);
+        if (Math.abs(x) < r.width / 2 + 26 && Math.abs(y) < r.height / 2 + 26 && (!hit || Math.hypot(x, y) < hit.d)) hit = { b, x, y, d: Math.hypot(x, y) };
+      }
+      if (held && (!hit || hit.b !== held)) { held.style.translate = ""; held.classList.remove("pull"); held = null; }
+      if (hit) { held = hit.b; const c = (v, m) => Math.max(-m, Math.min(m, v)); held.pull = [c(hit.x * .28, 14), c(hit.y * .34, 10)]; held.classList.add("pull"); held.style.translate = `${held.pull[0]}px ${held.pull[1]}px`; }
+    }, { passive: true });
+  }
+})();
