@@ -386,7 +386,7 @@
   const deep = $$("[data-deep] img, .banner img, .listband .heroPhotos").map((el) => ({ el, box: el.closest("[data-deep], .banner, .listband") }));
   const stage = $(".heroStage canvas");
   if (deep.length || stage) {
-    deep.forEach((d) => d.el.classList.add("deep"));
+    deep.forEach((d) => d.el.classList.add("slowpic"));
     let q = false;
     const move = () => {
       q = false; const H = innerHeight;
