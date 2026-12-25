@@ -1321,6 +1321,7 @@ body.searching .home { display: none; }
   .mapapp:not(.aslist) .mrow .go::after { content: ""; width: 8px; height: 8px; margin-left: -3px; border: solid var(--gold); border-width: 2px 2px 0 0; transform: rotate(45deg); }
   .mapapp:not(.aslist) .mrow u { left: 120px; right: 54px; bottom: 12px; max-width: none; font-size: 11.5px; line-height: 1.45; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .mapapp.aslist .mlist { padding-top: calc(112px + env(safe-area-inset-top, 0px)); }
+  .mapapp.aslist:has(.mnote:not(:empty)) .mlist { padding-top: calc(156px + env(safe-area-inset-top, 0px)); }
 }
 @media (max-width: 360px) { .mapapp:not(.aslist) .mrow .ln { display: none; } }
 /* 横に倒したスマホとタブレット。写真と名前を左右に並べる */
@@ -1364,6 +1365,12 @@ body.searching .home { display: none; }
 /* いろいろな人の使い方で試して足したもの（12/24） */
 .search .count { display: flex; align-items: center; justify-content: space-between; min-height: 40px; }
 .nearb { min-height: 40px; padding: 0 16px; border: 0; border-radius: 20px; font: 500 13px/1 var(--sans); color: var(--ink); background: #1c1916; cursor: pointer; }
+.search .count .cb { display: flex; gap: 8px; }
+.lead2 { display: flex; gap: 8px; margin: 18px 0 0; }
+a.nearb { display: inline-flex; align-items: center; text-decoration: none; }
+.how .cond.all { margin: 0; padding: 0 14px; }      /* 見出しの「すべて」（.all）の余白が効いて、上の段に重なっていた */
+.how .onward { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 6px; }
+.how .onward .cond.go { color: var(--ink); background: #1c1916; font-weight: 500; }
 .gomap { display: flex; gap: 10px; }
 .gomap > * { white-space: nowrap; }
 .gomap button { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 20px 0 16px; border: 0; border-radius: 14px; background: #1c1916; color: var(--ink); font: 500 14px/1 var(--sans); cursor: pointer; }

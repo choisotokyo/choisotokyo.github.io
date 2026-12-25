@@ -31,7 +31,7 @@
 <script>(function(u){var k="choiso:font",h;try{h=localStorage.getItem(k)}catch(e){}window.fontIn=function(l){l.media="all";try{localStorage.setItem(k,1)}catch(e){}};document.write('<link rel="stylesheet" href="'+u+'"'+(h?"":' media="print" onload="fontIn(this)"')+">")})("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap")</script><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
-<link rel="stylesheet" href="../style.css?v=6cfcbe10">
+<link rel="stylesheet" href="../style.css?v=3998a90f">
 
 
 </head>
@@ -179,6 +179,8 @@ const off = (s) => !!s.of && s.of.split(",").includes(String(mdOf()));
 const atNow = (s) => { if (off(s)) return -1; const [d, m] = clock(s.z), v = openAt(s, d, m); return v === 1 ? 0 : v === 0 ? -1 : 6; };
 const at = (min, day) => (s) => { if ((day == null || day === today()) && off(s)) return -1; const d = day == null ? today() : day, v = openAt(s, d, min); return v === 1 ? 0 : v === 0 ? -1 : 6; };
 const yen = (n) => (s) => ([band(s.pl), band(s.pd)].some((b) => b && b[1] <= n) || (s.y && s.y <= n) ? 0 : -1);   // y は湯帳の料金
+const about = (n, tail) => (s) => { const v = yen(n)(s); if (v < 0 || n < 3000 || /以下|以内|まで/.test(tail || "") || s.u != null) return v;
+  const top = Math.max(...[band(s.pl), band(s.pd)].map((b) => (b && b[1] <= n ? b[1] : 0))); return top >= n * .75 ? 0 : top >= n * .5 ? 1 : 3; };
 const COND = [
   [/^朝ラー(メン)?$/, () => ({ f: (s) => (s.g === "ラーメン" && WEEK.some((_, d) => openAt(s, d, 540) === 1) ? 0 : -1) })],
   [/^(女性|女子|女性も入れる|女性(可|ok|歓迎)|レディース|女湯)$/, () => ({ bath: 1, f: (s) => (s.men === 0 ? 0 : -1) })],
@@ -189,7 +191,7 @@ const COND = [
   [/^(冷たい(水風呂)?|キンキン|水風呂が?冷たい)$/, () => ({ bath: true, f: (s) => (s.u != null && s.mt && s.mt <= 15 ? 0 : -1) })],
   [/^(カップル|夫婦|彼女|彼氏|デート)$/, () => ({ bath: true, f: (s) => (s.u != null && !s.men ? 0 : -1) })],
   [/^(一人|ひとり|1人|おひとりさま)$/, () => ({ bath: true, f: (s) => (s.u != null ? 0 : -1) })],
-  [/^(朝|朝食|朝ごはん|朝ご飯|モーニング|朝風呂|朝湯|早朝|breakfast|morning)$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 540) === 1) ? 0 : -1) })],
+  [/^(朝|朝食|朝ごはん|朝ご飯|モーニング|朝風呂|朝湯|早朝|breakfast|morning)$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 540) === 1) ? (s.u != null || /カフェ|コーヒー|喫茶|パン$|ベーカリー|ブランチ|定食|和食/.test((s.g || "") + " " + (s.b || "")) ? 0 : 3) : -1) })],
   [/^(昼|お昼|昼食|昼ごはん|昼ご飯|昼飯|ランチ|lunch)$/, () => ({ f: (s) => (s.pl ? 0 : WEEK.some((_, d) => openAt(s, d, 750) === 1) ? 2 : -1) })],
   [/^(夜|夕食|夕飯|晩ごはん|晩ご飯|夜ごはん|夜ご飯|ディナー|今夜|今晩|今日の(夜|晩|ディナー|夕飯|夕食|晩ごはん|夜ごはん)|dinner|tonight)$/, (m) => (/今|tonight/.test(m[0]) ? { f: at(1170), min: 1170, day: today() } : { f: (s) => (s.pd ? 0 : WEEK.some((_, d) => openAt(s, d, 1170) === 1) ? 2 : -1) })],
   [/^今日の(昼|お昼|ランチ|昼ごはん|昼飯)$/, () => ({ f: at(750), min: 750, day: today() })],
@@ -198,11 +200,11 @@ const COND = [
   [/^(深夜|夜中|終電後|夜遅く|夜遅い|深夜営業|latenight)$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 1410) === 1) ? 0 : -1) })],
   [/^(朝まで|始発まで|オール|オールナイト)(営業|やってる|飲める)?$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 240) === 1) ? 0 : -1) })],
   [/^(24時間|24h|２４時間)(営業)?$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 240) === 1 && openAt(s, d, 720) === 1 && openAt(s, d, 1430) === 1) ? 0 : -1) })],
-  [/^(\d{3,6})円?(以下|以内|まで|くらい|ぐらい|前後)?$/, (m) => ({ f: yen(+m[1]) })],
+  [/^(\d{3,6})円?(以下|以内|まで|くらい|ぐらい|前後)?$/, (m) => ({ f: about(+m[1], m[2]) })],
   [/^千円(以下|以内|まで|くらい|ぐらい|台)?$/, () => ({ f: yen(1000) })],
   [/^([一二三四五1-9])(千円|000円)(以下|以内|まで|くらい|ぐらい)?$/, (m) => ({ f: yen(1000 * (+m[1] || "一二三四五".indexOf(m[1]) + 1)) })],
   [/^(\d{1,2})時(半)?(以降|から|まで|ごろ|頃|過ぎ|すぎ)?(やってる|開いてる|営業)?$/, (m) => { const t = (+m[1] < 5 ? +m[1] + 24 : +m[1]) * 60 + (m[2] ? 30 : 0) + (/以降|過ぎ|すぎ/.test(m[3] || "") ? 30 : 0); return { f: t < 1440 ? at(t) : at(t - 1440, (today() + 1) % 7), day: today() }; }],
-  [/^(\d{1,2}|[一二三四五])万円?(以下|以内|まで|くらい|ぐらい)?$/, (m) => ({ f: yen(10000 * (+m[1] || "一二三四五".indexOf(m[1]) + 1)) })],
+  [/^(\d{1,2}|[一二三四五])万円?(以下|以内|まで|くらい|ぐらい)?$/, (m) => ({ f: about(10000 * (+m[1] || "一二三四五".indexOf(m[1]) + 1), m[2]) })],
   [/^(土日|週末|土日祝|weekend)(休みじゃない|営業|やってる)?$/, () => ({ f: (s) => { const v = Math.min(openOn(s, 5), openOn(s, 6)); return v === 1 ? 0 : v === 0 ? -1 : 6; } })],
   [/^(平日|weekday)$/, () => ({ f: (s) => ([0, 1, 2, 3, 4].some((d) => openOn(s, d) === 1) ? 0 : -1) })],
   [/^(定休日なし|年中無休|無休|休みなし)$/, () => ({ f: (s) => (WEEK.every((_, d) => openOn(s, d) === 1) ? 0 : -1) })],
@@ -334,13 +336,14 @@ function makeFinder(D) {
     }
     if (CATS.has(typed) || (SAY[typed] && SAY[typed].some((c) => [...CATS].some((k) => k.startsWith(c))))) {
       const say = SAY[typed] || [], latin = /^[a-z]+$/.test(typed) && new RegExp("\\b" + typed + "\\b", "i");
+      const cut = /^[ァ-ヶー]{2}$/.test(plain) && new RegExp(plain + "(?![ァ-ヶ])"), short = (n) => (cut ? cut.test(String(n).replace(/ハーバー|ナンバー|ジャパン/g, " ")) : String(n).includes(plain));
       for (const x of X) {
         if (/^(うなぎ|てんぷら|天ぷら)$/.test(typed) && x.s.g === "うなぎ・天ぷら" && x.s.b && !kana(x.s.b).includes(typed)) continue;
         const is = (c) => x.cats.includes(c) || (c !== typed && c.length > 2 && x.cats.some((k) => k.startsWith(c)));
         const best = kana(x.s.b || x.s.k || x.s.g);
         if (is(typed) || say.some(is)) put(x, [typed, ...say].some((c) => best.includes(c)) || x.cats[0] === typed ? (/・/.test(x.s.b || "") && typed !== best && !x.n.includes(typed) && !x.e.includes(typed) ? 0.5 : 0) : 1);      // 「もんじゃ」で「お好み焼き・もんじゃ」のお好み焼き屋が先に来ないように
         else if (x.net && [typed, ...say].some((c) => x.net === c || (c.length > 2 && x.net.startsWith(c)))) put(x, 2);
-        else if (latin ? latin.test(x.s.n) : (typed.length === 1 || /^[ァ-ヶー]{2}$/.test(plain)) ? String(x.s.n).includes(plain) : x.n.includes(typed) || x.al.includes(typed)) put(x, 2);
+        else if (latin ? latin.test(x.s.n) : (typed.length === 1 || /^[ァ-ヶー]{2}$/.test(plain)) ? short(x.s.n) : x.n.includes(typed) || x.al.includes(typed)) put(x, 2);
         else if (plain.length > 1 && !NOTDISH.test(plain) && String(x.s.e || "").normalize("NFKC").toLowerCase().includes(plain)) put(x, 3);
       }
       return { kind: "cat", hit };
@@ -459,7 +462,7 @@ function makeFinder(D) {
     const less = !score.size && hits.length > 1 ? hits.map((_, i) => hits.filter((__, j) => j !== i))
       .map((hs) => ({ q: hs.map((h) => h.raw).join(" "), n: both(hs).size })).filter((x) => x.n).sort((a, b) => a.n - b.n).slice(0, 3) : [];
     const c = hits.filter((h) => h.kind === "cond" && h.day != null).pop();
-    return { score, kinds: hits.map((h) => h.kind), like: like && score.size > 0, sameName, nearby, less, close, solo: hits.some((h) => h.solo), line: (hits.find((h) => h.line) || {}).line, tags: hits.filter((h) => h.tag).map((h) => h.tag), day: c ? c.day : null, min: c && c.min != null ? c.min : null };
+    return { score, kinds: hits.map((h) => h.kind), like: like && score.size > 0, sameName, nearby, less, close, solo: hits.some((h) => h.solo), date: words.some((w) => SCENE[1][0].test(w.normalize("NFKC"))), line: (hits.find((h) => h.line) || {}).line, tags: hits.filter((h) => h.tag).map((h) => h.tag), day: c ? c.day : null, min: c && c.min != null ? c.min : null };
   }
   return find;
 }
@@ -822,6 +825,7 @@ function fit(list, maxZoom) {
   map.fitBounds(L.latLngBounds(list.map((s) => [s.lat, s.lon])), { ...(phone() ? { paddingTopLeft: [30, covered().t + 24], paddingBottomRight: [30, 200] } : { padding: [34, 34] }), maxZoom: maxZoom || 16 });
 }
 function town(list) {
+  if (list.length > 1 && list.length < 9 && list.every((s) => kmTo([list[0].lat, list[0].lon], s) < 4)) { fit(list); return; }
   const mid = (k) => list.map((s) => s[k]).sort((a, b) => a - b)[list.length >> 1];
   const at = { lat: mid("lat"), lon: mid("lon") };
   const core = list.slice().sort((a, b) => map.distance([a.lat, a.lon], [at.lat, at.lon]) - map.distance([b.lat, b.lon], [at.lat, at.lon]));
@@ -831,6 +835,12 @@ function town(list) {
 }
 map.on("moveend", () => { if (!quiet) follow(); });
 for (const ev of ["pointerdown", "wheel", "keydown"]) map.getContainer().addEventListener(ev, () => { quiet = false; }, { capture: true, passive: true });
+function core(l) {
+  if (l.length < 5) return l;
+  const mid = (k) => l.map((s) => +s[k]).sort((a, b) => a - b)[l.length >> 1], c = [mid("lat"), mid("lon")];
+  const near = (km) => l.filter((s) => kmTo(c, s) < km), a = near(6), b = near(40);
+  return l.length > 12 && a.length * 3 >= l.length ? a : b.length * 10 >= l.length * 7 ? b : l;
+}
 function goFind() {
   const q = $("#mq").value.trim(), r = find(q);
   $("#mqc").hidden = !q;
@@ -839,13 +849,13 @@ function goFind() {
   if (!hit.length) { $("#mnote").textContent = `「${q}」は見つかりませんでした${r.less.length ? "。" + r.less.slice(0, 2).map((x) => `「${x.q}」なら${x.n}${UNIT}`).join("、") : ""}`; return; }
   from = null; anyMode();
   if (r.nearby) { only = r.kinds.length ? new Set(hit) : null; apply(); locate(); return; }
-  const place = r.kinds.every((k) => k === "place");
+  const home = hit.filter((s) => JAPAN.contains([s.lat, s.lon]));
+  const place = r.kinds.every((k) => k === "place") && (!home.length || home.length === hit.length);
   only = place ? null : new Set(hit);
   const best = place ? hit.filter((s) => r.score.get(s) === 0) : hit;
-  const home = hit.filter((s) => JAPAN.contains([s.lat, s.lon]));
   apply();
-  if (place) town(best.length ? best : hit); else fit(home.length ? home : hit);
-  $("#mnote").textContent = place ? "" : `「${q}」の${hit.length}${UNIT}を出しています${r.like ? "（名前の似た所）" : r.close ? "（この街には無いので、近い所）" : ""}`;
+  if (place) town(best.length ? best : hit); else fit(core(home.length ? home : hit));
+  $("#mnote").textContent = place ? "" : r.like ? "ぴったりの所は無く、名前の似た所です" : r.close ? `「${r.close.say}」には無いので、近い所です` : "";      // 軒数は下の「この範囲に」に出ている
 }
 $("#mqf").addEventListener("submit", (e) => {
   e.preventDefault(); $("#mq").blur(); goFind();

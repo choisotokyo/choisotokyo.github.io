@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(u){var k="choiso:font",h;try{h=localStorage.getItem(k)}catch(e){}window.fontIn=function(l){l.media="all";try{localStorage.setItem(k,1)}catch(e){}};document.write('<link rel="stylesheet" href="'+u+'"'+(h?"":' media="print" onload="fontIn(this)"')+">")})("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap")</script><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"></noscript>
 
-<link rel="stylesheet" href="../style.css?v=6cfcbe10">
+<link rel="stylesheet" href="../style.css?v=3998a90f">
 
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"チョイソの湯帳","description":"行った温泉とサウナの記録","url":"https://choisotokyo.github.io/spa/","inLanguage":"ja"}]</script>
 </head>
@@ -442,6 +442,8 @@ const off = (s) => !!s.of && s.of.split(",").includes(String(mdOf()));
 const atNow = (s) => { if (off(s)) return -1; const [d, m] = clock(s.z), v = openAt(s, d, m); return v === 1 ? 0 : v === 0 ? -1 : 6; };
 const at = (min, day) => (s) => { if ((day == null || day === today()) && off(s)) return -1; const d = day == null ? today() : day, v = openAt(s, d, min); return v === 1 ? 0 : v === 0 ? -1 : 6; };
 const yen = (n) => (s) => ([band(s.pl), band(s.pd)].some((b) => b && b[1] <= n) || (s.y && s.y <= n) ? 0 : -1);   // y は湯帳の料金
+const about = (n, tail) => (s) => { const v = yen(n)(s); if (v < 0 || n < 3000 || /以下|以内|まで/.test(tail || "") || s.u != null) return v;
+  const top = Math.max(...[band(s.pl), band(s.pd)].map((b) => (b && b[1] <= n ? b[1] : 0))); return top >= n * .75 ? 0 : top >= n * .5 ? 1 : 3; };
 const COND = [
   [/^朝ラー(メン)?$/, () => ({ f: (s) => (s.g === "ラーメン" && WEEK.some((_, d) => openAt(s, d, 540) === 1) ? 0 : -1) })],
   [/^(女性|女子|女性も入れる|女性(可|ok|歓迎)|レディース|女湯)$/, () => ({ bath: 1, f: (s) => (s.men === 0 ? 0 : -1) })],
@@ -452,7 +454,7 @@ const COND = [
   [/^(冷たい(水風呂)?|キンキン|水風呂が?冷たい)$/, () => ({ bath: true, f: (s) => (s.u != null && s.mt && s.mt <= 15 ? 0 : -1) })],
   [/^(カップル|夫婦|彼女|彼氏|デート)$/, () => ({ bath: true, f: (s) => (s.u != null && !s.men ? 0 : -1) })],
   [/^(一人|ひとり|1人|おひとりさま)$/, () => ({ bath: true, f: (s) => (s.u != null ? 0 : -1) })],
-  [/^(朝|朝食|朝ごはん|朝ご飯|モーニング|朝風呂|朝湯|早朝|breakfast|morning)$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 540) === 1) ? 0 : -1) })],
+  [/^(朝|朝食|朝ごはん|朝ご飯|モーニング|朝風呂|朝湯|早朝|breakfast|morning)$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 540) === 1) ? (s.u != null || /カフェ|コーヒー|喫茶|パン$|ベーカリー|ブランチ|定食|和食/.test((s.g || "") + " " + (s.b || "")) ? 0 : 3) : -1) })],
   [/^(昼|お昼|昼食|昼ごはん|昼ご飯|昼飯|ランチ|lunch)$/, () => ({ f: (s) => (s.pl ? 0 : WEEK.some((_, d) => openAt(s, d, 750) === 1) ? 2 : -1) })],
   [/^(夜|夕食|夕飯|晩ごはん|晩ご飯|夜ごはん|夜ご飯|ディナー|今夜|今晩|今日の(夜|晩|ディナー|夕飯|夕食|晩ごはん|夜ごはん)|dinner|tonight)$/, (m) => (/今|tonight/.test(m[0]) ? { f: at(1170), min: 1170, day: today() } : { f: (s) => (s.pd ? 0 : WEEK.some((_, d) => openAt(s, d, 1170) === 1) ? 2 : -1) })],
   [/^今日の(昼|お昼|ランチ|昼ごはん|昼飯)$/, () => ({ f: at(750), min: 750, day: today() })],
@@ -461,11 +463,11 @@ const COND = [
   [/^(深夜|夜中|終電後|夜遅く|夜遅い|深夜営業|latenight)$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 1410) === 1) ? 0 : -1) })],
   [/^(朝まで|始発まで|オール|オールナイト)(営業|やってる|飲める)?$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 240) === 1) ? 0 : -1) })],
   [/^(24時間|24h|２４時間)(営業)?$/, () => ({ f: (s) => (WEEK.some((_, d) => openAt(s, d, 240) === 1 && openAt(s, d, 720) === 1 && openAt(s, d, 1430) === 1) ? 0 : -1) })],
-  [/^(\d{3,6})円?(以下|以内|まで|くらい|ぐらい|前後)?$/, (m) => ({ f: yen(+m[1]) })],
+  [/^(\d{3,6})円?(以下|以内|まで|くらい|ぐらい|前後)?$/, (m) => ({ f: about(+m[1], m[2]) })],
   [/^千円(以下|以内|まで|くらい|ぐらい|台)?$/, () => ({ f: yen(1000) })],
   [/^([一二三四五1-9])(千円|000円)(以下|以内|まで|くらい|ぐらい)?$/, (m) => ({ f: yen(1000 * (+m[1] || "一二三四五".indexOf(m[1]) + 1)) })],
   [/^(\d{1,2})時(半)?(以降|から|まで|ごろ|頃|過ぎ|すぎ)?(やってる|開いてる|営業)?$/, (m) => { const t = (+m[1] < 5 ? +m[1] + 24 : +m[1]) * 60 + (m[2] ? 30 : 0) + (/以降|過ぎ|すぎ/.test(m[3] || "") ? 30 : 0); return { f: t < 1440 ? at(t) : at(t - 1440, (today() + 1) % 7), day: today() }; }],
-  [/^(\d{1,2}|[一二三四五])万円?(以下|以内|まで|くらい|ぐらい)?$/, (m) => ({ f: yen(10000 * (+m[1] || "一二三四五".indexOf(m[1]) + 1)) })],
+  [/^(\d{1,2}|[一二三四五])万円?(以下|以内|まで|くらい|ぐらい)?$/, (m) => ({ f: about(10000 * (+m[1] || "一二三四五".indexOf(m[1]) + 1), m[2]) })],
   [/^(土日|週末|土日祝|weekend)(休みじゃない|営業|やってる)?$/, () => ({ f: (s) => { const v = Math.min(openOn(s, 5), openOn(s, 6)); return v === 1 ? 0 : v === 0 ? -1 : 6; } })],
   [/^(平日|weekday)$/, () => ({ f: (s) => ([0, 1, 2, 3, 4].some((d) => openOn(s, d) === 1) ? 0 : -1) })],
   [/^(定休日なし|年中無休|無休|休みなし)$/, () => ({ f: (s) => (WEEK.every((_, d) => openOn(s, d) === 1) ? 0 : -1) })],
@@ -597,13 +599,14 @@ function makeFinder(D) {
     }
     if (CATS.has(typed) || (SAY[typed] && SAY[typed].some((c) => [...CATS].some((k) => k.startsWith(c))))) {
       const say = SAY[typed] || [], latin = /^[a-z]+$/.test(typed) && new RegExp("\\b" + typed + "\\b", "i");
+      const cut = /^[ァ-ヶー]{2}$/.test(plain) && new RegExp(plain + "(?![ァ-ヶ])"), short = (n) => (cut ? cut.test(String(n).replace(/ハーバー|ナンバー|ジャパン/g, " ")) : String(n).includes(plain));
       for (const x of X) {
         if (/^(うなぎ|てんぷら|天ぷら)$/.test(typed) && x.s.g === "うなぎ・天ぷら" && x.s.b && !kana(x.s.b).includes(typed)) continue;
         const is = (c) => x.cats.includes(c) || (c !== typed && c.length > 2 && x.cats.some((k) => k.startsWith(c)));
         const best = kana(x.s.b || x.s.k || x.s.g);
         if (is(typed) || say.some(is)) put(x, [typed, ...say].some((c) => best.includes(c)) || x.cats[0] === typed ? (/・/.test(x.s.b || "") && typed !== best && !x.n.includes(typed) && !x.e.includes(typed) ? 0.5 : 0) : 1);      // 「もんじゃ」で「お好み焼き・もんじゃ」のお好み焼き屋が先に来ないように
         else if (x.net && [typed, ...say].some((c) => x.net === c || (c.length > 2 && x.net.startsWith(c)))) put(x, 2);
-        else if (latin ? latin.test(x.s.n) : (typed.length === 1 || /^[ァ-ヶー]{2}$/.test(plain)) ? String(x.s.n).includes(plain) : x.n.includes(typed) || x.al.includes(typed)) put(x, 2);
+        else if (latin ? latin.test(x.s.n) : (typed.length === 1 || /^[ァ-ヶー]{2}$/.test(plain)) ? short(x.s.n) : x.n.includes(typed) || x.al.includes(typed)) put(x, 2);
         else if (plain.length > 1 && !NOTDISH.test(plain) && String(x.s.e || "").normalize("NFKC").toLowerCase().includes(plain)) put(x, 3);
       }
       return { kind: "cat", hit };
@@ -722,7 +725,7 @@ function makeFinder(D) {
     const less = !score.size && hits.length > 1 ? hits.map((_, i) => hits.filter((__, j) => j !== i))
       .map((hs) => ({ q: hs.map((h) => h.raw).join(" "), n: both(hs).size })).filter((x) => x.n).sort((a, b) => a.n - b.n).slice(0, 3) : [];
     const c = hits.filter((h) => h.kind === "cond" && h.day != null).pop();
-    return { score, kinds: hits.map((h) => h.kind), like: like && score.size > 0, sameName, nearby, less, close, solo: hits.some((h) => h.solo), line: (hits.find((h) => h.line) || {}).line, tags: hits.filter((h) => h.tag).map((h) => h.tag), day: c ? c.day : null, min: c && c.min != null ? c.min : null };
+    return { score, kinds: hits.map((h) => h.kind), like: like && score.size > 0, sameName, nearby, less, close, solo: hits.some((h) => h.solo), date: words.some((w) => SCENE[1][0].test(w.normalize("NFKC"))), line: (hits.find((h) => h.line) || {}).line, tags: hits.filter((h) => h.tag).map((h) => h.tag), day: c ? c.day : null, min: c && c.min != null ? c.min : null };
   }
   return find;
 }
@@ -794,7 +797,7 @@ function search(keep) {
   const f = picked(); lastFind = f.name || null;
   list = D.filter((s) => matchPicked(s, f));
   let note = list.length ? (f.name && f.name.close ? `「${esc(f.name.close.say)}」には無かったので、近くを近い順に出しています` : f.name && f.name.like ? "ぴったりの施設は無かったので、名前の似た所を出しています" : "")
-    : f.name && !f.name.score.size ? (f.name.kinds.length > 1 ? "この組み合わせの施設はありませんでした。" + f.name.less.map((x) => `<button type="button" class="cond go" data-k="less" data-q="${esc(x.q)}">「${esc(x.q)}」なら${x.n}か所</button>`).join("") : "見つかりませんでした。行ったことのない街か、施設名が少し違うのかもしれません")
+    : f.name && !f.name.score.size ? (f.name.kinds.length > 1 ? "この組み合わせの施設はありませんでした。" + f.name.less.map((x) => `<button type="button" class="cond go" data-k="less" data-q="${esc(x.q)}">「${esc(x.q)}」なら${x.n}か所</button>`).join("") : "見つかりませんでした。行ったことのない街か、施設名が少し違うのかもしれません" + '<span class="onward"><button type="button" class="cond go" data-k="near0">近い所</button><a class="cond go" href="map.html">地図</a><a class="cond go" href="index.html">湯帳のトップ</a></span>')
       : "この条件では見つかりませんでした。上の条件の × を押して、どれか外してみてください";
   if (SEASON && !note && f.name && f.name.day != null) note = "年末年始は時間の変わる所があります。行く前に施設のページで確かめてください";
   const sc = (s) => (f.name ? f.name.score.get(s) : 0);
@@ -824,7 +827,8 @@ function search(keep) {
 function render() {
   const r0 = $("#q").value.trim() ? lastFind : null, km = r0 && r0.close ? r0.close.km : null;      // 「銀座から900m」
   // 数字だけだと、検索が効いたのか分からない。言葉にして出す
-  $("#count").innerHTML = list.length ? `<b>${list.length}か所</b>${nearOn || /data-k="near"/.test($("#how").innerHTML) ? "" : '<button type="button" class="nearb">近い順にする</button>'}` : "";
+  const q = $("#q").value.trim(), map = q && !womenOnly && !hallOnly && !Object.values(PICKS).some((el) => $(el) && $(el).value) ? `<a class="nearb" href="map.html?q=${encodeURIComponent(q)}">地図で見る</a>` : "";
+  $("#count").innerHTML = list.length ? `<b>${list.length}か所</b><span class="cb">${map}${nearOn || /data-k="near"/.test($("#how").innerHTML) ? "" : '<button type="button" class="nearb">近い順</button>'}</span>` : "";
   $("#results").innerHTML = list.slice(0, shown).map((s) => '<li class="card"><a href="s/' + encodeURIComponent(s.i) + '.html">'
     + '<span class="ph">' + (s.f ? '<img ' + photoOf(s) + ' alt="' + esc(s.n) + '" loading="lazy" width="640" height="480">' : '<span class="noph">写真なし</span>') + "</span>"
     + '<span class="kicker">' + (nearOn && here && s.dist ? "<b>" + s.dist + "</b>　" : km && km.has(s) ? "<b>" + kmText(km.get(s)) + "</b>　" : "") + esc(s.k) + (s.t ? "　" + esc(placeOf(s.t, s.r)) : "") + "</span>"
@@ -871,7 +875,7 @@ function readUrl() {
   if (p.get("w") && wo) { womenOnly = true; wo.checked = true; }
 }
 
-$("#count").addEventListener("click", (e) => { if (e.target.closest(".nearb")) goNear(); });
+$("#count").addEventListener("click", (e) => { if (e.target.closest("button.nearb")) goNear(); });
 $("#nearme").onclick = goNear;
 $("#q").oninput = () => { geoMsg = ""; search(); syncUrl(); };
 $("#more").onclick = () => { shown += 48; render(); };
@@ -881,6 +885,7 @@ $("#qc").onclick = () => { $("#q").value = ""; $("#q").focus(); search(); syncUr
 $("#how").addEventListener("click", (e) => {
   const t = e.target.closest(".cond"); if (!t) return;
   const k = t.dataset.k;
+  if (k === "near0") { $("#q").value = ""; goNear(); syncUrl(); return; }
   if (k === "near") { goNear(); return; }
   if (k === "less") $("#q").value = t.dataset.q;
   else if (k === "n") nearOn = false;
